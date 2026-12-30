@@ -78,7 +78,7 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
@@ -5685,9 +5685,13 @@ h3, h4, h5, h6,
     }
 
     /* Right Sticky Sidebar */
+    html, body {
+      overflow-x: clip !important;
+    }
     .team2-sidebar {
       position: sticky;
-      top: 96px;
+      top: 110px;
+      align-self: start;
     }
     .team2-sidebar-title {
       font-family: var(--font-serif);

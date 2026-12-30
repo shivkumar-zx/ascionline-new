@@ -7560,1414 +7560,420 @@ h3 .heading-num {
   </div>
 
   <!-- About Hero Section -->
-  <section class="about-hero">
+  <style id="figma-about-us4-css">
+    .fa4-hero {
+      position: relative;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 48px 0 44px;
+      overflow: hidden;
+    }
+    .fa4-hero-arc {
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 560px;
+      height: 560px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fa4-hero .container { position: relative; z-index: 2; }
+    .fa4-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+    .fa4-breadcrumb a { color: #04a585; text-decoration: none; font-weight: 500; }
+    .fa4-hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      font-weight: 500;
+      color: #111111;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px 0;
+    }
+    .fa4-hero-desc {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: #444444;
+      max-width: 860px;
+      margin: 0;
+    }
+
+    /* 8-Card Grid (#f5f5f5) */
+    .fa4-grid-band {
+      background: #f5f5f5;
+      padding: 64px 0 72px;
+    }
+    .fa4-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px 26px;
+    }
+    .fa4-card-link {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      group: true;
+    }
+    .fa4-card-thumb {
+      width: 100%;
+      aspect-ratio: 366 / 350;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e2e8f0;
+      border-top: 5px solid #04a585;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .fa4-card-link:hover .fa4-card-thumb {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+    }
+    .fa4-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%);
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+    .fa4-card-link:hover .fa4-card-thumb img {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+    }
+    .fa4-card-title {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* Vision & Purpose Editorial Band (white) */
+    .fa4-editorial-band {
+      background: #ffffff;
+      padding: 72px 0;
+    }
+    .fa4-editorial-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .fa4-editorial-row + .fa4-editorial-row {
+      margin-top: 68px;
+    }
+    .fa4-editorial-photo {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f1f5f9;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .fa4-editorial-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fa4-section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 500;
+      color: #111111;
+      line-height: 1.2;
+      margin: 0 0 20px 0;
+    }
+    .fa4-sub-heading {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #111111;
+      margin: 22px 0 10px 0;
+    }
+    .fa4-body-p {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #333333;
+      margin: 0 0 14px 0;
+    }
+    .fa4-body-p:last-child { margin-bottom: 0; }
+
+    /* Careers Band (#f5f5f5) */
+    .fa4-careers-band {
+      background: #f5f5f5;
+      padding: 72px 0;
+    }
+    .fa4-careers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .fa4-btn-teal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #04a585;
+      color: #ffffff !important;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: background 0.2s ease;
+    }
+    .fa4-btn-teal:hover { background: #038a6f; }
+    .fa4-career-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 32px 34px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .fa4-career-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .fa4-career-icon-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .fa4-career-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #04a585;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fa4-career-badge img {
+      width: 26px;
+      height: 26px;
+      filter: brightness(0) invert(1);
+    }
+    .fa4-apply-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #111111;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .fa4-apply-pill:hover {
+      border-color: #04a585;
+      color: #04a585;
+    }
+
+    @media (max-width: 1024px) {
+      .fa4-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fa4-editorial-row,
+      .fa4-careers-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .fa4-cards-grid { grid-template-columns: 1fr; }
+      .fa4-career-card-top { flex-direction: column; }
+    }
+  </style>
+
+  <!-- Hero -->
+  <section class="fa4-hero">
+    <svg class="fa4-hero-arc" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="440" cy="140" r="340" stroke="#bae6fd" stroke-width="1.4" fill="none"></circle>
+    </svg>
     <div class="container">
-      <div class="breadcrumb-nav">
+      <div class="fa4-breadcrumb">
         <a href="index.html">Home</a>
         <span>/</span>
         <span>About Us</span>
       </div>
-
-      <h1 class="about-page-title">About ASCI</h1>
-      <p class="about-page-lead">
-        The Advertising Standards Council of India (ASCI), established in 1985, is a voluntary self-regulatory
-        organisation committed to the cause of self-regulation in advertising. ASCI ensures the protection of consumer
-        interests while maintaining fairness to the advertising industry.
+      <h1 class="fa4-hero-title">About ASCI</h1>
+      <p class="fa4-hero-desc">
+        The Advertising Standards Council of India (ASCI), established in 1985, is a voluntary self-regulatory organisation committed to the cause of self-regulation in advertising. ASCI ensures the protection of consumer interests while maintaining fairness to the advertising industry.
       </p>
+    </div>
+  </section>
 
-      <div class="badge-strip">
-        <div class="about-badge">
-          <span class="about-badge-icon"></span>
-          Founded in 1985
-        </div>
-        <div class="about-badge">
-          <span class="about-badge-icon"></span>
-          Tripartite Industry Stewardship
-        </div>
-        <div class="about-badge">
-          <span class="about-badge-icon"></span>
-          Statutory Recognition Under Cable TV Act
-        </div>
-        <div class="about-badge">
-          <span class="about-badge-icon"></span>
-          EASA &amp; ICAS Global Affiliate
-        </div>
+  <!-- 8-Card Grid -->
+  <section class="fa4-grid-band">
+    <div class="container">
+      <div class="fa4-cards-grid">
+        <a href="about-self-regulation.html" class="fa4-card-link">
+          <div class="fa4-card-thumb" style="border-top-color: #04a585;">
+            <img src="assets/images/about/imgPuttingLastPebblePileStonesCopy2.png" alt="About Self-Regulation" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">About Self-Regulation</h2>
+        </a>
+
+        <a href="the-work-we-do.html" class="fa4-card-link">
+          <div class="fa4-card-thumb" style="border-top-color: #0088cb;">
+            <img src="assets/images/about/imgOnlineMarketingDisplayLaptopScreen22.png" alt="The Work We Do" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">The Work We Do</h2>
+        </a>
+
+        <a href="history-key-milestones.html" class="fa4-card-link">
+          <div class="fa4-card-thumb" style="border-top-color: #f89e1b;">
+            <img src="assets/images/about/imgGoalBusinessmanInvestorHandPointingRedDartBoardArrowIconGoUpWoodenCubeBlockStackTargetPlanCompanyGrowthMarketTrendFinanceStrategyBusinessStartUpConceptCopy2.png" alt="History &amp; Key Milestones" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">History &amp; Key Milestones</h2>
+        </a>
+
+        <a href="people.html" class="fa4-card-link">
+          <div class="fa4-card-thumb" style="border-top-color: #ed2f45;">
+            <img src="assets/images/about/imgTeamUnityFriendsMeetingPartnershipConcept2.png" alt="People &amp; Governance Directory" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">People &amp; Governance Directory</h2>
+        </a>
+
+        <a href="history-key-milestones.html" class="fa4-card-link" id="awards">
+          <div class="fa4-card-thumb" style="border-top-color: #ed2f45;">
+            <img src="assets/images/about/imgCloseUpGoldTrophyAward3DRenderingCopy1.png" alt="Awards &amp; Institutional Recognition" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">Awards &amp; Institutional Recognition</h2>
+        </a>
+
+        <a href="annual-reports.html" class="fa4-card-link">
+          <div class="fa4-card-thumb" style="border-top-color: #f89e1b;">
+            <img src="assets/images/about/imgCloseUpBusinessmanWritingSummaryCopy1.png" alt="Annual Reports &amp; Transparency Publications" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">Annual Reports &amp; Transparency Publications</h2>
+        </a>
+
+        <a href="campaigns.html" class="fa4-card-link">
+          <div class="fa4-card-thumb" style="border-top-color: #0088cb;">
+            <img src="assets/images/about/imgCloseUpBusinessmanWritingSummaryCopy2.png" alt="Our Past Campaigns" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">Our Past Campaigns</h2>
+        </a>
+
+        <a href="asci-explained.html" class="fa4-card-link">
+          <div class="fa4-card-thumb" style="border-top-color: #04a585;">
+            <img src="assets/images/about/imgTeamUnityFriendsMeetingPartnershipConcept3.png" alt="ASCI Explained" loading="lazy">
+          </div>
+          <h2 class="fa4-card-title">ASCI Explained</h2>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 1. Purpose of Self-Regulation in Advertising -->
-  <section class="about-section" id="purpose" style="position: relative; overflow: hidden; padding: 76px 0;">
-    <!-- Top-Right Golden Background Arc Graphic -->
-    <svg class="purpose-bg-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="550" cy="150" r="420" stroke="#f5a623" stroke-width="1.3" opacity="0.65" fill="none"></circle>
-    </svg>
-
-    <div class="container" style="position: relative; z-index: 2;">
-      <h2 class="section-heading">Purpose &amp; Vision</h2>
-
-      <!-- Side-by-Side 2-Card Grid -->
-      <div class="purpose-vision-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch;">
-
-        <!-- Card 1: Our Purpose -->
-        <div class="pv-card pv-card-purpose" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 5px solid #008779; border-radius: 18px; padding: 36px 32px; box-shadow: 0 4px 20px rgba(0, 33, 71, 0.05); display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease;">
-          <div style="margin-bottom: 20px;">
-            <span style="display: inline-flex; align-items: center; background: #e6f4f2; color: #008779; font-size: 0.82rem; font-weight: 800; padding: 5px 14px; border-radius: 9999px; letter-spacing: 0.04em; text-transform: uppercase;">
-              Our Purpose
-            </span>
-          </div>
-
-          <p style="font-size: 1.02rem; line-height: 1.65; color: #334155; margin-bottom: 14px;">
-            The Advertising Standards Council of India (ASCI) works to protect consumers' interests while being fair to the advertising industry. We help keep ads in India honest, decent, safe and fair.
-          </p>
-          <p style="font-size: 0.98rem; line-height: 1.65; color: #475569; margin-bottom: 24px;">
-            We were set up in <span class="font-inter">1985</span> with support from advertisers, advertising agencies, media organisations and businesses.
-          </p>
-
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; flex: 1;">
-            <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; margin: 0 0 12px 0; line-height: 1.35;">
-              How we support responsible advertising
-            </h3>
-            <p style="font-size: 0.94rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
-              We believe the advertising industry has a responsibility to ensure that the ads it creates and publishes meet high standards of honesty, fairness and safety. This commitment is at the heart of self-regulation.
-            </p>
-            <p style="font-size: 0.94rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
-              A set of self-regulatory guidelines, encapsulated in the <a href="https://www.ascionline.in/wp-content/uploads/guidelines/ASCI_Codes_Guidelines_Book.pdf" target="_blank" rel="noopener" style="color: #008779; font-weight: 600; text-decoration: underline;">ASCI Code</a>, provides the guardrails that all advertising must adhere to, irrespective of where it appears.
-            </p>
-            <p style="font-size: 0.94rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
-              We also help and support advertisers understand and follow the ASCI Code, and the tenets of responsible advertising through our training programs and research.
-            </p>
-            <p style="font-size: 0.94rem; color: #475569; line-height: 1.6; margin: 0;">
-              Our Advertising Advice service helps advertisers spot and address possible problems while an ad is being developed, before it is even produced and published.
-            </p>
-          </div>
+  <!-- Our Vision & Our Purpose -->
+  <section class="fa4-editorial-band" id="purpose" style="scroll-margin-top: 120px;">
+    <div class="container">
+      <!-- Row 1: Our Vision -->
+      <div class="fa4-editorial-row">
+        <div class="fa4-editorial-photo" style="aspect-ratio: 730 / 398;">
+          <img src="assets/images/about/imgCloseUpGoldTrophyAward3DRenderingCopy3.png" alt="Our Vision" loading="lazy">
         </div>
-
-        <!-- Card 2: Our Vision -->
-        <div class="pv-card pv-card-vision" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 5px solid #f89e1b; border-radius: 18px; padding: 36px 32px; box-shadow: 0 4px 20px rgba(0, 33, 71, 0.05); display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease;">
-          <div style="margin-bottom: 20px;">
-            <span style="display: inline-flex; align-items: center; background: #fef3c7; color: #92400e; font-size: 0.82rem; font-weight: 800; padding: 5px 14px; border-radius: 9999px; letter-spacing: 0.04em; text-transform: uppercase;">
-              Our Vision
-            </span>
-          </div>
-
-          <p style="font-size: 1.02rem; line-height: 1.65; color: #334155; margin-bottom: 16px;">
+        <div>
+          <h2 class="fa4-section-title">Our Vision</h2>
+          <p class="fa4-body-p">
             As advertising evolves, so does ASCI's role in supporting a responsible and trustworthy advertising ecosystem.
           </p>
-          <p style="font-size: 1.02rem; line-height: 1.65; color: #1e293b; font-weight: 500; margin-bottom: 16px;">
-            Through Vision <span class="font-inter">2032</span>, ASCI aims to go beyond addressing concerns about individual advertisements to actively building, measuring and strengthening trust across India's advertising ecosystem.
+          <p class="fa4-body-p">
+            Through Vision 2032, ASCI aims to go beyond addressing concerns about individual advertisements to actively building, measuring and strengthening trust across India's advertising ecosystem.
           </p>
-          <p style="font-size: 0.98rem; line-height: 1.65; color: #475569; margin: 0;">
+          <p class="fa4-body-p">
             This vision will guide our efforts to bring together industry stakeholders, encourage responsible innovation and develop new approaches to the challenges and opportunities shaping the future of advertising.
           </p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 1.5. About Self-Regulation Preview Section -->
-  <section class="about-section" id="about-self-regulation"
-    style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 60px 0;">
-    <div class="container">
-      <div class="work-section-title-row">
-        <h2 class="section-heading">About Self-Regulation</h2>
-        <a href="about-self-regulation.html" class="btn-work-explore-top">
-          <span>Explore More</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <p class="section-intro-text" style="font-size: 1.1rem; line-height: 1.6; color: #4b5563; margin-bottom: 32px;">
-        Advertising self-regulation is a system in which the advertising industry agrees to follow common standards and take responsibility for the ads it creates and carries.
-      </p>
-
-      <!-- 4 Key Beneficiary Cards Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-        <!-- Card 1: For Consumers -->
-        <div
-          style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #f89e1b; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; transition: all 0.22s ease; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);">
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
-            <div style="width: 32px; height: 32px; border-radius: 8px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; margin: 0;">
-              For consumers
-            </h3>
-          </div>
-          <p style="font-size: 0.95rem; color: #475569; line-height: 1.65; margin: 0; flex: 1;">
-            It gives people a free and accessible way to raise concerns about advertisements with an independent body.
-          </p>
-        </div>
-
-        <!-- Card 2: For the Advertising Industry -->
-        <div
-          style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #008779; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; transition: all 0.22s ease; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);">
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
-            <div style="width: 32px; height: 32px; border-radius: 8px; background: #e6f4f2; color: #008779; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="20" x2="12" y2="10"></line>
-                <line x1="18" y1="20" x2="18" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="16"></line>
-              </svg>
-            </div>
-            <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; margin: 0;">
-              For the advertising industry
-            </h3>
-          </div>
-          <p style="font-size: 0.95rem; color: #475569; line-height: 1.65; margin: 0; flex: 1;">
-            Common standards help businesses understand what is expected of them, support fair competition and build trust in advertising.
-          </p>
-        </div>
-
-        <!-- Card 3: For Policymakers -->
-        <div
-          style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #026095; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; transition: all 0.22s ease; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);">
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
-            <div style="width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; color: #026095; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18"></path>
-                <path d="M5 21V7l7-4 7 4v14"></path>
-                <path d="M9 10a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v11H9V10z"></path>
-              </svg>
-            </div>
-            <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; margin: 0;">
-              For policymakers
-            </h3>
-          </div>
-          <p style="font-size: 0.95rem; color: #475569; line-height: 1.65; margin: 0; flex: 1;">
-            Self-regulation adds another layer of consumer protection alongside existing laws and can help address advertising concerns quickly.
-          </p>
-        </div>
-
-        <!-- Card 4: For Society -->
-        <div
-          style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #e11d48; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; transition: all 0.22s ease; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);">
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
-            <div style="width: 32px; height: 32px; border-radius: 8px; background: #ffe4e6; color: #e11d48; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M2 12h20"></path>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; margin: 0;">
-              For society
-            </h3>
-          </div>
-          <p style="font-size: 0.95rem; color: #475569; line-height: 1.65; margin: 0; flex: 1;">
-            Responsible advertising helps reduce misleading, harmful or offensive communication and encourages advertisers to consider their wider impact.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Work We Do -->
-  <section class="about-section" id="work" style="background-color: #eef0ed; padding: 76px 0;">
-    <!-- Top-Right Background Arc Graphic (Green) -->
-    <svg class="events-bg-arc-top" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true">
-      <circle cx="550" cy="150" r="420" stroke="rgba(0, 135, 121, 0.25)" stroke-width="1.3" fill="none" />
-    </svg>
-    <!-- Bottom-Left Background Arc Graphic (Green) -->
-    <svg class="events-bg-arc-bottom" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true">
-      <circle cx="100" cy="550" r="420" stroke="rgba(0, 135, 121, 0.25)" stroke-width="1.3" fill="none" />
-    </svg>
-
-    <div class="container">
-      <div class="work-section-header">
-        <div class="work-section-title-row">
-          <h2 class="section-heading" style="font-family: var(--font-serif) !important; font-weight: 500 !important; color: #0f172a !important; letter-spacing: -0.015em !important; line-height: 1.15; margin-bottom: 0;">
-            Work We Do
-          </h2>
-          <a href="the-work-we-do.html" class="btn-work-explore-top">
-            <span>Explore More</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-        </div>
-        <p class="section-intro-text" style="font-size: 1.1rem; line-height: 1.6; color: #4b5563; margin-top: 14px; margin-bottom: 36px;">
-          Anyone can raise a concern with ASCI about an advertisement they’ve seen at no cost. We accept complaints from consumers, consumer organisations, government bodies and the advertising industry about the content of advertising. We also actively scan the environment for ads that might have possible issues.
-        </p>
-      </div>
-
-      <!-- Four Operational Pillars: Verbatim Client Content -->
-      <div class="work-editorial-grid">
-        <!-- 01. Reviewing Complaints About Advertisements -->
-        <article class="work-editorial-pillar">
-          <div class="pillar-meta">
-            <span class="pillar-numeral">01</span>
-            
-          </div>
-          <h3 class="pillar-title">Reviewing Complaints About Advertisements</h3>
-          <p class="pillar-lead">
-            Every complaint is considered against the ASCI Code. The steps we take depend on the issue and how complex the case is.
-          </p>
-          <ul class="pillar-dot-list">
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">40-member Consumer Complaints Council</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Independent Review Panel of four retired High Court judges</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">53 technical experts across more than 25 fields</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">ASCI's complaints management system, TARA</span>
-            </li>
-          </ul>
-          <a href="the-work-we-do.html?tab=tab-how-we-handle" class="btn-pillar-box-cta">
-            <span>Explore Complaints Procedure</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </article>
-
-        <!-- 02. What We Cover -->
-        <article class="work-editorial-pillar">
-          <div class="pillar-meta">
-            <span class="pillar-numeral">02</span>
-            
-          </div>
-          <h3 class="pillar-title">What We Cover</h3>
-          <p class="pillar-lead">
-            ASCI looks at the content of advertisements and promotions to review whether they follow the ASCI Code. We can review ads across TV, print, digital platforms, radio, outdoor advertising, point-of-sale material and claims made on product packaging.
-          </p>
-          <ul class="pillar-dot-list">
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Misleading or untruthful</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Indecent or offensive</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Harmful or unsafe</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Unfair to competitors</span>
-            </li>
-          </ul>
-          <a href="the-work-we-do.html?tab=tab-what-we-cover" class="btn-pillar-box-cta">
-            <span>Explore Code Coverage</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </article>
-
-        <!-- 03. Our Proactive Monitoring -->
-        <article class="work-editorial-pillar pillar-bottom-row">
-          <div class="pillar-meta">
-            <span class="pillar-numeral">03</span>
-            
-          </div>
-          <h3 class="pillar-title">Our Proactive Monitoring</h3>
-          <p class="pillar-lead">
-            ASCI does not only act when someone complains about an ad. We also proactively scan for advertisements that may breach the ASCI Code.
-          </p>
-          <ul class="pillar-dot-list">
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Our National Advertising Monitoring Services (NAMS), launched in 2012</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">monitors advertisements across media, with a focus on digital media</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">identify potentially misleading, harmful or otherwise problematic advertising early</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">ask the advertiser to modify or withdraw it</span>
-            </li>
-          </ul>
-          <a href="the-work-we-do.html?tab=tab-proactive" class="btn-pillar-box-cta">
-            <span>Explore Proactive Monitoring</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </article>
-
-        <!-- 04. Working with Others -->
-        <article class="work-editorial-pillar pillar-bottom-row">
-          <div class="pillar-meta">
-            <span class="pillar-numeral">04</span>
-            
-          </div>
-          <h3 class="pillar-title">Working with Others</h3>
-          <p class="pillar-lead">
-            Advertising keeps changing, so the rules need to keep up. We work with people and organisations across the industry and beyond to help make sure advertising is honest, safe and fair.
-          </p>
-          <ul class="pillar-dot-list">
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Keeping the rules up to date</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Working with government and regulators</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Sharing guidance and training</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">Research and monitoring</span>
-            </li>
-            <li class="pillar-dot-item">
-              <span class="pillar-bullet-dot"></span>
-              <span class="pillar-bullet-name">International Collaborations</span>
-            </li>
-          </ul>
-          <a href="the-work-we-do.html?tab=tab-working" class="btn-pillar-box-cta">
-            <span>Explore Working with Others</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="about-section" id="people">
-    <div class="container">
-      <h2 class="section-heading" style="margin-bottom: 14px;">Tripartite Structure &amp; Civil Society Quorum</h2>
-      <p class="section-intro-text">
-        ASCI's credibility relies upon its strict separation of powers. Operational management, institutional policy,
-        and case adjudication are maintained across distinct, independent bodies:
-      </p>
-
-      <div class="gov-editorial-columns">
-        <div class="gov-editorial-col">
-          <h3 class="gov-col-title">Board of Governors</h3>
-          <p class="gov-col-desc">
-            Composed of senior executives from advertisers, media networks, and advertising agencies who establish
-            institutional policy, code updates, and financial governance.
-          </p>
-          <a href="people.html?panel=board#directory" class="gov-inline-link">
-            <span>View Board Members</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-
-        <div class="gov-editorial-col">
-          <h3 class="gov-col-title">Consumer Complaints Council</h3>
-          <p class="gov-col-desc">
-            The decision-making heart of ASCI. By constitution, at least 50% of the CCC consists of eminent civil
-            society members—doctors, lawyers, consumer activists, and educators.
-          </p>
-          <a href="people.html?panel=ccc#directory" class="gov-inline-link">
-            <span>View CCC Roster</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-
-        <div class="gov-editorial-col">
-          <h3 class="gov-col-title">Independent Review Panel</h3>
-          <p class="gov-col-desc">
-            Presided over by retired High Court Judges to independently hear appeals and procedural reviews,
-            guaranteeing natural justice for both complainants and advertisers.
-          </p>
-          <a href="people.html?panel=review-panel#directory" class="gov-inline-link">
-            <span>View Review Panel</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="gov-directory-banner">
+      <!-- Row 2: Our Purpose -->
+      <div class="fa4-editorial-row">
         <div>
-          <h4 style="font-family: var(--font-sans, 'Inter', sans-serif); font-size: 1.25rem; color: #0f172a; margin-bottom: 4px;">
-            Looking for specific leadership profiles or council rosters?
-          </h4>
-          <p style="color: #64748b; font-size: 0.95rem; margin: 0;">
-            Access our institutional directory with instant search and member details.
+          <h2 class="fa4-section-title">Our Purpose</h2>
+          <p class="fa4-body-p">
+            The Advertising Standards Council of India (ASCI) works to protect consumers' interests while being fair to the advertising industry. We help keep ads in India honest, decent, safe and fair.
+          </p>
+          <p class="fa4-body-p">
+            We were set up in 1985 with support from advertisers, advertising agencies, media organisations and businesses.
+          </p>
+          <h3 class="fa4-sub-heading">How we support responsible advertising</h3>
+          <p class="fa4-body-p">
+            We believe the advertising industry has a responsibility to ensure that the ads it creates and publishes meet high standards of honesty, fairness and safety. This commitment is at the heart of self-regulation.
+          </p>
+          <p class="fa4-body-p">
+            A set of self-regulatory guidelines, encapsulated in the <a href="https://www.ascionline.in/wp-content/uploads/guidelines/ASCI_Codes_Guidelines_Book.pdf" target="_blank" rel="noopener" style="color: #04a585; font-weight: 600; text-decoration: underline;">ASCI Code</a>, provides the guardrails that all advertising must adhere to, irrespective of where it appears.
+          </p>
+          <p class="fa4-body-p">
+            We also help and support advertisers understand and follow the ASCI Code, and the tenets of responsible advertising through our training programs and research.
+          </p>
+          <p class="fa4-body-p">
+            Our Advertising Advice service helps advertisers spot and address possible problems while an ad is being developed, before it is even produced and published.
           </p>
         </div>
-        <a href="people.html" class="btn-work-explore-top btn-teal">
-          <span>Open People Directory</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Milestones at a Glance -->
-  <section class="about-section" id="milestones" style="background-color: #ffffff;">
-    <!-- Top-Right Background Arc Graphic (Green) -->
-    <svg class="events-bg-arc-top" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true">
-      <circle cx="550" cy="150" r="420" stroke="rgba(0, 135, 121, 0.25)" stroke-width="1.3" fill="none" />
-    </svg>
-    <!-- Bottom-Left Background Arc Graphic (Green) -->
-    <svg class="events-bg-arc-bottom" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true">
-      <circle cx="100" cy="550" r="420" stroke="rgba(0, 135, 121, 0.25)" stroke-width="1.3" fill="none" />
-    </svg>
-
-    <div class="container">
-      <div class="work-section-title-row">
-        <h2 class="section-heading">Key Milestones: <span class="font-inter">1985</span> to <span class="font-inter">2026</span></h2>
-        <a href="history-key-milestones.html" class="btn-work-explore-top btn-teal">
-          <span>View Full Timeline</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-      <p class="section-intro-text" style="margin-bottom: 24px;">
-        ASCI was set up in 1985 by people working in advertising and media to help keep ads in India decent, fair and honest. Since then, we have adapted our work as advertising, media and consumer expectations have changed. Here are some of the key milestones.
-      </p>
-
-      <div class="milestones-dynamic-system" id="milestonesProgressApp">
-        <!-- Moving Track Bar with Comet Beam -->
-        <div class="milestone-track-container">
-          <div class="milestone-track-bg" aria-hidden="true">
-            <div class="milestone-track-active-fill"></div>
-            <div class="milestone-track-comet"></div>
-          </div>
-
-          <!-- 4 Interactive Node Buttons on the Track -->
-          <div class="milestone-nodes-flex">
-            <button class="milestone-node-btn active" onclick="activateMilestone(0)" aria-label="Era 1: 1985 to 2004">
-              <span class="node-disc">
-                <span>01</span>
-                <span class="node-pulse-ring"></span>
-              </span>
-            </button>
-
-            <button class="milestone-node-btn" onclick="activateMilestone(1)" aria-label="Era 2: 2005 to 2014">
-              <span class="node-disc">
-                <span>02</span>
-                <span class="node-pulse-ring"></span>
-              </span>
-            </button>
-
-            <button class="milestone-node-btn" onclick="activateMilestone(2)" aria-label="Era 3: 2015 to 2020">
-              <span class="node-disc">
-                <span>03</span>
-                <span class="node-pulse-ring"></span>
-              </span>
-            </button>
-
-            <button class="milestone-node-btn" onclick="activateMilestone(3)" aria-label="Era 4: 2021 to 2026">
-              <span class="node-disc">
-                <span>04</span>
-                <span class="node-pulse-ring"></span>
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 Milestone Stage Cards (Synchronized with Track) -->
-        <div class="milestone-cards-stage">
-          <!-- Era 1 -->
-          <div class="milestone-card-item active" onclick="activateMilestone(0)">
-            <div class="milestone-card-top">
-              <span class="milestone-era-badge">1985 to 2004</span>
-            </div>
-            <div class="milestone-item-desc" style="display: flex; flex-direction: column; gap: 8px;">
-              <p style="margin: 0;">21 October 1985: ASCI was founded by 43 members from the advertising and media industry.</p>
-              <p style="margin: 0;">The ASCI Code became part of the codes of Doordarshan and All India Radio.</p>
-              <p style="margin: 0;">1 December 2000: we adopted the Consumer Complaints Council (CCC) process for reviewing complaints.</p>
-            </div>
-          </div>
-
-          <!-- Era 2 -->
-          <div class="milestone-card-item" onclick="activateMilestone(1)">
-            <div class="milestone-card-top">
-              <span class="milestone-era-badge">2005 to 2014</span>
-            </div>
-            <div class="milestone-item-desc" style="display: flex; flex-direction: column; gap: 8px;">
-              <p style="margin: 0;">The Government of India formally recognised ASCI as an advertising self-regulatory organisation.</p>
-              <p style="margin: 0;">We launched NAMS to check ads without waiting for complaints, and began online learning for professionals.</p>
-            </div>
-          </div>
-
-          <!-- Era 3 -->
-          <div class="milestone-card-item" onclick="activateMilestone(2)">
-            <div class="milestone-card-top">
-              <span class="milestone-era-badge">2015 to 2020</span>
-            </div>
-            <div class="milestone-item-desc" style="display: flex; flex-direction: column; gap: 8px;">
-              <p style="margin: 0;">We expanded online checks to 3,000 digital platforms and published real-money gaming guidelines.</p>
-              <p style="margin: 0;">We signed agreements with FSSAI (2015) and the Ministry of AYUSH (2016) on misleading ads.</p>
-              <p style="margin: 0;">A Delhi court and IRDAI recognised ASCI's role in reviewing ads.</p>
-            </div>
-          </div>
-
-          <!-- Era 4 -->
-          <div class="milestone-card-item" onclick="activateMilestone(3)">
-            <div class="milestone-card-top">
-              <span class="milestone-era-badge">2021</span>
-            </div>
-            <div class="milestone-item-desc" style="display: flex; flex-direction: column; gap: 8px;">
-              <p style="margin: 0;">We published guidelines for influencer advertising and launched ASCI.Social.</p>
-              <p style="margin: 0;">We received two ICAS awards and introduced a new brand identity.</p>
-            </div>
-          </div></div>
-
-        <!-- Controls & Mini Step Indicators -->
-        <div class="milestone-stepper-controls">
-          <button class="milestone-autoplay-btn" id="milestoneAutoplayToggle" onclick="toggleMilestoneAutoplay()">
-            <span id="milestonePlayIcon">&#9646;&#9646;</span>
-            <span id="milestonePlayText">Pause Timeline Tour</span>
-          </button>
-
-          <div class="milestone-progress-dots-indicator">
-            <span class="milestone-mini-dot active" onclick="activateMilestone(0)"></span>
-            <span class="milestone-mini-dot" onclick="activateMilestone(1)"></span>
-            <span class="milestone-mini-dot" onclick="activateMilestone(2)"></span>
-            <span class="milestone-mini-dot" onclick="activateMilestone(3)"></span>
-          </div>
+        <div class="fa4-editorial-photo" style="aspect-ratio: 730 / 590;">
+          <img src="assets/images/about/imgDepictionHumanBrainIntellectAsLightbulbCopy2.png" alt="Our Purpose" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
-
-
-  <!-- 6. Awards & Recognition Section -->
-  <!-- 6. Awards & Recognition Section -->
-  <section class="about-section" id="awards" style="background-color: #ffffff; padding: 76px 0;">
+  <!-- Careers at ASCI -->
+  <section class="fa4-careers-band" id="careers">
     <div class="container">
-      <div class="work-section-title-row" style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-        <h2 class="section-heading" style="font-family: var(--font-serif) !important; font-weight: 500 !important; color: #0f172a !important; margin: 0; letter-spacing: -0.015em; line-height: 1.15;">
-          Awards &amp; Institutional Recognition
-        </h2>
-      </div>
-      <p class="section-intro-text" style="max-width: 860px; font-size: 1.05rem; line-height: 1.6; color: #475569; margin-bottom: 40px;">
-        ASCI's proactive self-regulatory frameworks, technology-led monitoring systems, and consumer grievance mechanisms have earned benchmark honors from global advertising self-regulatory bodies and industry platforms.
-      </p>
-
-      <!-- 2-Pillar Awards Comparison Grid -->
-      <div class="awards-two-col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch;">
-
-        <!-- Column 1: European Advertising Standards Alliance (EASA) -->
-        <div class="awards-pillar-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-top: 5px solid #008779; border-radius: 20px; padding: 36px 32px; box-shadow: 0 4px 20px rgba(0, 33, 71, 0.04); display: flex; flex-direction: column;">
-          
-          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid #e2e8f0;">
-            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(0, 135, 121, 0.12); color: #008779; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="7"></circle>
-                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-              </svg>
-            </div>
-            <div>
-              <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; margin: 0 0 4px 0; line-height: 1.25;">
-                European Advertising Standards Alliance (EASA)
-              </h3>
-              <span style="font-size: 0.8125rem; font-weight: 600; color: #008779; text-transform: uppercase; letter-spacing: 0.05em;">
-                Global Best Practice Awards
-              </span>
-            </div>
-          </div>
-
-          <!-- Awards List -->
-          <div style="display: flex; flex-direction: column; gap: 20px; flex: 1;">
-            
-            <!-- 2016 Gold -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">ASCI Mobile App "ASCIOnline"</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  ★ 2016 Gold
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                For prompt and efficient complaint handling at no cost to the consumer.
-              </p>
-            </div>
-
-            <!-- 2013 Gold -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Complaint Redressal Speed</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  ★ 2013 Gold
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Reduced the time taken to process complaints.
-              </p>
-            </div>
-
-            <!-- 2012 Silver -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">National Advertising Monitoring Service (NAMS)</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  2012 Silver
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Pioneering active, wide-scale monitoring across television, print, and commercial media.
-              </p>
-            </div>
-
-            <!-- 2011 Bronze -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Three-Pronged Awareness Campaign</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  2011 Bronze
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Engaging regulators, advertising agencies, and consumers simultaneously.
-              </p>
-            </div>
-
-            <!-- 2010 Bronze -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Educational Institutions Guidelines</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  2010 Bronze
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Guidelines for advertising of educational institutions to prevent misleading placements and rankings.
-              </p>
-            </div>
-
-            <!-- 2008 Silver -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Government Collaboration for Self-Regulation</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  2008 Silver
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Collaboration with the Indian Government to spread self-regulation standards across the advertising ecosystem.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Column 2: International Recognitions (ICAS) & Industry Awards -->
-        <div class="awards-pillar-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-top: 5px solid #026095; border-radius: 20px; padding: 36px 32px; box-shadow: 0 4px 20px rgba(0, 33, 71, 0.04); display: flex; flex-direction: column;">
-          
-          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid #e2e8f0;">
-            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(2, 96, 149, 0.12); color: #026095; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; margin: 0 0 4px 0; line-height: 1.25;">
-                International Council for Ad Self-Regulation (ICAS)
-              </h3>
-              <span style="font-size: 0.8125rem; font-weight: 600; color: #026095; text-transform: uppercase; letter-spacing: 0.05em;">
-                Global Honors &amp; Industry Awards
-              </span>
-            </div>
-          </div>
-
-          <!-- Awards List -->
-          <div style="display: flex; flex-direction: column; gap: 20px; flex: 1;">
-            
-            <!-- 2021 Special Category -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Digital Suo-Motu Monitoring (NAMS)</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #f0fdfa; color: #007367; border: 1px solid rgba(0, 135, 121, 0.25); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  ICAS 2021 Award
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Special Category award for its extensive digital suo-motu monitoring through the NAMS initiative.
-              </p>
-            </div>
-
-            <!-- 2021 Best Awareness Raising -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Television Scroll Consumer Awareness</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #f0fdfa; color: #007367; border: 1px solid rgba(0, 135, 121, 0.25); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  ICAS 2021 Award
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Best Awareness Raising Initiative for the ASCI scroll telecast across nationwide television networks.
-              </p>
-            </div>
-
-            <!-- 2021 Special Mention -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Real-Money Gaming Guidelines</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  Special Mention
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Special mention in Best Sectoral Initiative category for efforts and regulatory recognition of Gaming Guidelines.
-              </p>
-            </div>
-
-            <!-- 2019 Special Recognition -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Guidelines for Celebrities in Advertising</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #f0fdfa; color: #007367; border: 1px solid rgba(0, 135, 121, 0.25); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  ICAS 2019 Award
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                Special Recognition at the first-ever 'Global Awards for Effective Advertising Self-Regulation'.
-              </p>
-            </div>
-
-            <!-- Excellence Award & DEI Award -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Conscious Patterns &amp; DEI Thought Leadership</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #fdf2f8; color: #9d174d; border: 1px solid #fbcfe8; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  Excellence &amp; DEI
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                <strong>Excellence Award:</strong> For the pioneering "Conscious Patterns Report," exposing dark patterns across top Indian apps.<br>
-                <strong>DEI Award:</strong> In collaboration with the Unstereotype Alliance for thought leadership in driving diversity and inclusion.
-              </p>
-            </div>
-
-            <!-- Maddies 2015 -->
-            <div style="padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-weight: 700; color: #0f172a; font-size: 1rem;">Maddies Mobile Awards 2015 (e4m)</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase;">
-                  Bronze Winner
-                </span>
-              </div>
-              <p style="margin: 0; font-size: 0.925rem; color: #475569; line-height: 1.55;">
-                ASCIOnline Mobile App wins Bronze in the Social / Not for Profit Campaign Category.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Annual Reports & Statutory Disclosures Executive Showcase -->
-  <section class="about-section about-reports-executive-section" id="annual-reports">
-    <!-- Top-Right Background Arc Graphic (Blue) -->
-    <svg class="events-bg-arc-top" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true">
-      <circle cx="550" cy="150" r="420" stroke="rgba(2, 96, 149, 0.28)" stroke-width="1.3" fill="none" />
-    </svg>
-    <!-- Bottom-Left Background Arc Graphic (Blue) -->
-    <svg class="events-bg-arc-bottom" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true">
-      <circle cx="100" cy="550" r="420" stroke="rgba(2, 96, 149, 0.28)" stroke-width="1.3" fill="none" />
-    </svg>
-
-    <div class="container">
-
-      <!-- Section Header -->
-      <div class="work-section-title-row">
-        <h2 class="exec-heading">Annual Reports &amp; Statutory Accounts</h2>
-        <a href="annual-reports.html" class="btn-exec-all-reports">
-          <span>Explore All 40+ Reports</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-      <p class="exec-intro-text" style="max-width: 780px; margin-bottom: 36px;">
-        Review four decades of voluntary self-regulation, audited statutory balance sheets, and Consumer Complaints
-        Council (CCC) adjudication metrics.
-      </p>
-
-      <!-- Split 2-Column Showcase -->
-      <div class="exec-reports-split">
-
-        <!-- Left Column: Featured 40th Milestone Spotlight -->
-        <div class="exec-featured-card">
-          <div>
-            <div class="exec-badge-group">
-              <span class="exec-badge-milestone">&#9733; 40th Milestone Edition</span>
-              <span class="exec-badge-year">FY 2025–26</span>
-              <span class="exec-badge-statutory">Statutory Accounts</span>
-            </div>
-            <h3 class="exec-featured-title">ASCI Annual Report <span class="font-inter">2025–2026</span></h3>
-            <p class="exec-featured-desc">
-              The flagship 40-year milestone publication detailing ASCI's constitutional evolution, audited accounts,
-              CCC adjudication milestones, expansion of the ASCI Academy, and AI-powered proactive digital monitoring.
-            </p>
-
-            <div class="exec-feat-highlights">
-              <div class="exec-feat-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>Audited Balance Sheet &amp; Statutory Filings</span>
-              </div>
-              <div class="exec-feat-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>12,400+ Total Ads Examined &amp; Adjudicated</span>
-              </div>
-              <div class="exec-feat-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                <span>82%+ Voluntary Compliance Benchmark</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="exec-featured-action-row">
-            <a href="https://www.ascionline.in/wp-content/uploads/2026/09/Annual-Report-2025-26.pdf" target="_blank"
-              rel="noopener noreferrer" class="btn-exec-download-main">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download 40th Annual Report</span>
-            </a>
-            <span class="exec-file-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#026095" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-              </svg>
-              <span>Official PDF &bull; 64 Pages</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Right Column: Past Editions Stack -->
-        <div class="exec-archive-stack">
-
-          <!-- Dossier Item 1: 2024-25 -->
-          <div class="exec-dossier-item">
-            <div class="exec-dossier-info">
-              <div class="exec-dossier-top">
-                <span class="exec-dossier-year">2024–25</span>
-                <span class="exec-dossier-badge">Digital Edition</span>
-              </div>
-              <h4 class="exec-dossier-title">Annual Report 2024–2025</h4>
-              <p class="exec-dossier-subtitle">Influencer guidelines, dark patterns &amp; sector compliance metrics</p>
-            </div>
-            <a href="https://www.ascionline.in/wp-content/uploads/2025/08/ASCI-Annual-Report-Digital-2024-25.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-exec-download-sm">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>PDF</span>
-            </a>
-          </div>
-
-          <!-- Dossier Item 2: 2023-24 -->
-          <div class="exec-dossier-item">
-            <div class="exec-dossier-info">
-              <div class="exec-dossier-top">
-                <span class="exec-dossier-year">2023–24</span>
-                <span class="exec-dossier-badge">Statutory Accounts</span>
-              </div>
-              <h4 class="exec-dossier-title">Annual Report 2023–2024</h4>
-              <p class="exec-dossier-subtitle">Audited balance sheet &amp; co-regulatory government partnerships</p>
-            </div>
-            <a href="https://www.ascionline.in/wp-content/uploads/2024/09/Annual-Report-2023-24.pdf" target="_blank"
-              rel="noopener noreferrer" class="btn-exec-download-sm">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>PDF</span>
-            </a>
-          </div>
-
-          <!-- Dossier Item 3: 2022-23 -->
-          <div class="exec-dossier-item">
-            <div class="exec-dossier-info">
-              <div class="exec-dossier-top">
-                <span class="exec-dossier-year">2022–23</span>
-                <span class="exec-dossier-badge">Adjudication Review</span>
-              </div>
-              <h4 class="exec-dossier-title">Annual Report 2022–2023</h4>
-              <p class="exec-dossier-subtitle">Complaints Council findings &amp; proactive digital monitoring rollout
-              </p>
-            </div>
-            <a href="https://www.ascionline.in/wp-content/uploads/2023/09/ASCI-Annual-Report-2022-2023_Webready.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-exec-download-sm">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>PDF</span>
-            </a>
-          </div>
-
-          <!-- Bottom Archive Link Card -->
-          <div class="exec-archive-footer-card">
-            <div class="exec-archive-footer-text">
-              <strong>Looking for Historic Archives?</strong>
-              <span>Complete 40-year statutory records from 1985 to 2026.</span>
-            </div>
-            <a href="annual-reports.html" class="btn-exec-archive-explore">
-              <span>View All 40 &rarr;</span>
-            </a>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 7. Our Past Campaigns Section -->
-  <section class="about-section" id="campaigns">
-    <div class="container">
-      <div class="work-section-title-row">
-        <h2 class="section-heading">Our Past Campaigns</h2>
-        <a href="campaigns.html" class="btn-explore-campaigns">
-          <span>Explore All 110+ Campaigns</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-      <p class="section-intro-text" style="max-width: 720px; margin-bottom: 36px;">
-        ASCI regularly produces nationwide multimedia campaigns empowering citizens, youth, and digital creators to
-        recognize misleading advertisements and uphold truthful commercial communication.
-      </p>
-
-      <div class="campaigns-grid">
-        <!-- Campaign Card 1: #ChupNaBaitho -->
-        <div class="campaign-card" role="button" tabindex="0" onclick="openAboutCampaignModal(0)"
-          onkeydown="if(event.key==='Enter')openAboutCampaignModal(0)"
-          aria-label="Play #ChupNaBaitho Consumer Awareness Campaign Film">
-          <div class="campaign-card-thumb">
-            <img src="https://img.youtube.com/vi/8WTwrza9Vrg/hqdefault.jpg"
-              alt="#ChupNaBaitho Consumer Awareness Campaign" loading="lazy" />
-            <div class="campaign-card-play" aria-label="Watch Video">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
-              </svg>
-            </div>
-          </div>
-          <div class="campaign-card-body">
-            <span class="campaign-tag">Video Campaign</span>
-            <h3 class="campaign-title">#ChupNaBaitho</h3>
-            <p class="campaign-desc">
-              A high-visibility public movement encouraging consumers across India to stand up against misleading
-              advertisements and lodge complaints.
-            </p>
-            <div class="campaign-card-footer">
-              <span class="campaign-meta">Over 10M+ Impressions</span>
-              <span
-                style="color: var(--color-asci-teal); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                Watch Film &rarr;
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Campaign Card 2: Spot the Dark Pattern -->
-        <div class="campaign-card" role="button" tabindex="0" onclick="openAboutCampaignModal(1)"
-          onkeydown="if(event.key==='Enter')openAboutCampaignModal(1)" aria-label="View Spot the Dark Pattern Artwork">
-          <div class="campaign-card-thumb">
-            <img src="https://www.ascionline.in/wp-content/uploads/2025/04/Influencers_01-1024x1024.jpg"
-              alt="Influencer Guidelines &amp; Dark Patterns" loading="lazy" />
-          </div>
-          <div class="campaign-card-body">
-            <span class="campaign-tag">Digital Transparency</span>
-            <h3 class="campaign-title">Spot the Dark Pattern</h3>
-            <p class="campaign-desc">
-              A creator-led initiative exposing sneaky subscription traps, false urgency countdown clocks, and covert
-              user interface trickery.
-            </p>
-            <div class="campaign-card-footer">
-              <span class="campaign-meta">National Awareness Drive</span>
-              <span
-                style="color: var(--color-asci-teal); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                View Artwork &rarr;
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Campaign Card 3: Endorser Due Diligence -->
-        <div class="campaign-card" role="button" tabindex="0" onclick="openAboutCampaignModal(2)"
-          onkeydown="if(event.key==='Enter')openAboutCampaignModal(2)"
-          aria-label="Play Endorser Due Diligence PSA Film">
-          <div class="campaign-card-thumb">
-            <img src="https://img.youtube.com/vi/8epiDSIwXxw/hqdefault.jpg" alt="Endorser Due Diligence Film"
-              loading="lazy" />
-            <div class="campaign-card-play" aria-label="Watch Video">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
-              </svg>
-            </div>
-          </div>
-          <div class="campaign-card-body">
-            <span class="campaign-tag">Influencer Compliance</span>
-            <h3 class="campaign-title">Endorser Due Diligence</h3>
-            <p class="campaign-desc">
-              Educating celebrities, brand endorsers, and creators on verifying product claims and upholding clear
-              commercial disclosures.
-            </p>
-            <div class="campaign-card-footer">
-              <span class="campaign-meta">90%+ Creator Compliance</span>
-              <span
-                style="color: var(--color-asci-teal); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                Watch Film &rarr;
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Campaigns Lightbox Modal with Left & Right Navigation Arrows -->
-  <div class="media-modal-backdrop" id="aboutCampaignModal" onclick="closeAboutCampaignModalOnBackdrop(event)">
-    <div class="media-modal-container">
-      <div class="media-modal-header">
-        <div class="media-modal-header-left">
-          <div class="media-modal-title" id="aboutModalTitle">Campaign Media</div>
-          <div class="media-modal-counter" id="aboutModalCounter">1 of 3</div>
-        </div>
-        <button class="media-modal-close-btn" onclick="closeAboutCampaignModal()" aria-label="Close modal">✕</button>
-      </div>
-
-      <div class="media-modal-player-wrap" id="aboutModalPlayerContent">
-        <!-- Injected dynamically -->
-      </div>
-
-      <!-- Previous & Next Navigation Arrows -->
-      <button class="modal-nav-btn modal-prev-btn" onclick="navigateAboutCampaignModal(-1)"
-        aria-label="Previous campaign">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-      <button class="modal-nav-btn modal-next-btn" onclick="navigateAboutCampaignModal(1)" aria-label="Next campaign">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
-
-      <div class="media-modal-footer">
-        <span id="aboutModalMetaYear">Campaign Year: 2021</span>
-        <div class="media-modal-footer-nav-hint">Tip: Use &larr; &rarr; arrow keys or buttons to navigate</div>
-        <div class="media-modal-footer-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-external-link" id="aboutModalExternalLink">
-            <span>Watch on YouTube</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-          <a href="campaigns.html" class="btn-modal-all-campaigns">
-            <span>Explore All 110+ &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 8. Explore Careers with ASCI Section -->
-  <section class="about-section" id="careers" style="background-color: #ffffff;">
-    <div class="container">
-      <div class="careers-banner-card" style="background: linear-gradient(135deg, #093b32 0%, #008779 100%); border-radius: 20px; padding: 44px 48px; display: flex; align-items: center; justify-content: space-between; gap: 36px; color: #ffffff !important; box-shadow: 0 12px 32px rgba(9, 59, 50, 0.15);">
-        <div class="careers-content" style="flex: 1;">
-          <h2 class="section-heading" style="color: #ffffff !important; margin-bottom: 12px;">
-            Explore Careers with ASCI
-          </h2>
-          <p style="color: #ffffff !important; opacity: 0.95; font-size: 1.05rem; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
-            Work at the intersection of law, technology, creative media, and consumer protection. Help us uphold truth,
-            decency, and fairness in advertising for over 1.4 billion citizens across India.
+      <div class="fa4-careers-grid">
+        <div>
+          <h2 class="fa4-section-title">Careers at ASCI</h2>
+          <p class="fa4-body-p">
+            Work at the intersection of law, technology, creative media, and consumer protection. Help us uphold truth, decency, and fairness in advertising for over 1.4 billion citizens across India.
           </p>
-          <div class="careers-roles-pills" style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <span class="career-pill" style="color: #ffffff !important; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35); padding: 6px 14px; border-radius: 9999px; font-size: 0.8125rem; font-weight: 500;">Legal &amp; Regulatory Review</span>
-            <span class="career-pill" style="color: #ffffff !important; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35); padding: 6px 14px; border-radius: 9999px; font-size: 0.8125rem; font-weight: 500;">AI &amp; Digital Monitoring</span>
-            <span class="career-pill" style="color: #ffffff !important; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35); padding: 6px 14px; border-radius: 9999px; font-size: 0.8125rem; font-weight: 500;">Consumer Advocacy</span>
-            <span class="career-pill" style="color: #ffffff !important; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35); padding: 6px 14px; border-radius: 9999px; font-size: 0.8125rem; font-weight: 500;">ASCI Academy Training</span>
-          </div>
+          <a href="careers.html" class="fa4-btn-teal">
+            <span>Explore More</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
-        <div class="careers-action-side">
-          <div style="display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 210px;">
-            <a href="careers.html" class="btn-careers-positions" style="color: #ffffff !important; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255, 255, 255, 0.18); border: 1.5px solid rgba(255, 255, 255, 0.8); padding: 12px 24px; border-radius: 9999px; font-weight: 600; font-size: 0.95rem; text-decoration: none;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-              <span style="color: #ffffff !important;">View Open Positions</span>
-            </a>
-            <a href="mailto:careers@ascionline.in?subject=Application%20for%20Career%20at%20ASCI" class="btn-careers-apply" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #ffffff !important; color: #093b32 !important; font-weight: 600; font-size: 0.95rem; padding: 13px 26px; border-radius: 9999px; text-decoration: none;">
-              <span style="color: #093b32 !important;">Apply &amp; Send CV</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
+        <div class="fa4-career-card">
+          <div class="fa4-career-card-top">
+            <div class="fa4-career-icon-title">
+              <div class="fa4-career-badge">
+                <img src="assets/images/about/imgBook1.svg" alt="">
+              </div>
+              <div>
+                <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-size: 1.15rem; font-weight: 700; color: #111111; margin: 0 0 4px 0;">
+                  Legal &amp; Regulatory Review Specialist
+                </h3>
+                <div style="font-size: 0.85rem; font-weight: 600; color: #04a585;">Experience: 3–5 Years</div>
+                <div style="font-size: 0.82rem; color: #64748b;">Full-Time | Mumbai / Hybrid</div>
+              </div>
+            </div>
+            <a href="careers.html" class="fa4-apply-pill">Apply now &rarr;</a>
           </div>
-          <span style="font-size: 0.8125rem; color: #ffffff !important; opacity: 0.85; display: block; margin-top: 10px; text-align: center;">
-            careers@ascionline.in
-          </span>
+          <div style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 6px;">Role Overview</div>
+          <p style="font-size: 0.9rem; line-height: 1.6; color: #334155; margin: 0 0 14px 0;">
+            Examine consumer grievances and advertiser responses against the ASCI Code, Consumer Protection Act, 2019, and relevant sectoral statutes. Prepare objective case dossiers for Consumer Complaints Council (CCC) weekly adjudication hearings.
+          </p>
+          <a href="careers.html" style="font-size: 0.88rem; font-weight: 600; color: #04a585; text-decoration: none;">Details &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 9. ASCI Explained Section -->
-  <section class="about-section" id="asci-explained">
-    <div class="container">
-      <div class="work-section-title-row">
-        <h2 class="section-heading">ASCI Explained</h2>
-        <a href="asci-explained.html" class="btn-explore-campaigns">
-          <span>Explore All 19 Explainer Videos</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </div>
-      <p class="section-intro-text" style="max-width: 720px; margin-bottom: 36px;">
-        Learn about ASCI and self-regulation in advertising, covering the ASCI Code, complaint management, compliance,
-        fairness, and initiatives for responsible ads. Watch official explainer video films across core governance
-        topics.
-      </p>
-
-      <div class="campaigns-grid">
-        <!-- Explainer Card 1: Self-Regulation & ASCI -->
-        <div class="campaign-card" role="button" tabindex="0" onclick="openAboutExplainedModal(0)"
-          onkeydown="if(event.key==='Enter')openAboutExplainedModal(0)"
-          aria-label="Play Self-Regulation & ASCI Explainer Film">
-          <div class="campaign-card-thumb">
-            <img src="https://img.youtube.com/vi/9ftdKChre9U/hqdefault.jpg" alt="Self-Regulation & ASCI"
-              loading="lazy" />
-            <div class="campaign-card-play" aria-label="Watch Video">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
-              </svg>
-            </div>
-          </div>
-          <div class="campaign-card-body">
-            <span class="campaign-tag">Mandate &amp; Framework</span>
-            <h3 class="campaign-title">Self-Regulation &amp; ASCI</h3>
-            <p class="campaign-desc">
-              Understanding the philosophy, structure, and foundation of self-regulation in Indian advertising and
-              ASCI's role in protecting consumers.
-            </p>
-            <div class="campaign-card-footer">
-              <span class="campaign-meta">Self-Regulation Foundations</span>
-              <span
-                style="color: var(--color-asci-teal); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                Watch Film &rarr;
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Explainer Card 2: Overview of The ASCI Code -->
-        <div class="campaign-card" role="button" tabindex="0" onclick="openAboutExplainedModal(1)"
-          onkeydown="if(event.key==='Enter')openAboutExplainedModal(1)"
-          aria-label="Play Overview of The ASCI Code Explainer Film">
-          <div class="campaign-card-thumb">
-            <img src="https://img.youtube.com/vi/EjMGv8mQOrU/hqdefault.jpg" alt="Overview of The ASCI Code"
-              loading="lazy" />
-            <div class="campaign-card-play" aria-label="Watch Video">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
-              </svg>
-            </div>
-          </div>
-          <div class="campaign-card-body">
-            <span class="campaign-tag">The ASCI Code</span>
-            <h3 class="campaign-title">Overview of The ASCI Code</h3>
-            <p class="campaign-desc">
-              An essential primer on the core principles and four fundamental chapters of the Advertising Standards
-              Council of India Code.
-            </p>
-            <div class="campaign-card-footer">
-              <span class="campaign-meta">Code Architecture</span>
-              <span
-                style="color: var(--color-asci-teal); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                Watch Film &rarr;
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Explainer Card 3: Chapter 1 of the ASCI Code - Misleading Ads -->
-        <div class="campaign-card" role="button" tabindex="0" onclick="openAboutExplainedModal(2)"
-          onkeydown="if(event.key==='Enter')openAboutExplainedModal(2)"
-          aria-label="Play Chapter 1 of the ASCI Code - Misleading Ads Explainer Film">
-          <div class="campaign-card-thumb">
-            <img src="https://img.youtube.com/vi/CAetoWmQJ14/hqdefault.jpg"
-              alt="Chapter 1 of the ASCI Code - Misleading Ads" loading="lazy" />
-            <div class="campaign-card-play" aria-label="Watch Video">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 3 20 12 6 21 6 3"></polygon>
-              </svg>
-            </div>
-          </div>
-          <div class="campaign-card-body">
-            <span class="campaign-tag">The ASCI Code</span>
-            <h3 class="campaign-title">Chapter 1 of the ASCI Code - Misleading Ads</h3>
-            <p class="campaign-desc">
-              Standards ensuring advertisements are truthful, honest, and do not mislead consumers through ambiguous
-              claims, exaggerations, or omissions.
-            </p>
-            <div class="campaign-card-footer">
-              <span class="campaign-meta">Honest Representations</span>
-              <span
-                style="color: var(--color-asci-teal); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-                Watch Film &rarr;
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About ASCI Explained Lightbox Modal with Left & Right Navigation Arrows -->
-  <div class="media-modal-backdrop" id="aboutExplainedModal" onclick="closeAboutExplainedModalOnBackdrop(event)">
-    <div class="media-modal-container">
-      <div class="media-modal-header">
-        <div class="media-modal-header-left">
-          <div class="media-modal-title" id="aboutExplainedModalTitle">ASCI Explainer Video</div>
-          <div class="media-modal-counter" id="aboutExplainedModalCounter">1 of 3</div>
-        </div>
-        <button class="media-modal-close-btn" onclick="closeAboutExplainedModal()" aria-label="Close modal">✕</button>
-      </div>
-
-      <div class="media-modal-player-wrap" id="aboutExplainedPlayerContent">
-        <!-- Injected dynamically -->
-      </div>
-
-      <!-- Previous & Next Navigation Arrows -->
-      <button class="modal-nav-btn modal-prev-btn" onclick="navigateAboutExplainedModal(-1)"
-        aria-label="Previous explainer video">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-      <button class="modal-nav-btn modal-next-btn" onclick="navigateAboutExplainedModal(1)"
-        aria-label="Next explainer video">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
-
-      <div class="media-modal-footer">
-        <span id="aboutExplainedMetaTopic">Topic: Overview</span>
-        <div class="media-modal-footer-nav-hint">Tip: Use &larr; &rarr; arrow keys or buttons to navigate</div>
-        <div class="media-modal-footer-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-external-link"
-            id="aboutExplainedExternalLink">
-            <span>Watch on YouTube</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-          <a href="asci-explained.html" class="btn-modal-all-campaigns">
-            <span>Explore All 19 Videos &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-<!-- Hero Callout Banner: Responsible advertising is a shared responsibility -->
-
-    <!-- Footer -->
-    <!-- CTA Callout Section: Responsible Advertising & Newsletter -->
-  <section class="cta-callout-section">
+<section class="cta-callout-section">
     <div class="container cta-callout-container">
       <div class="cta-split-grid">
         <!-- Left Column: Explore membership -->

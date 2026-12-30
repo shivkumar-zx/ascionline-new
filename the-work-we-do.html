@@ -4648,8 +4648,8 @@ h3, h4, h5, h6,
     /* Section 2: What We Cover */
     .fw-cover-banner {
       position: relative;
-      background: #14181f;
-      padding: 72px 0 130px;
+      background: #1a1a1a;
+      padding: 72px 0 210px;
       overflow: hidden;
     }
     .fw-cover-banner-bg {
@@ -4658,62 +4658,70 @@ h3, h4, h5, h6,
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.34;
+      object-position: center top;
+      filter: grayscale(100%);
+      opacity: 0.68;
     }
     .fw-cover-banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(17, 24, 39, 0.92) 0%, rgba(17, 24, 39, 0.68) 60%, rgba(17, 24, 39, 0.5) 100%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0.25) 100%);
     }
     .fw-cover-banner .container { position: relative; z-index: 2; }
     .fw-cover-cards-wrap {
       position: relative;
       z-index: 3;
-      margin-top: -92px;
+      margin-top: -172px;
       margin-bottom: 56px;
     }
     .fw-cover-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 22px;
+      gap: 24px;
     }
     .fw-cover-card {
-      border-radius: 16px;
-      padding: 32px 24px;
+      border-radius: 18px;
+      padding: 40px 26px 38px;
+      min-height: 310px;
       color: #ffffff;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      justify-content: flex-start;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
     }
     .fw-cover-card-icon {
-      width: 52px;
-      height: 52px;
-      margin-bottom: 18px;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .fw-cover-card-icon img {
-      width: 44px;
-      height: 44px;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
       filter: brightness(0) invert(1);
     }
     .fw-cover-card h3 {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 1.5625rem;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.28;
-      margin: 0 0 12px 0;
+      font-family: 'Inter', var(--font-sans) !important;
+      font-size: 1.45rem !important;
+      font-weight: 600 !important;
+      color: #ffffff !important;
+      line-height: 1.25 !important;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 14px 0;
     }
     .fw-cover-card p {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 1.125rem;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.96);
+      font-family: 'Inter', var(--font-sans) !important;
+      font-size: 1.05rem !important;
+      line-height: 1.48 !important;
+      color: rgba(255, 255, 255, 0.96) !important;
       margin: 0;
     }
 
@@ -4883,7 +4891,7 @@ h3, h4, h5, h6,
     .fw-impact-band {
       position: relative;
       padding: 72px 0;
-      background: #111827;
+      background: #1a1a1a;
       overflow: hidden;
     }
     .fw-impact-bg {
@@ -4892,12 +4900,13 @@ h3, h4, h5, h6,
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.48;
+      filter: grayscale(100%);
+      opacity: 0.62;
     }
     .fw-impact-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(17, 24, 39, 0.72) 0%, rgba(17, 24, 39, 0.35) 100%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.25) 100%);
     }
     .fw-impact-band .container { position: relative; z-index: 2; }
     .fw-impact-card {

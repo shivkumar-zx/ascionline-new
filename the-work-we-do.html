@@ -3659,8 +3659,8 @@ button {
 }
 
 /* ================= TEXT RIGHT AFTER TITLE: 1.1rem, line-height: 1.6, color: #4b5563 ================= */
-h1 + p,
-h2 + p,
+h1 + p:not(.fw-hero-desc):not(.fw-body-text):not(.fa4-hero-desc):not(.fa4-body-p),
+h2 + p:not(.fw-hero-desc):not(.fw-body-text):not(.fa4-hero-desc):not(.fa4-body-p),
 .hero-title + p,
 .section-headline + p,
 .section-heading + p,
@@ -3819,45 +3819,6 @@ h3, h4, h5, h6,
   <link rel="stylesheet" href="assets/site-header.css">
   <link rel="stylesheet" href="assets/site-footer.css">
     <style id="unified-heading-scale">
-  /* Unified Heading Scale: H1 48px (3rem), H2 36px (2.25rem), H3 20px (1.25rem) */
-  html body main h1,
-  html body section h1,
-  html body .academy-hero-title,
-  html body .about-page-title,
-  html body .selfreg-hero-title,
-  html body .timeline-page-title,
-  html body .directory-page-title,
-  html body .work-page-title,
-  html body .course-hero-title {
-    font-size: clamp(2rem, 3.75vw, 3rem) !important;
-  }
-  html body main h2:not(.cta-callout-title):not(.search-modal-title),
-  html body section h2:not(.cta-callout-title):not(.search-modal-title),
-  html body #purpose .section-heading,
-  html body .section-headline,
-  html body .section-heading,
-  html body .academy-section-title,
-  html body .exec-heading,
-  html body .work-main-title,
-  html body .featured-report-title {
-    font-size: clamp(1.65rem, 2.8vw, 2.25rem) !important;
-  }
-  html body .exec-heading,
-  html body .work-main-title,
-  html body .featured-report-title {
-    font-family: var(--font-serif) !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.015em !important;
-  }
-  html body main h3:not(.megamenu-highlight-title):not(.careers-modal-title),
-  html body section h3:not(.megamenu-highlight-title):not(.careers-modal-title),
-  html body .report-card-title {
-    font-size: 1.25rem !important;
-  }
-  html body .report-card-title {
-    font-family: var(--font-sans, 'Inter', sans-serif) !important;
-    font-variant-numeric: tabular-nums;
-  }
   .cta-callout-section p,
   .cta-callout-section .cta-callout-desc,
   .cta-callout-desc {

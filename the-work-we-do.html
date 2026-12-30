@@ -4617,26 +4617,28 @@ h3, h4, h5, h6,
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.875rem;
-      color: #64748b;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.125rem;
+      color: #111111;
       margin-bottom: 18px;
     }
-    .fw-breadcrumb a { color: #04a585; text-decoration: none; font-weight: 500; }
+    .fw-breadcrumb a { color: #111111; text-decoration: none; font-weight: 400; }
+    .fw-breadcrumb a:hover { color: #04a585; }
     .fw-hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4vw, 3.25rem);
-      font-weight: 500;
+      font-size: clamp(2.75rem, 4.5vw, 4.5rem);
+      font-weight: 400;
       color: #111111;
-      line-height: 1.15;
+      line-height: 1.22;
       letter-spacing: -0.015em;
-      margin: 0 0 16px 0;
+      margin: 0 0 18px 0;
     }
     .fw-hero-desc {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 1.08rem;
-      line-height: 1.65;
+      font-family: 'Inter', var(--font-sans);
+      font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+      line-height: 1.5;
       color: #444444;
-      max-width: 860px;
+      max-width: 1047px;
       margin: 0;
     }
 
@@ -4667,18 +4669,18 @@ h3, h4, h5, h6,
     }
     .fw-section-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+      font-size: clamp(2.25rem, 3.75vw, 3.75rem);
       font-weight: 500;
       color: #111111;
       line-height: 1.2;
-      margin: 0 0 18px 0;
+      margin: 0 0 20px 0;
     }
     .fw-body-text {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.98rem;
-      line-height: 1.7;
-      color: #444444;
-      margin: 0 0 14px 0;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: #111111;
+      margin: 0 0 16px 0;
     }
     .fw-body-text:last-child { margin-bottom: 0; }
 
@@ -4739,18 +4741,18 @@ h3, h4, h5, h6,
       filter: brightness(0) invert(1);
     }
     .fw-cover-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 500;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.5625rem;
+      font-weight: 600;
       color: #ffffff;
-      line-height: 1.3;
-      margin: 0 0 10px 0;
+      line-height: 1.28;
+      margin: 0 0 12px 0;
     }
     .fw-cover-card p {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.94);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.96);
       margin: 0;
     }
 
@@ -4761,7 +4763,7 @@ h3, h4, h5, h6,
     }
     .fw-not-cover-layout {
       display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
+      grid-template-columns: 340px minmax(0, 1fr);
       gap: 44px;
       align-items: start;
     }
@@ -4773,22 +4775,22 @@ h3, h4, h5, h6,
     .fw-nc-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
     }
     .fw-nc-num {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 1.5rem;
+      font-family: 'Inter', var(--font-sans);
+      font-size: clamp(2rem, 3vw, 3.125rem);
       font-weight: 400;
       color: #ed2f45;
-      line-height: 1.1;
+      line-height: 1;
       flex-shrink: 0;
-      min-width: 30px;
+      min-width: 56px;
     }
     .fw-nc-text {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: #334155;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: #111111;
       margin: 0;
     }
     .fw-nc-note {
@@ -4796,10 +4798,10 @@ h3, h4, h5, h6,
       border: 1px solid #fecdd3;
       background: #fffafa;
       border-radius: 12px;
-      padding: 16px 24px;
+      padding: 18px 24px;
       text-align: center;
-      font-size: 0.92rem;
-      color: #334155;
+      font-size: 1.125rem;
+      color: #111111;
     }
 
     /* Section 3: ASCI Academy Navy Band */
@@ -4848,12 +4850,12 @@ h3, h4, h5, h6,
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
     }
     .fw-proactive-card h3 {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 1.12rem;
-      font-weight: 700;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.5625rem;
+      font-weight: 600;
       color: #111111;
       margin: 0 0 12px 0;
-      line-height: 1.35;
+      line-height: 1.25;
     }
 
     /* Section 5: Working with Others */
@@ -4901,18 +4903,18 @@ h3, h4, h5, h6,
       filter: brightness(0) invert(1);
     }
     .fw-bento-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 500;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.5625rem;
+      font-weight: 600;
       color: #ffffff;
-      line-height: 1.3;
-      margin: 0 0 12px 0;
+      line-height: 1.25;
+      margin: 0 0 14px 0;
     }
     .fw-bento-card p {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.92rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.94);
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.96);
       margin: 0;
     }
 
@@ -4940,25 +4942,25 @@ h3, h4, h5, h6,
     .fw-impact-card {
       background: #04a585;
       border-radius: 20px;
-      padding: 42px 44px;
+      padding: 48px 52px;
       color: #ffffff;
-      max-width: 600px;
+      max-width: 720px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
     }
     .fw-impact-card h2 {
       font-family: var(--font-serif);
-      font-size: 2.2rem;
+      font-size: clamp(2.25rem, 3.75vw, 3.75rem);
       font-weight: 500;
       color: #ffffff;
-      margin: 0 0 18px 0;
+      margin: 0 0 20px 0;
       line-height: 1.2;
     }
     .fw-impact-card p {
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.95);
-      margin: 0 0 14px 0;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.96);
+      margin: 0 0 16px 0;
     }
     .fw-impact-card p:last-child { margin-bottom: 0; }
 

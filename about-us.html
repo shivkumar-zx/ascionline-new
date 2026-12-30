@@ -7650,12 +7650,18 @@ h3 .heading-num {
       filter: grayscale(0%);
       transform: scale(1.03);
     }
+    .fa4-hero .container,
+    .fa4-grid-band .container,
+    .fa4-editorial-band .container,
+    .fa4-careers-band .container {
+      max-width: min(1560px, 92vw) !important;
+    }
     .fa4-card-title {
       font-family: 'Inter', var(--font-sans);
-      font-size: 25px;
+      font-size: clamp(1.125rem, 1.35vw, 1.5625rem);
       font-weight: 600;
       color: #000000;
-      line-height: 26px;
+      line-height: 1.25;
       letter-spacing: 0;
       margin: 0;
     }
@@ -7862,7 +7868,7 @@ h3 .heading-num {
           <div class="fa4-card-thumb" style="border-top-color: #f89e1b;">
             <img src="assets/images/about/imgCloseUpBusinessmanWritingSummaryCopy1.png" alt="Annual Reports &amp; Transparency Publications" loading="lazy">
           </div>
-          <h2 class="fa4-card-title">Annual Reports &amp; Transparency Publications</h2>
+          <h2 class="fa4-card-title">Annual Reports &amp;<br>Transparency Publications</h2>
         </a>
 
         <a href="campaigns.html" class="fa4-card-link">

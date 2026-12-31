@@ -4733,9 +4733,9 @@ h3, h4, h5, h6,
     }
     .fhm-deck-bg {
       position: sticky;
-      top: 0;
-      height: 100vh;
-      margin-bottom: -100vh;
+      top: 116px;
+      height: calc(100vh - 116px);
+      margin-bottom: calc(116px - 100vh);
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
@@ -4748,7 +4748,7 @@ h3, h4, h5, h6,
       pointer-events: none;
     }
     .fhm-deck-arc-top {
-      top: -60px;
+      top: -120px;
       left: -150px;
     }
     .fhm-deck-arc-bottom {

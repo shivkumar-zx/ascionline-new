@@ -4893,6 +4893,40 @@ h3, h4, h5, h6,
       .fhm-stack-tab-right { display: none; }
       .fhm-stack-tab-left { padding: 14px 24px; font-size: 1.35rem; }
     }
+    .fhm-deck-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .fhm-deck-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #111111;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .fhm-deck-btn:hover {
+      border-color: #04a585;
+      color: #04a585;
+    }
+    .fhm-deck-counter {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #64748b;
+      min-width: 48px;
+      text-align: center;
+    }
   </style>
 
 </head>
@@ -5665,6 +5699,11 @@ h3, h4, h5, h6,
           </div>
         </div>
         <div class="fhm-stack-tabs" id="fhmStackTabs"></div>
+        <div class="fhm-deck-nav">
+          <button type="button" class="fhm-deck-btn" id="fhmPrevBtn" aria-label="Previous milestone era">&larr;</button>
+          <span class="fhm-deck-counter" id="fhmCounter">1 / 9</span>
+          <button type="button" class="fhm-deck-btn" id="fhmNextBtn" aria-label="Next milestone era">&rarr;</button>
+        </div>
       </div>
     </div>
   </section>
@@ -5679,41 +5718,58 @@ h3, h4, h5, h6,
       var watermarkEl = document.getElementById("fhmYearWatermark");
       var bulletsEl = document.getElementById("fhmBullets");
       var tabsEl = document.getElementById("fhmStackTabs");
+      var prevBtn = document.getElementById("fhmPrevBtn");
+      var nextBtn = document.getElementById("fhmNextBtn");
+      var counterEl = document.getElementById("fhmCounter");
       if (!cardEl || !tabsEl) return;
 
       function renderTabs() {
         tabsEl.innerHTML = "";
-        var others = [];
-        for (var i = 0; i < milestones.length; i++) {
-          if (i !== activeIdx) others.push({ idx: i, data: milestones[i] });
+        var widths = [94, 88, 82];
+        for (var offset = 1; offset <= 3; offset++) {
+          (function (step) {
+            var targetIdx = (activeIdx + step) % milestones.length;
+            var data = milestones[targetIdx];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "fhm-stack-tab";
+            btn.style.width = widths[step - 1] + "%";
+            btn.setAttribute("aria-label", "View milestones for " + data.year);
+
+            var left = document.createElement("div");
+            left.className = "fhm-stack-tab-left";
+            left.style.background = data.color;
+            left.textContent = data.year;
+
+            var right = document.createElement("div");
+            right.className = "fhm-stack-tab-right";
+            var arrow = document.createElement("span");
+            arrow.textContent = "\u2192";
+            arrow.style.color = data.color;
+            arrow.style.fontWeight = "600";
+            right.appendChild(arrow);
+
+            btn.appendChild(left);
+            btn.appendChild(right);
+            btn.addEventListener("click", function () {
+              selectEra(targetIdx);
+            });
+            tabsEl.appendChild(btn);
+          })(offset);
         }
-        others.forEach(function (entry, pos) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "fhm-stack-tab";
-          var pct = Math.max(76, 95 - pos * 2.5);
-          btn.style.width = pct + "%";
-          btn.setAttribute("aria-label", "View milestones for " + entry.data.year);
+        if (counterEl) {
+          counterEl.textContent = (activeIdx + 1) + " / " + milestones.length;
+        }
+      }
 
-          var left = document.createElement("div");
-          left.className = "fhm-stack-tab-left";
-          left.style.background = entry.data.color;
-          left.textContent = entry.data.year;
-
-          var right = document.createElement("div");
-          right.className = "fhm-stack-tab-right";
-          var arrow = document.createElement("span");
-          arrow.textContent = "\u2192";
-          arrow.style.color = entry.data.color;
-          arrow.style.fontWeight = "600";
-          right.appendChild(arrow);
-
-          btn.appendChild(left);
-          btn.appendChild(right);
-          btn.addEventListener("click", function () {
-            selectEra(entry.idx);
-          });
-          tabsEl.appendChild(btn);
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          selectEra((activeIdx - 1 + milestones.length) % milestones.length);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          selectEra((activeIdx + 1) % milestones.length);
         });
       }
 

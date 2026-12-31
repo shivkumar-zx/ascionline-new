@@ -4841,21 +4841,14 @@ h3, h4, h5, h6,
       position: relative;
       z-index: 2;
     }
-    .fw-working-arc-top,
-    .fw-working-arc-bottom {
+    .fw-working-arc-top {
       position: absolute;
+      top: -150px;
+      left: -150px;
       width: 700px;
       height: 700px;
       pointer-events: none;
       z-index: 1;
-    }
-    .fw-working-arc-top {
-      top: -100px;
-      right: -150px;
-    }
-    .fw-working-arc-bottom {
-      bottom: -150px;
-      left: -150px;
     }
     .fw-working-header {
       display: grid;
@@ -5154,10 +5147,7 @@ h3, h4, h5, h6,
   <!-- Section 5: Working with Others -->
   <section class="fw-working-band" id="working-with-others">
     <svg class="fw-working-arc-top" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="550" cy="150" r="420" stroke="rgba(0, 135, 121, 0.28)" stroke-width="1.5" fill="none"></circle>
-    </svg>
-    <svg class="fw-working-arc-bottom" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="100" cy="550" r="420" stroke="rgba(0, 136, 203, 0.25)" stroke-width="1.5" fill="none"></circle>
+      <circle cx="150" cy="150" r="420" stroke="rgba(0, 135, 121, 0.25)" stroke-width="1.5" fill="none"></circle>
     </svg>
     <div class="container">
       <div class="fw-working-header">

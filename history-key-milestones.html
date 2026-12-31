@@ -4726,11 +4726,23 @@ h3, h4, h5, h6,
     /* Milestone Sticky Stack Cards (#f5f5f5) - native CSS sticky stacking */
     html, body { overflow-x: clip !important; }
     .fhm-deck-band {
+      position: relative;
       background: #f5f5f5;
       padding: 64px 0 96px;
       overflow: visible;
     }
+    .fhm-deck-arc {
+      position: absolute;
+      top: 40px;
+      left: -180px;
+      width: 640px;
+      height: 640px;
+      pointer-events: none;
+      z-index: 0;
+    }
     .fhm-deck-band .container {
+      position: relative;
+      z-index: 2;
       overflow: visible;
     }
     .fhm-stack-cards {
@@ -4752,7 +4764,7 @@ h3, h4, h5, h6,
       overflow: hidden;
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      min-height: 430px;
+      height: 540px;
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.06);
       transform-origin: top center;
       transition: transform 0.25s ease, opacity 0.25s ease;
@@ -4847,7 +4859,8 @@ h3, h4, h5, h6,
     @media (max-width: 900px) {
       .fhm-stack-card {
         grid-template-columns: 1fr;
-        min-height: auto;
+        height: auto;
+        min-height: 360px;
         top: calc(96px + var(--i, 0) * 10px);
       }
       .fhm-year-panel { padding: 32px 26px; }
@@ -5638,6 +5651,9 @@ h3, h4, h5, h6,
 
   <!-- Milestone Sticky Stacking Cards -->
   <section class="fhm-deck-band">
+    <svg class="fhm-deck-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="150" cy="350" r="360" stroke="rgba(248, 158, 27, 0.24)" stroke-width="1.5" fill="none"></circle>
+    </svg>
     <div class="container">
       <div class="fhm-stack-cards" id="fhmStackCards"></div>
     </div>

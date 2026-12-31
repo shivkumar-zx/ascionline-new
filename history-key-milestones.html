@@ -4756,11 +4756,26 @@ h3, h4, h5, h6,
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
       position: relative;
       z-index: 10;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      will-change: transform, opacity;
     }
-    .fhm-active-card.is-switching {
-      opacity: 0.45;
-      transform: translateY(6px);
+    .fhm-active-card.slide-out-up {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+    .fhm-active-card.slide-out-down {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .fhm-active-card.slide-enter-down {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: none;
+    }
+    .fhm-active-card.slide-enter-up {
+      opacity: 0;
+      transform: translateY(-28px);
+      transition: none;
     }
     .fhm-year-panel {
       background: #04a585;
@@ -4774,9 +4789,11 @@ h3, h4, h5, h6,
       transition: background-color 0.28s ease;
     }
     .fhm-year-heading {
-      font-family: var(--font-serif) !important;
+      font-family: 'Inter', var(--font-sans) !important;
       font-size: clamp(3rem, 5.5vw, 5.2rem) !important;
-      font-weight: 500 !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
       color: #ffffff !important;
       line-height: 1.05 !important;
       margin: 0 0 20px 0 !important;
@@ -4784,7 +4801,7 @@ h3, h4, h5, h6,
       z-index: 2;
     }
     .fhm-year-heading.is-range {
-      font-size: clamp(2.2rem, 4vw, 3.6rem) !important;
+      font-size: clamp(2.1rem, 3.8vw, 3.4rem) !important;
     }
     .fhm-year-logo {
       width: 185px;
@@ -4797,9 +4814,10 @@ h3, h4, h5, h6,
       position: absolute;
       left: 22px;
       bottom: -36px;
-      font-family: var(--font-serif);
+      font-family: 'Inter', var(--font-sans);
       font-size: clamp(6.5rem, 11vw, 11rem);
-      font-weight: 500;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       line-height: 1;
       color: #ffffff;
       opacity: 0.1;
@@ -4871,9 +4889,10 @@ h3, h4, h5, h6,
     .fhm-stack-tab-left {
       padding: 14px 36px;
       color: #ffffff;
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
-      font-weight: 500;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       line-height: 1.2;
       white-space: nowrap;
       display: flex;
@@ -5784,9 +5803,14 @@ h3, h4, h5, h6,
 
       function applyEra(nextIdx) {
         if (nextIdx === activeIdx) return;
+        var dir = nextIdx > activeIdx ? 1 : -1;
         activeIdx = nextIdx;
         var era = milestones[activeIdx];
-        cardEl.classList.add("is-switching");
+        var outClass = dir > 0 ? "slide-out-up" : "slide-out-down";
+        var enterClass = dir > 0 ? "slide-enter-down" : "slide-enter-up";
+
+        cardEl.classList.remove("slide-out-up", "slide-out-down", "slide-enter-down", "slide-enter-up");
+        cardEl.classList.add(outClass);
         if (switchTimer) clearTimeout(switchTimer);
         switchTimer = setTimeout(function () {
           panelEl.style.background = era.color;
@@ -5806,8 +5830,13 @@ h3, h4, h5, h6,
             bulletsEl.appendChild(li);
           });
           renderTabs();
-          cardEl.classList.remove("is-switching");
-        }, 120);
+          cardEl.classList.remove(outClass);
+          cardEl.classList.add(enterClass);
+          void cardEl.offsetWidth;
+          requestAnimationFrame(function () {
+            cardEl.classList.remove(enterClass);
+          });
+        }, 170);
       }
 
       function goToEra(targetIdx) {

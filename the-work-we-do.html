@@ -4803,8 +4803,14 @@ h3, h4, h5, h6,
     }
     .fw-proactive-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: 0.9fr 1.35fr;
+      gap: 64px;
+      align-items: stretch;
+    }
+    .fw-proactive-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
       align-items: stretch;
     }
     .fw-proactive-card {
@@ -4830,6 +4836,26 @@ h3, h4, h5, h6,
       background: #ffffff;
       padding: 72px 0;
       overflow: hidden;
+    }
+    .fw-working-band .container {
+      position: relative;
+      z-index: 2;
+    }
+    .fw-working-arc-top,
+    .fw-working-arc-bottom {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .fw-working-arc-top {
+      top: -220px;
+      right: -200px;
+    }
+    .fw-working-arc-bottom {
+      bottom: -240px;
+      left: -220px;
     }
     .fw-working-header {
       display: grid;
@@ -4943,7 +4969,8 @@ h3, h4, h5, h6,
       }
       .fw-cover-grid { grid-template-columns: repeat(2, 1fr); }
       .fw-not-cover-grid { grid-template-columns: repeat(2, 1fr); }
-      .fw-bento-bottom { grid-template-columns: 1fr; }
+      .fw-bento-bottom,
+      .fw-proactive-cards { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .fw-cover-grid,
@@ -5106,17 +5133,19 @@ h3, h4, h5, h6,
             ASCI does not only act when someone complains about an ad. We also proactively scan for advertisements that may breach the ASCI Code. This helps us identify potentially misleading, harmful or otherwise problematic advertising early and address concerns before they reach a wider audience.
           </p>
         </div>
-        <div class="fw-proactive-card">
-          <h3>How we monitor advertising</h3>
-          <p class="fw-body-text">
-            Our National Advertising Monitoring Services (NAMS), launched in 2012, monitors advertisements across media, with a focus on digital media.
-          </p>
-        </div>
-        <div class="fw-proactive-card">
-          <h3>What happens when we spot a possible issue?</h3>
-          <p class="fw-body-text">
-            Ads identified through proactive monitoring are assessed against the ASCI Code, just like ads that come to us through complaints. If an ad is found to breach the ASCI Code, we ask the advertiser to modify or withdraw it in line with our complaint-handling process.
-          </p>
+        <div class="fw-proactive-cards">
+          <div class="fw-proactive-card">
+            <h3>How we monitor advertising</h3>
+            <p class="fw-body-text">
+              Our National Advertising Monitoring Services (NAMS), launched in 2012, monitors advertisements across media, with a focus on digital media.
+            </p>
+          </div>
+          <div class="fw-proactive-card">
+            <h3>What happens when we spot a possible issue?</h3>
+            <p class="fw-body-text">
+              Ads identified through proactive monitoring are assessed against the ASCI Code, just like ads that come to us through complaints. If an ad is found to breach the ASCI Code, we ask the advertiser to modify or withdraw it in line with our complaint-handling process.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -5124,6 +5153,12 @@ h3, h4, h5, h6,
 
   <!-- Section 5: Working with Others -->
   <section class="fw-working-band" id="working-with-others">
+    <svg class="fw-working-arc-top" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="520" cy="180" r="380" stroke="rgba(0, 135, 121, 0.16)" stroke-width="1.5" fill="none"></circle>
+    </svg>
+    <svg class="fw-working-arc-bottom" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="180" cy="520" r="380" stroke="rgba(0, 136, 203, 0.15)" stroke-width="1.5" fill="none"></circle>
+    </svg>
     <div class="container">
       <div class="fw-working-header">
         <div>

@@ -5493,6 +5493,344 @@ h3, h4, h5, h6,
     max-width: 580px !important;
   }
 </style>
+
+  <style>
+    html, body { overflow-x: clip !important; }
+    /* Hero matching History & Milestones / About Self-Regulation */
+    .far-hero {
+      position: relative;
+      background: #ffffff;
+      padding: 46px 0 64px;
+      overflow: hidden;
+    }
+    .far-hero-arc {
+      position: absolute;
+      top: -120px;
+      right: -140px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .far-hero .container { position: relative; z-index: 2; }
+    .far-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.95rem;
+      color: #444444;
+      margin-bottom: 18px;
+    }
+    .far-breadcrumb a {
+      color: #444444;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .far-breadcrumb a:hover { color: #04a585; }
+    .far-hero-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(2rem, 3.75vw, 3rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.015em !important;
+      margin: 0 0 18px 0 !important;
+      max-width: 720px;
+    }
+    .far-hero-desc {
+      font-family: var(--font-sans) !important;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+      color: #4b5563 !important;
+      max-width: 780px;
+      margin: 0 !important;
+    }
+
+    /* 2-Column Ford-Foundation-Style Archive Band (#f5f5f5) */
+    .far-archive-band {
+      background: #f5f5f5;
+      padding: 64px 0 88px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .far-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+    .far-sidebar {
+      position: sticky;
+      top: 132px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .far-sidebar-title {
+      font-family: var(--font-serif) !important;
+      font-size: 1.65rem !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      margin: 0 0 18px 0 !important;
+      line-height: 1.2 !important;
+    }
+    .far-search-wrap {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .far-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      pointer-events: none;
+    }
+    .far-search-input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.94rem;
+      color: #111111;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .far-search-input:focus {
+      border-color: #04a585;
+      background: #ffffff;
+    }
+    .far-filter-label {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin: 0 0 10px 0;
+    }
+    .far-filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .far-filter-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+    .far-filter-btn:hover {
+      background: #f1f5f9;
+      color: #111111;
+    }
+    .far-filter-btn.active {
+      background: #e6f4f2;
+      border-color: #99f6e4;
+      color: #04a585;
+      font-weight: 600;
+    }
+    .far-count-note {
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+    .far-count-note strong { color: #111111; }
+
+    /* Right Editorial List */
+    .far-results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .far-row-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .far-row-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+    .far-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .far-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .far-year-pill {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #04a585;
+      background: #e6f4f2;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+    .far-milestone-pill {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+    .far-type-text {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .far-row-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(1.35rem, 2vw, 1.65rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.25 !important;
+      margin: 0 0 14px 0 !important;
+    }
+    .far-row-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #04a585;
+      text-decoration: none;
+      transition: gap 0.18s ease, color 0.18s ease;
+    }
+    .far-row-cta:hover {
+      color: #037a62;
+      gap: 11px;
+    }
+
+    /* PDF Document Cover Thumbnail */
+    .far-pdf-thumb {
+      width: 118px;
+      height: 154px;
+      border-radius: 10px;
+      border: 1px solid #d9d9d9;
+      border-top: 5px solid #04a585;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .far-row-card:hover .far-pdf-thumb {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.13);
+    }
+    .far-pdf-thumb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .far-pdf-brand {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #111111;
+    }
+    .far-pdf-badge {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #e11d48;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .far-pdf-year {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .far-pdf-sub {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+    }
+    .far-empty {
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+      color: #64748b;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .far-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .far-sidebar {
+        position: static;
+      }
+    }
+    @media (max-width: 600px) {
+      .far-row-card {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 22px 20px;
+      }
+      .far-pdf-thumb {
+        width: 100%;
+        height: 92px;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -6222,1353 +6560,1062 @@ h3, h4, h5, h6,
     </div>
   </div>
 
-  <!-- Reports Hero Section (Matching people.html & campaigns.html) -->
-  <section class="directory-hero">
+  <!-- Hero -->
+  <section class="far-hero">
+    <svg class="far-hero-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="520" cy="180" r="380" stroke="rgba(0, 136, 203, 0.25)" stroke-width="1.5" fill="none"></circle>
+    </svg>
     <div class="container">
-      <div class="breadcrumb-nav">
+      <div class="far-breadcrumb">
         <a href="index.html">Home</a>
         <span>/</span>
         <a href="about-us.html">About Us</a>
-        <span>/</span>
-        <span>Annual Reports &amp; Publications</span>
       </div>
-
-      <div class="directory-hero-content-wrapper">
-        <div class="directory-hero-left">
-          <h1 class="directory-page-title">Annual Reports &amp; Transparency Publications</h1>
-          <p class="directory-page-desc">
-            Since 1985, ASCI has published audited annual accounts, AGM proceedings, and comprehensive complaints trend
-            analyses tracking Indian advertising self-regulation. Explore four decades of transparent adjudication
-            metrics, proactive monitoring findings, and authoritative research compendiums below.
-          </p>
-        </div>
-
-        <div class="directory-hero-right">
-          <!-- Crosshair Stats Grid matching people.html and campaigns.html -->
-          <div class="directory-stats-grid">
-            <div class="stat-cell">
-              <div class="stat-number">40+</div>
-              <div class="stat-label">Years of Archives</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-number">12,400+</div>
-              <div class="stat-label">Ads Examined (FY 2025–26)</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-number">82%+</div>
-              <div class="stat-label">Voluntary Compliance</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-number">100%</div>
-              <div class="stat-label">Public Access PDFs</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <h1 class="far-hero-title">Annual Reports &amp; Transparency Publications</h1>
+      <p class="far-hero-desc">
+        Since 1985, ASCI has published audited annual accounts, AGM proceedings, and comprehensive complaints trend analyses tracking Indian advertising self-regulation. Explore four decades of transparent adjudication metrics, proactive monitoring findings, and authoritative research compendiums below.
+      </p>
     </div>
   </section>
 
-  <!-- Featured Landmark Report Section -->
-  <section class="featured-report-section">
+  <!-- Ford-Foundation-Style 2-Column Archive -->
+  <section class="far-archive-band" id="reportsArchive">
     <div class="container">
-      <div class="featured-report-card">
-        <div class="featured-report-left">
-          <div class="featured-badge-row">
-            <span class="report-badge milestone">Milestone 40th Edition</span>
-            <span class="report-badge year">FY 2025–26</span>
-            <span class="report-badge gov">AGM &amp; Accounts</span>
-          </div>
-          <h2 class="featured-report-title">ASCI Annual Report <span class="font-inter">2025–26</span>: Four Decades of Trust in Indian Advertising</h2>
-          <p class="featured-report-desc">
-            The landmark 40-year milestone report detailing ASCI's constitutional evolution, audited accounts, CCC
-            adjudication milestones, expansion of the ASCI Academy, and AI-powered proactive digital monitoring of dark
-            patterns and greenwashing claims across Indian media.
-          </p>
-          <div class="featured-highlights-grid">
-            <div class="feat-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#008779" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <span>12,400+ Total Complaints Adjudicated</span>
-            </div>
-            <div class="feat-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#008779" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <span>Audited Financial Statements &amp; Balance Sheet</span>
-            </div>
-            <div class="feat-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#008779" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <span>GenAI &amp; Deceptive UI/UX Guidelines</span>
-            </div>
-            <div class="feat-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#008779" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <span>ICAS Global Self-Regulation Honors</span>
-            </div>
-          </div>
-        </div>
-        <div class="featured-report-right">
-          <div class="featured-action-box">
-            <div class="pdf-icon-badge">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-            </div>
-            <div class="pdf-meta-info">
-              <strong>Official Report (PDF)</strong>
-              <span>Full Color &bull; 64 Pages</span>
-            </div>
-            <a href="https://www.ascionline.in/wp-content/uploads/2026/09/Annual-Report-2025-26.pdf" target="_blank"
-              rel="noopener noreferrer" class="btn-download-primary">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download Annual Report (PDF)</span>
-            </a>
-            <span class="file-size-note">Verified PDF from ascionline.in</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Reports Directory Archive -->
-  <section class="reports-directory-section" id="reportsArchive">
-    <div class="container">
-
-      <!-- Sticky Controls Card (Matches people.html style) -->
-      <div class="reports-controls-card">
-        <div class="controls-top-row">
-          <!-- Live Instant Search -->
-          <div class="search-input-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
+      <div class="far-layout">
+        <!-- Left Sticky Search & Filter Sidebar -->
+        <aside class="far-sidebar">
+          <h2 class="far-sidebar-title">Browse Reports</h2>
+          <div class="far-search-wrap">
+            <svg class="far-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="reportSearchInput"
-              placeholder="Search 40 official annual reports by year or edition (e.g. 2025-26, 1985, 40th, digital)..."
-              oninput="handleReportSearch(this.value)">
+            <input type="text" id="farSearchInput" class="far-search-input" placeholder="Search by year or title...">
           </div>
+          <div class="far-filter-label">Filter by Period</div>
+          <div class="far-filter-list" id="farFilterList">
+            <button type="button" class="far-filter-btn active" data-range="all"><span>All Reports</span><span>40</span></button>
+            <button type="button" class="far-filter-btn" data-range="2020-2030"><span>2020 &ndash; Current</span><span>6</span></button>
+            <button type="button" class="far-filter-btn" data-range="2010-2020"><span>2010 &ndash; 2020</span><span>10</span></button>
+            <button type="button" class="far-filter-btn" data-range="2000-2010"><span>2000 &ndash; 2010</span><span>10</span></button>
+            <button type="button" class="far-filter-btn" data-range="1990-2000"><span>1990 &ndash; 2000</span><span>10</span></button>
+            <button type="button" class="far-filter-btn" data-range="1985-1990"><span>1985 &ndash; 1990</span><span>4</span></button>
+          </div>
+          <div class="far-count-note">
+            Showing <strong id="farVisibleCount">40</strong> of 40 publications
+          </div>
+        </aside>
 
-          <!-- Custom Year Range Filter Dropdown (Matches people.html custom-dropdown) -->
-          <div class="custom-dropdown" id="customYearDropdown">
-            <div class="custom-dropdown-header" onclick="toggleCustomYearDropdown(event)">
-              <span id="customYearSelected">All Reports (40)</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+        <!-- Right Publications List with PDF Thumbnails -->
+        <div class="far-results-list" id="farResultsList">
+          <article class="far-row-card" data-range="2020-2030" data-year="2025-2026" data-title="Annual Report 2025-2026">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2025-2026</span>
+                <span class="far-milestone-pill">40th Milestone</span>
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2025-2026</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2026/09/Annual-Report-2025-26.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
-            <ul class="custom-dropdown-options" id="customYearOptions">
-              <li class="custom-dropdown-option selected" data-value="all"
-                onclick="selectYearOption('all', 'All Reports (40)')">All Reports (40)</li>
-              <li class="custom-dropdown-option" data-value="2020-2030"
-                onclick="selectYearOption('2020-2030', '2020 – Current (6)')">2020 &ndash; Current (6)</li>
-              <li class="custom-dropdown-option" data-value="2010-2020"
-                onclick="selectYearOption('2010-2020', '2010 – 2020 (10)')">2010 &ndash; 2020 (10)</li>
-              <li class="custom-dropdown-option" data-value="2000-2010"
-                onclick="selectYearOption('2000-2010', '2000 – 2010 (10)')">2000 &ndash; 2010 (10)</li>
-              <li class="custom-dropdown-option" data-value="1990-2000"
-                onclick="selectYearOption('1990-2000', '1990 – 2000 (10)')">1990 &ndash; 2000 (10)</li>
-              <li class="custom-dropdown-option" data-value="1985-1990"
-                onclick="selectYearOption('1985-1990', '1985 – 1990 (4)')">1985 &ndash; 1990 (4)</li>
-            </ul>
-          </div>
-
-          <!-- Report Count Counter -->
-          <div class="report-counter" id="reportCounter">
-            Showing <strong id="visibleCount">40</strong> Reports
+            <a href="https://www.ascionline.in/wp-content/uploads/2026/09/Annual-Report-2025-26.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 2025-2026 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2025-2026</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2020-2030" data-year="2024-2025" data-title="Annual Report 2024-2025">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2024-2025</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2024-2025</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2025/08/ASCI-Annual-Report-Digital-2024-25.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2025/08/ASCI-Annual-Report-Digital-2024-25.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 2024-2025 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2024-2025</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2020-2030" data-year="2023-2024" data-title="Annual Report 2023-2024">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2023-2024</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2023-2024</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2024/09/agm-report-20-Aug-2024.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2024/09/agm-report-20-Aug-2024.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 2023-2024 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2023-2024</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2020-2030" data-year="2022-2023" data-title="Annual Report 2022-2023">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2022-2023</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2022-2023</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2023/09/ASCI-Annual-Report-2022-2023_Webready.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2023/09/ASCI-Annual-Report-2022-2023_Webready.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 2022-2023 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2022-2023</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2020-2030" data-year="2021-2022" data-title="Annual Report 2021-2022">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2021-2022</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2021-2022</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/11/Annual-Report-2021-2022.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/11/Annual-Report-2021-2022.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 2021-2022 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2021-2022</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2020-2030" data-year="2020-2021" data-title="Annual Report 2020 - 2021">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2020-2021</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2020 - 2021</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/35th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2020-2021.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/35th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2020-2021.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 2020 - 2021 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2020-2021</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2019-2020" data-title="Annual Report 2019 - 2020">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2019-2020</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2019 - 2020</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/34th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2019-2020.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/34th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2019-2020.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 2019 - 2020 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2019-2020</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2018-2019" data-title="Annual Report 2018 - 2019">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2018-2019</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2018 - 2019</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/33rd-Report-_-Accounts-for-2018-19.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/33rd-Report-_-Accounts-for-2018-19.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 2018 - 2019 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2018-2019</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2017-2018" data-title="Annual Report 2017 - 2018">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2017-2018</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2017 - 2018</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/32nd-Annual-Reports-2017-18.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/32nd-Annual-Reports-2017-18.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 2017 - 2018 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2017-2018</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2016-2017" data-title="Annual Report 2016 - 2017">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2016-2017</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2016 - 2017</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/31st-Annual-Report-2016-17.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/31st-Annual-Report-2016-17.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 2016 - 2017 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2016-2017</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2015-2016" data-title="Annual Report 2015 - 2016">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2015-2016</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2015 - 2016</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/30th-Report-_-Accounts-of-2015-16.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/30th-Report-_-Accounts-of-2015-16.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 2015 - 2016 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2015-2016</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2014-2015" data-title="Annual Report 2014 - 2015">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2014-2015</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2014 - 2015</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/29th-REPORT-_-ACCOUNTS-OF-THE-YEAR-2014-2015.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/29th-REPORT-_-ACCOUNTS-OF-THE-YEAR-2014-2015.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 2014 - 2015 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2014-2015</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2013-2014" data-title="Annual Report 2013-2014">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2013-2014</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2013-2014</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/28th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2013-2014.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/28th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2013-2014.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 2013-2014 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2013-2014</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2012-2013" data-title="Annual Report  2012 -2013">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2012-2013</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report  2012 -2013</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/27th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2012-2013.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/27th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2012-2013.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report  2012 -2013 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2012-2013</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2011-2012" data-title="Annual Report  2011 - 2012">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2011-2012</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report  2011 - 2012</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/26th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2011-2012.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/26th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2011-2012.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report  2011 - 2012 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2011-2012</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2010-2020" data-year="2010-2011" data-title="Annual Report  2010 - 2011">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2010-2011</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report  2010 - 2011</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/25th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2010-2011.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/25th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2010-2011.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report  2010 - 2011 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2010-2011</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2009-2010" data-title="Annual Reports 2009 - 2010">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2009-2010</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Reports 2009 - 2010</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/24th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2009-2010.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/24th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2009-2010.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Reports 2009 - 2010 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2009-2010</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2008-2009" data-title="Annual Report 2008 - 2009">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2008-2009</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2008 - 2009</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/23rd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2008-2009.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/23rd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2008-2009.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 2008 - 2009 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2008-2009</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2007-2008" data-title="Annual Report 2007 - 2008">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2007-2008</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2007 - 2008</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/22nd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2007-2008.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/22nd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2007-2008.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 2007 - 2008 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2007-2008</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2006-2007" data-title="Annual Report 2006 - 2007">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2006-2007</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2006 - 2007</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/21st-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2006-2007.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/21st-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2006-2007.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 2006 - 2007 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2006-2007</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2005-2006" data-title="Annual Report 2005 - 2006">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2005-2006</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2005 - 2006</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/20th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2005-2006.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/20th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2005-2006.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 2005 - 2006 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2005-2006</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2004-2005" data-title="Annual Report 2004 - 2005">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2004-2005</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2004 - 2005</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/19th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2004-2005.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/19th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2004-2005.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 2004 - 2005 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2004-2005</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2003-2004" data-title="Annual Report 2003 -2004">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2003-2004</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2003 -2004</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/18th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2003-2004.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/18th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2003-2004.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 2003 -2004 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2003-2004</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2002-2003" data-title="Annual Report 2002 -2003">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2002-2003</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2002 -2003</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/17th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2002-2003.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/17th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2002-2003.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 2002 -2003 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2002-2003</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2001-2002" data-title="Annual Report 2001 - 2002">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2001-2002</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2001 - 2002</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/16th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2001-2002.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/16th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2001-2002.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 2001 - 2002 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2001-2002</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="2000-2010" data-year="2000-2001" data-title="Annual Report 2000-2001">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">2000-2001</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 2000-2001</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/15th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2000-2001.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/15th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2000-2001.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 2000-2001 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">2000-2001</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1999-2000" data-title="Annual Report 1999 - 2000">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1999-2000</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1999 - 2000</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/14th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1999-2000.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/14th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1999-2000.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 1999 - 2000 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1999-2000</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1998-1999" data-title="Annual Report 1998 - 1999">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1998-1999</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1998 - 1999</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/13th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1998-1999.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/13th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1998-1999.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 1998 - 1999 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1998-1999</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1997-1998" data-title="Annual Report 1997 - 1998">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1997-1998</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1997 - 1998</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/12th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1997-1998.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/12th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1997-1998.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 1997 - 1998 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1997-1998</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1996-1997" data-title="Annual Report 1996 - 1997">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1996-1997</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1996 - 1997</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/11th-REPORT-_-ACCOUNTS-FOR-THE-YERA-1996-1997.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/11th-REPORT-_-ACCOUNTS-FOR-THE-YERA-1996-1997.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 1996 - 1997 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1996-1997</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1995-1996" data-title="Annual Report 1995 - 1996">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1995-1996</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1995 - 1996</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/10th-REPORT-_-ACCOUNTS-FOR-THE-YERA-1995-1996.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/10th-REPORT-_-ACCOUNTS-FOR-THE-YERA-1995-1996.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 1995 - 1996 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1995-1996</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1994-1995" data-title="Annual Report 1994 - 1995">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1994-1995</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1994 - 1995</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/9th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1994-1995.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/9th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1994-1995.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 1994 - 1995 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1994-1995</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1993-1994" data-title="Annual Report 1993 - 1994">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1993-1994</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1993 - 1994</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/8th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1993-1994.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/8th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1993-1994.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 1993 - 1994 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1993-1994</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1992-1993" data-title="Annual Report 1992 - 1993">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1992-1993</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1992 - 1993</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/7th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1992-1993.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/7th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1992-1993.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 1992 - 1993 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1992-1993</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1991-1992" data-title="Annual Report 1991 - 1992">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1991-1992</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1991 - 1992</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/6th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1991-1992.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/6th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1991-1992.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 1991 - 1992 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1991-1992</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1990-2000" data-year="1990-1991" data-title="Annual Report 1990 - 1991">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1990-1991</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1990 - 1991</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/5th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1990-1991.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/5th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1990-1991.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 1990 - 1991 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1990-1991</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1985-1990" data-year="1989-1990" data-title="Annual Report 1989 - 1990">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1989-1990</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1989 - 1990</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/4th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1989-1990.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/4th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1989-1990.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #04a585;" aria-label="Open Annual Report 1989 - 1990 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1989-1990</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1985-1990" data-year="1988-1989" data-title="Annual Report 1988 - 1989">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1988-1989</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1988 - 1989</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/3rd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1988-1989.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/3rd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1988-1989.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #0088cb;" aria-label="Open Annual Report 1988 - 1989 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1988-1989</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1985-1990" data-year="1987-1988" data-title="Annual Report 1987 - 1988">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1987-1988</span>
+                
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1987 - 1988</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/2nd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1987-1988.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/2nd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1987-1988.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #f89e1b;" aria-label="Open Annual Report 1987 - 1988 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1987-1988</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <article class="far-row-card" data-range="1985-1990" data-year="1985-1986" data-title="Annual Report 1985 - 1986">
+            <div class="far-row-info">
+              <div class="far-row-meta">
+                <span class="far-year-pill">1985-1986</span>
+                <span class="far-milestone-pill">1st Foundation</span>
+                <span class="far-type-text">AGM Publication</span>
+              </div>
+              <h2 class="far-row-title">Annual Report 1985 - 1986</h2>
+              <a href="https://www.ascionline.in/wp-content/uploads/2022/09/1st-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1985-1986.pdf" target="_blank" rel="noopener noreferrer" class="far-row-cta">
+                <span>View &amp; Download PDF</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/1st-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1985-1986.pdf" target="_blank" rel="noopener noreferrer" class="far-pdf-thumb" style="border-top-color: #ed2f45;" aria-label="Open Annual Report 1985 - 1986 PDF">
+              <div class="far-pdf-thumb-head">
+                <span class="far-pdf-brand">ASCI</span>
+                <span class="far-pdf-badge">PDF</span>
+              </div>
+              <div>
+                <div class="far-pdf-year">1985-1986</div>
+                <div class="far-pdf-sub">Annual Report</div>
+              </div>
+            </a>
+          </article>
+          <div class="far-empty" id="farEmptyState">
+            No annual reports match your search or selected period.
           </div>
         </div>
       </div>
-
-      <!-- Report Cards Grid -->
-      <div class="reports-grid" id="reportsGrid">
-
-        <div class="report-card" data-range="2020-2030" data-year="2025-2026" data-title="Annual Report 2025-2026">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-                <span class="report-badge milestone">40th Milestone</span>
-              </div>
-              <span class="report-badge year">2025-2026</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2025-2026</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2026/09/Annual-Report-2025-26.pdf" target="_blank"
-              rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2020-2030" data-year="2024-2025" data-title="Annual Report 2024-2025">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2024-2025</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2024-2025</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2025/08/ASCI-Annual-Report-Digital-2024-25.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2020-2030" data-year="2023-2024" data-title="Annual Report 2023-2024">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2023-2024</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2023-2024</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2024/09/agm-report-20-Aug-2024.pdf" target="_blank"
-              rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2020-2030" data-year="2022-2023" data-title="Annual Report 2022-2023">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2022-2023</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2022-2023</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2023/09/ASCI-Annual-Report-2022-2023_Webready.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2020-2030" data-year="2021-2022" data-title="Annual Report 2021-2022">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2021-2022</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2021-2022</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/11/Annual-Report-2021-2022.pdf" target="_blank"
-              rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2020-2030" data-year="2020-2021" data-title="Annual Report 2020 - 2021">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2020-2021</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2020 - 2021</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/35th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2020-2021.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2019-2020" data-title="Annual Report 2019 - 2020">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2019-2020</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2019 - 2020</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/34th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2019-2020.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2018-2019" data-title="Annual Report 2018 - 2019">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2018-2019</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2018 - 2019</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/33rd-Report-_-Accounts-for-2018-19.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2017-2018" data-title="Annual Report 2017 - 2018">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2017-2018</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2017 - 2018</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/32nd-Annual-Reports-2017-18.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2016-2017" data-title="Annual Report 2016 - 2017">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2016-2017</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2016 - 2017</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/31st-Annual-Report-2016-17.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2015-2016" data-title="Annual Report 2015 - 2016">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2015-2016</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2015 - 2016</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/30th-Report-_-Accounts-of-2015-16.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2014-2015" data-title="Annual Report 2014 - 2015">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2014-2015</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2014 - 2015</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/29th-REPORT-_-ACCOUNTS-OF-THE-YEAR-2014-2015.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2013-2014" data-title="Annual Report 2013-2014">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2013-2014</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2013-2014</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/28th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2013-2014.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2012-2013" data-title="Annual Report  2012 -2013">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2012-2013</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2012 -2013</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/27th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2012-2013.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2011-2012" data-title="Annual Report  2011 - 2012">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2011-2012</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2011 - 2012</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/26th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2011-2012.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2010-2020" data-year="2010-2011" data-title="Annual Report  2010 - 2011">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2010-2011</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2010 - 2011</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/25th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2010-2011.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2009-2010" data-title="Annual Reports 2009 - 2010">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2009-2010</span>
-            </div>
-            <h3 class="report-card-title">Annual Reports 2009 - 2010</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/24th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2009-2010.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2008-2009" data-title="Annual Report 2008 - 2009">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2008-2009</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2008 - 2009</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/23rd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2008-2009.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2007-2008" data-title="Annual Report 2007 - 2008">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2007-2008</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2007 - 2008</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/22nd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2007-2008.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2006-2007" data-title="Annual Report 2006 - 2007">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2006-2007</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2006 - 2007</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/21st-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2006-2007.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2005-2006" data-title="Annual Report 2005 - 2006">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2005-2006</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2005 - 2006</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/20th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2005-2006.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2004-2005" data-title="Annual Report 2004 - 2005">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2004-2005</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2004 - 2005</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/19th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2004-2005.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2003-2004" data-title="Annual Report 2003 -2004">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2003-2004</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2003 -2004</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/18th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2003-2004.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2002-2003" data-title="Annual Report 2002 -2003">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2002-2003</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2002 -2003</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/17th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2002-2003.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2001-2002" data-title="Annual Report 2001 - 2002">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2001-2002</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2001 - 2002</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/16th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2001-2002.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="2000-2010" data-year="2000-2001" data-title="Annual Report 2000-2001">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">2000-2001</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 2000-2001</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/15th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-2000-2001.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1999-2000" data-title="Annual Report 1999 - 2000">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1999-2000</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1999 - 2000</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/14th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1999-2000.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1998-1999" data-title="Annual Report 1998 - 1999">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1998-1999</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1998 - 1999</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/13th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1998-1999.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1997-1998" data-title="Annual Report 1997 - 1998">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1997-1998</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1997 - 1998</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/12th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1997-1998.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1996-1997" data-title="Annual Report 1996 - 1997">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1996-1997</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1996 - 1997</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/11th-REPORT-_-ACCOUNTS-FOR-THE-YERA-1996-1997.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1995-1996" data-title="Annual Report 1995 - 1996">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1995-1996</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1995 - 1996</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/10th-REPORT-_-ACCOUNTS-FOR-THE-YERA-1995-1996.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1994-1995" data-title="Annual Report 1994 - 1995">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1994-1995</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1994 - 1995</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/9th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1994-1995.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1993-1994" data-title="Annual Report 1993 - 1994">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1993-1994</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1993 - 1994</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/8th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1993-1994.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1992-1993" data-title="Annual Report 1992 - 1993">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1992-1993</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1992 - 1993</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/7th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1992-1993.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1991-1992" data-title="Annual Report 1991 - 1992">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1991-1992</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1991 - 1992</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/6th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1991-1992.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1990-2000" data-year="1990-1991" data-title="Annual Report 1990 - 1991">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1990-1991</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1990 - 1991</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/5th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1990-1991.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1985-1990" data-year="1989-1990" data-title="Annual Report 1989 - 1990">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1989-1990</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1989 - 1990</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/4th-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1989-1990.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1985-1990" data-year="1988-1989" data-title="Annual Report 1988 - 1989">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1988-1989</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1988 - 1989</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/3rd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1988-1989.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1985-1990" data-year="1987-1988" data-title="Annual Report 1987 - 1988">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-              </div>
-              <span class="report-badge year">1987-1988</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1987 - 1988</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/2nd-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1987-1988.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="report-card" data-range="1985-1990" data-year="1985-1986" data-title="Annual Report 1985 - 1986">
-          <div>
-            <div class="report-card-top">
-              <div class="card-badge-group">
-                <span class="report-badge milestone">1st Foundation</span>
-              </div>
-              <span class="report-badge year">1985-1986</span>
-            </div>
-            <h3 class="report-card-title">Annual Report 1985 - 1986</h3>
-          </div>
-          <div class="report-card-footer">
-            <span class="report-card-meta">
-              <span>AGM Publication</span>
-            </span>
-            <a href="https://www.ascionline.in/wp-content/uploads/2022/09/1st-REPORT-_-ACCOUNTS-FOR-THE-YEAR-1985-1986.pdf"
-              target="_blank" rel="noopener noreferrer" class="btn-report-download">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Historical Archive & Academic Inquiries Callout -->
-      <div class="transparency-callout-card">
-        <div>
-          <h3>Looking for Historic Archives or Specialized Data?</h3>
-          <p>
-            ASCI maintains historic adjudication dossiers, annual general meeting records, and sector-specific
-            compliance datasets dating back to 1985. Researchers, government agencies, and journalists can request
-            historical archives.
-          </p>
-        </div>
-        <a href="mailto:contact@ascionline.in?subject=Inquiry:%20Historical%20Annual%20Reports%20%26%20Adjudication%20Archives"
-          class="btn-archive-contact">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-          <span>Request Research Archives</span>
-        </a>
-      </div>
-
     </div>
   </section>
 
-  <!-- Instant Search & Category Filtering Script (Matches people.html) -->
   <script>
-    let activeRange = 'all';
-    let currentSearchTerm = '';
+    (function () {
+      var searchInput = document.getElementById("farSearchInput");
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".far-filter-btn"));
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".far-row-card"));
+      var countEl = document.getElementById("farVisibleCount");
+      var emptyEl = document.getElementById("farEmptyState");
+      var activeRange = "all";
 
-    // Custom Dropdown Handling (Identical to people.html)
-    function toggleCustomYearDropdown(e) {
-      if (e) e.stopPropagation();
-      const dropdown = document.getElementById('customYearDropdown');
-      if (dropdown) dropdown.classList.toggle('active');
-    }
-
-    function selectYearOption(rangeKey, rangeLabel) {
-      const dropdown = document.getElementById('customYearDropdown');
-      if (dropdown) dropdown.classList.remove('active');
-      filterByRange(rangeKey);
-    }
-
-    // Close dropdown when clicking outside
-    document.addEventListener('click', (e) => {
-      const dropdown = document.getElementById('customYearDropdown');
-      if (dropdown && !dropdown.contains(e.target)) {
-        dropdown.classList.remove('active');
-      }
-    });
-
-    function filterByRange(range) {
-      activeRange = range;
-
-      const options = document.querySelectorAll('#customYearOptions .custom-dropdown-option');
-      options.forEach(opt => opt.classList.remove('selected'));
-      const selectedOpt = Array.from(options).find(opt => opt.getAttribute('data-value') === range);
-      if (selectedOpt) {
-        selectedOpt.classList.add('selected');
-        const selectedText = document.getElementById('customYearSelected');
-        if (selectedText) selectedText.textContent = selectedOpt.textContent;
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var range = card.getAttribute("data-range") || "";
+          var year = (card.getAttribute("data-year") || "").toLowerCase();
+          var title = (card.getAttribute("data-title") || "").toLowerCase();
+          var matchRange = activeRange === "all" || range === activeRange;
+          var matchQuery = !q || year.indexOf(q) !== -1 || title.indexOf(q) !== -1;
+          var visible = matchRange && matchQuery;
+          card.style.display = visible ? "flex" : "none";
+          if (visible) shown++;
+        });
+        if (countEl) countEl.textContent = shown;
+        if (emptyEl) emptyEl.style.display = shown === 0 ? "block" : "none";
       }
 
-      // Update URL to match current filter so refreshes/sharing preserve state (e.g. ?range=2020-2030)
-      const url = new URL(window.location);
-      if (range === 'all') {
-        url.searchParams.delete('range');
-      } else {
-        url.searchParams.set('range', range);
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFilters);
       }
-      window.history.replaceState({}, '', url);
-
-      applyFilters();
-    }
-
-    function handleReportSearch(term) {
-      currentSearchTerm = term.trim().toLowerCase();
-      applyFilters();
-    }
-
-    function applyFilters() {
-      const cards = document.querySelectorAll('#reportsGrid .report-card');
-      let visible = 0;
-
-      cards.forEach(card => {
-        const cardRange = card.getAttribute('data-range');
-        const cardTitle = (card.getAttribute('data-title') || '').toLowerCase();
-        const cardYear = (card.getAttribute('data-year') || '').toLowerCase();
-
-        const matchesRange = (activeRange === 'all' || cardRange === activeRange);
-        const matchesSearch = !currentSearchTerm ||
-          cardTitle.includes(currentSearchTerm) ||
-          cardYear.includes(currentSearchTerm);
-
-        if (matchesRange && matchesSearch) {
-          card.style.display = 'flex';
-          visible++;
-        } else {
-          card.style.display = 'none';
-        }
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeRange = btn.getAttribute("data-range") || "all";
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          applyFilters();
+        });
       });
-
-      const countEl = document.getElementById('visibleCount');
-      if (countEl) countEl.textContent = visible;
-    }
-
-    // Read URL parameters on load for direct deep-linking (e.g. annual-reports.html?range=2020-2030)
-    document.addEventListener('DOMContentLoaded', () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const rangeParam = urlParams.get('range');
-      if (rangeParam) {
-        filterByRange(rangeParam);
-      } else {
-        applyFilters();
-      }
-    });
+    })();
   </script>
-  <!-- Hero Callout Banner: Responsible advertising is a shared responsibility -->
 
-    <!-- Footer -->
-    <!-- CTA Callout Section: Responsible Advertising & Newsletter -->
   <section class="cta-callout-section">
     <div class="container cta-callout-container">
       <div class="cta-split-grid">

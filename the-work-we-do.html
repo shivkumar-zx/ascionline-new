@@ -4615,25 +4615,12 @@ h3, h4, h5, h6,
       margin-bottom: 0;
     }
     .fw-complaints-media {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      width: 100%;
     }
-    .fw-complaints-tile {
-      aspect-ratio: 1 / 0.94;
-      border-radius: 18px;
-      background-color: #1f2937;
-      background-image: url('assets/images/work/imgBusinessmanBlueSuitDrawingSadSmileyFaceDigitalScreenWithPenIllustratingNegativeCustomerReviewsNegativeFeedbackCustomerComplaintsCopy2.png');
-      background-repeat: no-repeat;
-      background-size: 235% auto;
-      filter: grayscale(100%);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-    }
-    .fw-complaints-tile.tile-left {
-      background-position: 40% 62%;
-    }
-    .fw-complaints-tile.tile-right {
-      background-position: 88% 62%;
+    .fw-complaints-media img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .fw-section-title {
       font-family: var(--font-serif);
@@ -4993,9 +4980,8 @@ h3, h4, h5, h6,
   <section class="fw-complaints-band" id="how-we-handle">
     <div class="container">
       <div class="fw-complaints-split">
-        <div class="fw-complaints-media" role="img" aria-label="Reviewing Complaints About Advertisements">
-          <div class="fw-complaints-tile tile-left"></div>
-          <div class="fw-complaints-tile tile-right"></div>
+        <div class="fw-complaints-media">
+          <img src="assets/images/work/reviewing-complaints-split.jpg" alt="Reviewing Complaints About Advertisements" loading="lazy">
         </div>
         <div>
           <h2 class="fw-section-title">Reviewing Complaints About Advertisements</h2>

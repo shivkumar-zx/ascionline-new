@@ -1263,6 +1263,197 @@ h3, h4, h5, h6,
     max-width: 580px !important;
   }
 </style>
+
+  <style>
+    .fsr-hero {
+      position: relative;
+      background: #ffffff;
+      padding: 46px 0 64px;
+      overflow: hidden;
+    }
+    .fsr-hero-arc {
+      position: absolute;
+      top: -120px;
+      right: -140px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fsr-hero .container { position: relative; z-index: 2; }
+    .fsr-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.95rem;
+      color: #444444;
+      margin-bottom: 18px;
+    }
+    .fsr-breadcrumb a {
+      color: #444444;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .fsr-breadcrumb a:hover { color: #04a585; }
+    .fsr-hero-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(2rem, 3.75vw, 3rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.015em !important;
+      margin: 0 0 18px 0 !important;
+    }
+    .fsr-hero-desc {
+      font-family: var(--font-sans) !important;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+      color: #4b5563 !important;
+      max-width: 780px;
+      margin: 0 !important;
+    }
+
+    /* Section 1: How does self-regulation work? (#f5f5f5) */
+    .fsr-work-band {
+      background: #f5f5f5;
+      padding: 68px 0;
+    }
+    .fsr-work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .fsr-work-photo {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #e2e8f0;
+      aspect-ratio: 721 / 360;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    .fsr-work-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%);
+    }
+    .fsr-section-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.2 !important;
+      margin: 0 0 20px 0 !important;
+    }
+    .fsr-body-p {
+      font-family: var(--font-sans) !important;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+      color: #4b5563 !important;
+      margin: 0 0 16px 0 !important;
+    }
+    .fsr-body-p:last-child { margin-bottom: 0 !important; }
+
+    /* Section 2: Why does self-regulation matter? (#ffffff) */
+    .fsr-matter-band {
+      position: relative;
+      background: #ffffff;
+      padding: 72px 0;
+      overflow: hidden;
+    }
+    .fsr-matter-arc {
+      position: absolute;
+      top: -150px;
+      left: -150px;
+      width: 680px;
+      height: 680px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fsr-matter-band .container { position: relative; z-index: 2; }
+    .fsr-matter-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 44px;
+    }
+    .fsr-stakeholders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 36px;
+      margin-bottom: 40px;
+    }
+    .fsr-stakeholder-card {
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .fsr-stakeholder-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .fsr-stakeholder-icon img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .fsr-stakeholder-title {
+      font-family: 'Inter', var(--font-sans) !important;
+      font-size: 1.25rem !important;
+      font-weight: 600 !important;
+      color: #111111 !important;
+      margin: 0 0 8px 0 !important;
+      line-height: 1.25 !important;
+    }
+    .fsr-stakeholder-desc {
+      font-family: var(--font-sans) !important;
+      font-size: 0.98rem !important;
+      line-height: 1.55 !important;
+      color: #334155 !important;
+      margin: 0 !important;
+    }
+    .fsr-closing-p {
+      font-family: var(--font-sans) !important;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+      color: #4b5563 !important;
+      max-width: 1080px;
+      margin: 0 !important;
+    }
+
+    @media (max-width: 960px) {
+      .fsr-work-grid,
+      .fsr-matter-intro-grid,
+      .fsr-stakeholders-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .fsr-stakeholder-card {
+        padding: 20px;
+        gap: 18px;
+      }
+      .fsr-stakeholder-icon {
+        width: 72px;
+        height: 72px;
+      }
+      .fsr-stakeholder-icon img {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -1409,6 +1600,7 @@ h3, h4, h5, h6,
             <h4 class="megamenu-col-title">Organisation</h4>
             <ul class="megamenu-links-list">
               <li class="megamenu-link-item"><a href="about-us.html#purpose"><span>Purpose &amp; vision</span></a></li>
+              <li class="megamenu-link-item"><a href="about-self-regulation.html"><span>About self-regulation</span></a></li>
               <li class="megamenu-link-item"><a href="the-work-we-do.html"><span>The work we do &amp; its impact</span></a></li>
               <li class="megamenu-link-item"><a href="history-key-milestones.html"><span>History &amp; key milestones</span></a></li>
               <li class="megamenu-link-item"><a href="about-us.html#awards"><span>Awards &amp; recognition</span></a></li>
@@ -1880,6 +2072,7 @@ h3, h4, h5, h6,
           <div class="mobile-accordion-body">
             <a href="about-us.html" style="font-weight: 700; color: #086b59;">Explore About Us &rarr;</a>
             <a href="about-us.html#purpose">Purpose &amp; vision</a>
+            <a href="about-self-regulation.html">About self-regulation</a>
             <a href="the-work-we-do.html">The work we do &amp; its impact</a>
             <a href="history-key-milestones.html">History &amp; key milestones</a>
             <a href="people.html">People &amp; Governance Directory</a>
@@ -1993,194 +2186,122 @@ h3, h4, h5, h6,
   
 
   <!-- Hero Section -->
-  <section class="selfreg-hero">
+    <!-- Hero -->
+  <section class="fsr-hero">
+    <svg class="fsr-hero-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="520" cy="180" r="380" stroke="rgba(0, 136, 203, 0.25)" stroke-width="1.5" fill="none"></circle>
+    </svg>
     <div class="container">
-      <div class="breadcrumb-nav">
+      <div class="fsr-breadcrumb">
         <a href="index.html">Home</a>
         <span>/</span>
         <a href="about-us.html">About Us</a>
-        <span>/</span>
-        <span>About Self-Regulation</span>
       </div>
-
-      <h1 class="selfreg-hero-title" style="font-family: var(--font-serif); font-weight: 500; color: #0f172a; margin-bottom: 20px; letter-spacing: -0.015em; line-height: 1.15;">
-        About Self-Regulation
-      </h1>
-
-      <p class="selfreg-hero-lead" style="font-size: 1.1rem; line-height: 1.65; color: #4b5563; margin-bottom: 0;">
+      <h1 class="fsr-hero-title">About Self-Regulation</h1>
+      <p class="fsr-hero-desc">
         Advertising self-regulation is a system in which the advertising industry agrees to follow common standards and take responsibility for the ads it creates and carries. In India, ASCI helps make this system work through the ASCI Code and an independent process for reviewing advertising concerns.
       </p>
     </div>
   </section>
 
-  <!-- Main Content -->
-  <main class="selfreg-content-wrap">
+  <!-- Section 1: How does self-regulation work? -->
+  <section class="fsr-work-band">
     <div class="container">
-
-      <!-- Core Aim Highlight Card -->
-      <div class="selfreg-highlight-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%); border: 1.5px solid #dcfce7; border-left: 5px solid #008779; border-radius: 16px; padding: 26px 32px; margin-bottom: 40px; box-shadow: 0 4px 16px -4px rgba(16, 185, 129, 0.08);">
-        <p class="selfreg-highlight-text" style="font-size: 1.1rem; line-height: 1.65; color: #0f172a; margin: 0; font-weight: 500;">
-          <strong style="color: #008779;">The aim is simple:</strong> advertising should be honest, truthful, decent, safe and fair, and should not mislead or harm consumers.
-        </p>
-      </div>
-
-      <!-- 2-Col Grid: How does it work? & Why does it matter? -->
-      <div class="selfreg-two-col-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px;">
-        
-        <!-- Column 1: How does self-regulation work? -->
-        <div class="selfreg-info-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #008779; border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="selfreg-info-icon" style="width: 40px; height: 40px; border-radius: 10px; background: #e6f4f2; color: #008779; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-            </div>
-            <h2 style="font-family: var(--font-serif); font-weight: 600; color: #0f172a; margin: 0; line-height: 1.3;">
-              How does self-regulation work?
-            </h2>
-          </div>
-          
-          <p style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0;">
+      <div class="fsr-work-grid">
+        <div class="fsr-work-photo">
+          <img src="assets/images/self-reg/pebbles.png" alt="How does self-regulation work?" loading="lazy">
+        </div>
+        <div>
+          <h2 class="fsr-section-title">How does self-regulation work?</h2>
+          <p class="fsr-body-p">
             Advertisers, advertising agencies, media organisations and others involved in advertising are expected to follow the ASCI Code. If an ad does not meet these standards, ASCI can review it and recommend that it is changed or withdrawn.
           </p>
-
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px;">
-            <p style="font-size: 0.92rem; line-height: 1.6; color: #334155; margin: 0;">
-              ASCI also offers advertising advice before an ad is released, helping businesses identify possible issues early and get their advertising right from the start.
-            </p>
-          </div>
+          <p class="fsr-body-p">
+            ASCI also offers advertising advice before an ad is released, helping businesses identify possible issues early and get their advertising right from the start.
+          </p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Column 2: Why does self-regulation matter? -->
-        <div class="selfreg-info-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #026095; border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="selfreg-info-icon" style="width: 40px; height: 40px; border-radius: 10px; background: #eff6ff; color: #026095; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <h2 style="font-family: var(--font-serif); font-weight: 600; color: #0f172a; margin: 0; line-height: 1.3;">
-              Why does self-regulation matter?
-            </h2>
-          </div>
-          
-          <p style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0;">
+  <!-- Section 2: Why does self-regulation matter? -->
+  <section class="fsr-matter-band">
+    <svg class="fsr-matter-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="150" cy="150" r="400" stroke="rgba(248, 158, 27, 0.25)" stroke-width="1.5" fill="none"></circle>
+    </svg>
+    <div class="container">
+      <h2 class="fsr-section-title">Why does self-regulation matter?</h2>
+      <div class="fsr-matter-intro-grid">
+        <div>
+          <p class="fsr-body-p">
             Responsible advertising gives us value and choice. It entertains and informs. It helps fund the media, sport and culture we enjoy so much. It can be a direct force for social good: encouraging us to contribute to good causes, discouraging us from drinking and driving. And it drives competition, provides jobs and powers the economy.
           </p>
-
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;">
-            <p style="font-size: 0.92rem; line-height: 1.6; color: #334155; margin: 0;">
-              Effective Ad Self-Regulation is however indispensable because some advertising is irresponsible – misleading, harming or offending people.
-            </p>
-            <p style="font-size: 0.92rem; line-height: 1.6; color: #334155; margin: 0;">
-              By helping to make ads responsible, Ad Self-Regulation delivers for people and society, providing fast, flexible and efficient rules – often in conjunction with the law – at no cost to the taxpayer. But it also benefits the advertising industry by making people feel more confident in the ads they see or hear and by providing a level playing field, where all advertisers play by the same rules.
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Beneficiaries Section (4 Distinct Pillars) -->
-      <div class="selfreg-benefits-wrapper" style="margin-top: 16px; margin-bottom: 48px;">
-        <div class="selfreg-beneficiary-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
-          
-          <!-- Card 1: Consumers -->
-          <div class="selfreg-benefit-card card-consumers" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #f89e1b; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02); transition: all 0.22s ease;">
-            <div class="benefit-card-top" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-              <div class="benefit-card-icon" style="width: 38px; height: 38px; border-radius: 10px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <h3 class="benefit-heading" style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0;">
-                For consumers
-              </h3>
-            </div>
-            <p class="benefit-body" style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0; flex-grow: 1;">
-              It gives people a free and accessible way to raise concerns about advertisements with an independent body.
-            </p>
-          </div>
-
-          <!-- Card 2: Advertising Industry -->
-          <div class="selfreg-benefit-card card-ecosystem" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #008779; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02); transition: all 0.22s ease;">
-            <div class="benefit-card-top" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-              <div class="benefit-card-icon" style="width: 38px; height: 38px; border-radius: 10px; background: #e6f4f2; color: #008779; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="20" x2="12" y2="10"></line>
-                  <line x1="18" y1="20" x2="18" y2="4"></line>
-                  <line x1="6" y1="20" x2="6" y2="16"></line>
-                </svg>
-              </div>
-              <h3 class="benefit-heading" style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0;">
-                For the advertising industry
-              </h3>
-            </div>
-            <p class="benefit-body" style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0; flex-grow: 1;">
-              Common standards help businesses understand what is expected of them, support fair competition and build trust in advertising.
-            </p>
-          </div>
-
-          <!-- Card 3: Policymakers -->
-          <div class="selfreg-benefit-card card-policymakers" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #026095; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02); transition: all 0.22s ease;">
-            <div class="benefit-card-top" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-              <div class="benefit-card-icon" style="width: 38px; height: 38px; border-radius: 10px; background: #eff6ff; color: #026095; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21h18"></path>
-                  <path d="M5 21V7l7-4 7 4v14"></path>
-                  <path d="M9 10a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v11H9V10z"></path>
-                </svg>
-              </div>
-              <h3 class="benefit-heading" style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0;">
-                For policymakers
-              </h3>
-            </div>
-            <p class="benefit-body" style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0; flex-grow: 1;">
-              Self-regulation adds another layer of consumer protection alongside existing laws and can help address advertising concerns quickly.
-            </p>
-          </div>
-
-          <!-- Card 4: Society -->
-          <div class="selfreg-benefit-card card-society" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #e11d48; border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02); transition: all 0.22s ease;">
-            <div class="benefit-card-top" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-              <div class="benefit-card-icon" style="width: 38px; height: 38px; border-radius: 10px; background: #ffe4e6; color: #e11d48; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M2 12h20"></path>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </div>
-              <h3 class="benefit-heading" style="font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0;">
-                For society
-              </h3>
-            </div>
-            <p class="benefit-body" style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0; flex-grow: 1;">
-              Responsible advertising helps reduce misleading, harmful or offensive communication and encourages advertisers to consider their wider impact.
-            </p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Legal Context & Shared Responsibility Card -->
-      <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 32px 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 16px;">
-        <div style="border-right: 1px solid #e2e8f0; padding-right: 28px;">
-          <p style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0;">
-            Self-regulation works alongside the law. It does not replace the role of government authorities or other regulators.
+          <p class="fsr-body-p">
+            Effective Ad Self-Regulation is however indispensable because some advertising is irresponsible – misleading, harming or offending people.
           </p>
         </div>
         <div>
-          <p style="font-size: 0.95rem; line-height: 1.7; color: #475569; margin: 0;">
-            Responsible advertising is a shared responsibility. By following common standards and addressing problems when they arise, the industry can help keep advertising fair and trustworthy for consumers.
+          <p class="fsr-body-p">
+            By helping to make ads responsible, Ad Self-Regulation delivers for people and society, providing fast, flexible and efficient rules – often in conjunction with the law – at no cost to the taxpayer. But it also benefits the advertising industry by making people feel more confident in the ads they see or hear and by providing a level playing field, where all advertisers play by the same rules.
           </p>
         </div>
       </div>
 
+      <div class="fsr-stakeholders-grid">
+        <div class="fsr-stakeholder-card" style="background: #f9f0cb;">
+          <div class="fsr-stakeholder-icon">
+            <img src="assets/images/self-reg/people.svg" alt="">
+          </div>
+          <div>
+            <h3 class="fsr-stakeholder-title">For consumers</h3>
+            <p class="fsr-stakeholder-desc">
+              It gives people a free and accessible way to raise concerns about advertisements with an independent body.
+            </p>
+          </div>
+        </div>
+
+        <div class="fsr-stakeholder-card" style="background: #eff6ff;">
+          <div class="fsr-stakeholder-icon">
+            <img src="assets/images/self-reg/policy-privacy.svg" alt="">
+          </div>
+          <div>
+            <h3 class="fsr-stakeholder-title">For policymakers</h3>
+            <p class="fsr-stakeholder-desc">
+              Self-regulation adds another layer of consumer protection alongside existing laws and can help address advertising concerns quickly.
+            </p>
+          </div>
+        </div>
+
+        <div class="fsr-stakeholder-card" style="background: #e6f4f2;">
+          <div class="fsr-stakeholder-icon">
+            <img src="assets/images/self-reg/loud-speaker.svg" alt="">
+          </div>
+          <div>
+            <h3 class="fsr-stakeholder-title">For the advertising industry</h3>
+            <p class="fsr-stakeholder-desc">
+              Common standards help businesses understand what is expected of them, support fair competition and build trust in advertising.
+            </p>
+          </div>
+        </div>
+
+        <div class="fsr-stakeholder-card" style="background: #ffe4e6;">
+          <div class="fsr-stakeholder-icon">
+            <img src="assets/images/self-reg/global.svg" alt="">
+          </div>
+          <div>
+            <h3 class="fsr-stakeholder-title">For society</h3>
+            <p class="fsr-stakeholder-desc">
+              Responsible advertising helps reduce misleading, harmful or offensive communication and encourages advertisers to consider their wider impact.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="fsr-closing-p">
+        Self-regulation works alongside the law. It does not replace the role of government authorities or other regulators. Responsible advertising is a shared responsibility. By following common standards and addressing problems when they arise, the industry can help keep advertising fair and trustworthy for consumers.
+      </p>
     </div>
-  </main>
+  </section>
 
   <!-- Search Modal Overlay -->
   <div class="search-overlay" id="searchOverlay" onclick="closeSearchOnBackdrop(event)">

@@ -4672,6 +4672,234 @@ h3, h4, h5, h6,
     max-width: 580px !important;
   }
 </style>
+
+  <style>
+    .fhm-hero {
+      position: relative;
+      background: #ffffff;
+      padding: 46px 0 64px;
+      overflow: hidden;
+    }
+    .fhm-hero-arc {
+      position: absolute;
+      top: -120px;
+      right: -140px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fhm-hero .container { position: relative; z-index: 2; }
+    .fhm-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.95rem;
+      color: #444444;
+      margin-bottom: 18px;
+    }
+    .fhm-breadcrumb a {
+      color: #444444;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .fhm-breadcrumb a:hover { color: #04a585; }
+    .fhm-hero-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(2rem, 3.75vw, 3rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.015em !important;
+      margin: 0 0 18px 0 !important;
+    }
+    .fhm-hero-desc {
+      font-family: var(--font-sans) !important;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+      color: #4b5563 !important;
+      max-width: 780px;
+      margin: 0 !important;
+    }
+
+    /* Milestone Deck (#f5f5f5) */
+    .fhm-deck-band {
+      background: #f5f5f5;
+      padding: 64px 0 80px;
+    }
+    .fhm-deck-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .fhm-active-card {
+      background: #ffffff;
+      border: 1px solid #d9d9d9;
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      min-height: 540px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
+      position: relative;
+      z-index: 10;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .fhm-active-card.is-switching {
+      opacity: 0.45;
+      transform: translateY(6px);
+    }
+    .fhm-year-panel {
+      background: #04a585;
+      color: #ffffff;
+      padding: 52px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.28s ease;
+    }
+    .fhm-year-heading {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(3rem, 5.5vw, 5.2rem) !important;
+      font-weight: 500 !important;
+      color: #ffffff !important;
+      line-height: 1.05 !important;
+      margin: 0 0 20px 0 !important;
+      position: relative;
+      z-index: 2;
+    }
+    .fhm-year-heading.is-range {
+      font-size: clamp(2.2rem, 4vw, 3.6rem) !important;
+    }
+    .fhm-year-logo {
+      width: 185px;
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .fhm-year-watermark {
+      position: absolute;
+      left: 22px;
+      bottom: -36px;
+      font-family: var(--font-serif);
+      font-size: clamp(6.5rem, 11vw, 11rem);
+      font-weight: 500;
+      line-height: 1;
+      color: #ffffff;
+      opacity: 0.1;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 1;
+    }
+    .fhm-list-panel {
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+    .fhm-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .fhm-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #4b5563;
+    }
+    .fhm-bullet-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #04a585;
+      margin-top: 8px;
+      flex-shrink: 0;
+      transition: background-color 0.28s ease;
+    }
+
+    /* Stacked Peeking Year Tabs */
+    .fhm-stack-tabs {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .fhm-stack-tab {
+      width: 100%;
+      border: 1px solid #d9d9d9;
+      border-top: 0;
+      border-radius: 0 0 20px 20px;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .fhm-stack-tab:hover {
+      transform: translateY(2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    .fhm-stack-tab-left {
+      padding: 14px 36px;
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fhm-stack-tab-right {
+      padding: 14px 36px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .fhm-stack-tab-preview {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 90%;
+    }
+
+    @media (max-width: 900px) {
+      .fhm-active-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .fhm-year-panel { padding: 36px 28px; }
+      .fhm-list-panel { padding: 28px 24px; }
+      .fhm-stack-tab {
+        grid-template-columns: 1fr;
+        width: 100% !important;
+      }
+      .fhm-stack-tab-right { display: none; }
+      .fhm-stack-tab-left { padding: 14px 24px; font-size: 1.35rem; }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -4818,6 +5046,7 @@ h3, h4, h5, h6,
             <h4 class="megamenu-col-title">Organisation</h4>
             <ul class="megamenu-links-list">
               <li class="megamenu-link-item"><a href="about-us.html#purpose"><span>Purpose &amp; vision</span></a></li>
+              <li class="megamenu-link-item"><a href="about-self-regulation.html"><span>About self-regulation</span></a></li>
               <li class="megamenu-link-item"><a href="the-work-we-do.html"><span>The work we do &amp; its impact</span></a></li>
               <li class="megamenu-link-item"><a href="history-key-milestones.html"><span>History &amp; key milestones</span></a></li>
               <li class="megamenu-link-item"><a href="about-us.html#awards"><span>Awards &amp; recognition</span></a></li>
@@ -5289,6 +5518,7 @@ h3, h4, h5, h6,
           <div class="mobile-accordion-body">
             <a href="about-us.html" style="font-weight: 700; color: #086b59;">Explore About Us &rarr;</a>
             <a href="about-us.html#purpose">Purpose &amp; vision</a>
+            <a href="about-self-regulation.html">About self-regulation</a>
             <a href="the-work-we-do.html">The work we do &amp; its impact</a>
             <a href="history-key-milestones.html">History &amp; key milestones</a>
             <a href="people.html">People &amp; Governance Directory</a>
@@ -5399,487 +5629,135 @@ h3, h4, h5, h6,
     </div>
   </div>
 
-  <!-- Timeline Hero Section -->
-  <!-- Timeline Hero Section -->
-  <section class="timeline-hero">
-    <div class="timeline-hero-container">
-      <div class="timeline-hero-layout">
-        <div class="timeline-hero-content">
-          <div class="breadcrumb-nav">
-            <a href="index.html">Home</a>
-            <span>/</span>
-            <a href="about-us.html">About Us</a>
-            <span>/</span>
-            <span>History &amp; Key Milestones</span>
-          </div>
-          <h1 class="timeline-page-title">History &amp; Key Milestones</h1>
-          <p class="timeline-page-desc">
-            ASCI was set up in 1985 by people working in advertising and media to help keep ads in India decent, fair and honest. Since then, we have adapted our work as advertising, media and consumer expectations have changed. Here are some of the key milestones.
-          </p>
-        </div>
+    <!-- Hero -->
+  <section class="fhm-hero">
+    <svg class="fhm-hero-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="520" cy="180" r="380" stroke="rgba(0, 136, 203, 0.25)" stroke-width="1.5" fill="none"></circle>
+    </svg>
+    <div class="container">
+      <div class="fhm-breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="about-us.html">About Us</a>
+      </div>
+      <h1 class="fhm-hero-title">History &amp; Key Milestones</h1>
+      <p class="fhm-hero-desc">
+        ASCI was set up in 1985 by people working in advertising and media to help keep ads in India decent, fair and honest. Since then, we have adapted our work as advertising, media and consumer expectations have changed. Here are some of the key milestones.
+      </p>
+    </div>
+  </section>
 
-        <div class="timeline-hero-stats">
-          <!-- Key Impact Metrics -->
-          <div class="timeline-metrics-grid">
-            <div class="timeline-metric-card">
-              <div class="timeline-metric-num">1985</div>
-              <div class="timeline-metric-label">Year Founded in Mumbai</div>
-            </div>
-            <div class="timeline-metric-card">
-              <div class="timeline-metric-num">40+</div>
-              <div class="timeline-metric-label">Years of Self-Regulation</div>
-            </div>
-            <div class="timeline-metric-card">
-              <div class="timeline-metric-num">3,000+</div>
-              <div class="timeline-metric-label">Digital Domains Scanned</div>
-            </div>
-            <div class="timeline-metric-card">
-              <div class="timeline-metric-num">1 Million+</div>
-              <div class="timeline-metric-label">Students Reached (AdWise)</div>
-            </div>
+  <!-- Milestone Stacked Card Deck -->
+  <section class="fhm-deck-band">
+    <div class="container">
+      <div class="fhm-deck-wrap">
+        <div class="fhm-active-card" id="fhmActiveCard">
+          <div class="fhm-year-panel" id="fhmYearPanel" style="background: #04a585;">
+            <h2 class="fhm-year-heading" id="fhmYearHeading">2026</h2>
+            <img class="fhm-year-logo" src="assets/images/milestones/asci-logo-white.png" alt="ASCI">
+            <div class="fhm-year-watermark" id="fhmYearWatermark" aria-hidden="true">2026</div>
+          </div>
+          <div class="fhm-list-panel">
+            <ul class="fhm-bullets" id="fhmBullets">
+            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI Academy launched an online course on ethical website and app design, to help teams recognise and avoid dark patterns.</span></li>
+            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>We launched our first influencer-led consumer awareness campaign, on greenwashing and dark patterns.</span></li>
+            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>At the first ASCI AdTrust Summit, we released What the Sigma?, our Gen Alpha study, and launched The AdLaw Compendium.</span></li>
+            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI released its Annual Complaints Report 2025–26, highlighting offshore betting and real estate as the sectors with the most advertising violations, and the continued dominance of digital media in cases reviewed.</span></li>
+            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI hosted four AdTrust CMO Roundtables across Mumbai, Bengaluru and Delhi, bringing senior marketing leaders together to discuss brand reputation, responsible AI adoption and consumer trust.</span></li>
+            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI released focused reports examining advertising claims in seasonal products and nutraceuticals, highlighting gaps in claim substantiation and the need for evidence-backed advertising.</span></li>
+            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI introduced guidelines for the responsible labelling of AI-generated and synthetically generated content in advertising, helping consumers distinguish between real and artificially created representations.</span></li>
+            </ul>
           </div>
         </div>
+        <div class="fhm-stack-tabs" id="fhmStackTabs"></div>
       </div>
     </div>
   </section>
-  <!-- Sticky Era Navigation & Search Bar -->
-  <section class="story-timeline" data-story-timeline="">
-    <aside class="story-timeline__sidebar">
-      <div class="story-timeline__sticky">
-        <div class="story-timeline__heading">
-          <span>ASCI MILESTONES</span>
-          <strong>1985 – 2026</strong>
-        </div>
-        <nav aria-label="Project timeline" class="story-timeline__nav" data-timeline-nav="">
-          <span aria-hidden="true" class="story-timeline__track"></span>
-          <span aria-hidden="true" class="story-timeline__progress" data-timeline-progress=""></span>
-          <button class="story-timeline__nav-item is-active" data-timeline-nav-item="0" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2026</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="1" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2025</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="2" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2024</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="3" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2023</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="4" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2022</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="5" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2021</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="6" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2015 to 2020</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="7" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>2005 to 2014</strong>
-            </span>
-          </button>
-          <button class="story-timeline__nav-item" data-timeline-nav-item="8" type="button">
-            <span class="story-timeline__dot"></span>
-            <span class="story-timeline__nav-copy">
-              <strong>1985 to 2004</strong>
-            </span>
-          </button>
-        </nav>
 
-      </div>
-    </aside>
-    <div class="story-timeline__content">
-      <article class="timeline-entry is-active" data-index="01" data-timeline-entry="" data-title="2026">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2026</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">ASCI Academy launched an online course on ethical website and app design, to help teams recognise and avoid dark patterns.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We launched our first influencer-led consumer awareness campaign, on greenwashing and dark patterns.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">At the first ASCI AdTrust Summit, we released What the Sigma?, our Gen Alpha study, and launched The AdLaw Compendium.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">ASCI released its Annual Complaints Report 2025–26, highlighting offshore betting and real estate as the sectors with the most advertising violations, and the continued dominance of digital media in cases reviewed.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">ASCI hosted four AdTrust CMO Roundtables across Mumbai, Bengaluru and Delhi, bringing senior marketing leaders together to discuss brand reputation, responsible AI adoption and consumer trust.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">ASCI released focused reports examining advertising claims in seasonal products and nutraceuticals, highlighting gaps in claim substantiation and the need for evidence-backed advertising.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">ASCI introduced guidelines for the responsible labelling of AI-generated and synthetically generated content in advertising, helping consumers distinguish between real and artificially created representations.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="02" data-timeline-entry="" data-title="2025">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2025</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We advised LinkedIn influencers to disclose paid or material connections, and published Navigating Cookies.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We hosted the ICAS Global Summit in Mumbai; ASCI Academy received two ICAS Global Awards.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">Our Annual Complaints Report found the most violations in offshore betting and real estate.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">Sudhanshu Vats was appointed Chairman as we marked 40 years of ASCI.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We launched the ASCI Commitment Seal and announced AdWise, a school programme aiming to reach one million students.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="03" data-timeline-entry="" data-title="2024">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2024</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">With the Department of Consumer Affairs, we held industry discussions on surrogate advertising.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We signed an agreement with MahaRERA to identify misleading property ads.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">ASCI Academy published Conscious Patterns on misleading design in popular Indian apps, with NASSCOM.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We joined the ICAS Global Think Tank and published guidelines for honest environmental claims.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="04" data-timeline-entry="" data-title="2023">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2023</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We launched ASCI Academy, published EdNext and the Influencer Trust Report, and issued guidelines for charitable-cause ads.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">With Khaitan & Co, we published a paper on generative AI in content creation.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="05" data-timeline-entry="" data-title="2022">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2022</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We introduced guidelines for cryptocurrencies and virtual digital assets, and updated the ASCI Code for more inclusive advertising.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">Guidelines on harmful gender stereotypes in advertising were released by the Union Minister for Women and Child Development.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="06" data-timeline-entry="" data-title="2021">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2021</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We published guidelines for influencer advertising and launched ASCI.Social.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We received two ICAS awards and introduced a new brand identity.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="07" data-timeline-entry="" data-title="2015 to 2020">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2015 to 2020</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We expanded online checks to 3,000 digital platforms and published real-money gaming guidelines.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We signed agreements with FSSAI (2015) and the Ministry of AYUSH (2016) on misleading ads.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">A Delhi court and IRDAI recognised ASCI's role in reviewing ads.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="08" data-timeline-entry="" data-title="2005 to 2014">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">2005 to 2014</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">The Government of India formally recognised ASCI as an advertising self-regulatory organisation.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">We launched NAMS to check ads without waiting for complaints, and began online learning for professionals.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="timeline-entry" data-index="09" data-timeline-entry="" data-title="1985 to 2004">
-        <div class="timeline-entry__body" style="width: 100%;">
-          <h2 style="font-family: var(--font-sans, \'Inter\', sans-serif) !important; font-feature-settings: \'tnum\' on !important;">1985 to 2004</h2>
-          <div class="milestones-clean-container">
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">21 October 1985: ASCI was founded by 43 members from the advertising and media industry.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">The ASCI Code became part of the codes of Doordarshan and All India Radio.</p>
-            </div>
-            <div class="box-free-milestone"
-              style="display: flex; gap: 15px; align-items: flex-start; margin-bottom: 24px;">
-              <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2" style="flex-shrink: 0; margin-top: 5px; color: var(--accent);" viewbox="0 0 24 24"
-                width="24">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-              <p class="milestone-clean-desc"
-                style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); font-weight: 400;">1 December 2000: we adopted the Consumer Complaints Council (CCC) process for reviewing complaints.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-  <!-- Interactive Timeline Content -->
-    <!-- Footer -->
-    <!-- CTA Callout Section: Responsible Advertising & Newsletter -->
+  <script>
+    (function () {
+      var milestones = [{"year": "2026", "color": "#04a585", "items": ["ASCI Academy launched an online course on ethical website and app design, to help teams recognise and avoid dark patterns.", "We launched our first influencer-led consumer awareness campaign, on greenwashing and dark patterns.", "At the first ASCI AdTrust Summit, we released What the Sigma?, our Gen Alpha study, and launched The AdLaw Compendium.", "ASCI released its Annual Complaints Report 2025–26, highlighting offshore betting and real estate as the sectors with the most advertising violations, and the continued dominance of digital media in cases reviewed.", "ASCI hosted four AdTrust CMO Roundtables across Mumbai, Bengaluru and Delhi, bringing senior marketing leaders together to discuss brand reputation, responsible AI adoption and consumer trust.", "ASCI released focused reports examining advertising claims in seasonal products and nutraceuticals, highlighting gaps in claim substantiation and the need for evidence-backed advertising.", "ASCI introduced guidelines for the responsible labelling of AI-generated and synthetically generated content in advertising, helping consumers distinguish between real and artificially created representations."]}, {"year": "2025", "color": "#0088cb", "items": ["We advised LinkedIn influencers to disclose paid or material connections, and published Navigating Cookies.", "We hosted the ICAS Global Summit in Mumbai; ASCI Academy received two ICAS Global Awards.", "Our Annual Complaints Report found the most violations in offshore betting and real estate.", "Sudhanshu Vats was appointed Chairman as we marked 40 years of ASCI.", "We launched the ASCI Commitment Seal and announced AdWise, a school programme aiming to reach one million students."]}, {"year": "2024", "color": "#f89e1b", "items": ["With the Department of Consumer Affairs, we held industry discussions on surrogate advertising.", "We signed an agreement with MahaRERA to identify misleading property ads.", "ASCI Academy published Conscious Patterns on misleading design in popular Indian apps, with NASSCOM.", "We joined the ICAS Global Think Tank and published guidelines for honest environmental claims."]}, {"year": "2023", "color": "#ed2f45", "items": ["We launched ASCI Academy, published EdNext and the Influencer Trust Report, and issued guidelines for charitable-cause ads.", "With Khaitan & Co, we published a paper on generative AI in content creation."]}, {"year": "2022", "color": "#04a585", "items": ["We introduced guidelines for cryptocurrencies and virtual digital assets, and updated the ASCI Code for more inclusive advertising.", "Guidelines on harmful gender stereotypes in advertising were released by the Union Minister for Women and Child Development."]}, {"year": "2021", "color": "#0088cb", "items": ["We published guidelines for influencer advertising and launched ASCI.Social.", "We received two ICAS awards and introduced a new brand identity."]}, {"year": "2015 to 2020", "color": "#f89e1b", "items": ["We expanded online checks to 3,000 digital platforms and published real-money gaming guidelines.", "We signed agreements with FSSAI (2015) and the Ministry of AYUSH (2016) on misleading ads.", "A Delhi court and IRDAI recognised ASCI's role in reviewing ads."]}, {"year": "2005 to 2014", "color": "#ed2f45", "items": ["The Government of India formally recognised ASCI as an advertising self-regulatory organisation.", "We launched NAMS to check ads without waiting for complaints, and began online learning for professionals."]}, {"year": "1985 to 2004", "color": "#04a585", "items": ["21 October 1985: ASCI was founded by 43 members from the advertising and media industry.", "The ASCI Code became part of the codes of Doordarshan and All India Radio.", "1 December 2000: we adopted the Consumer Complaints Council (CCC) process for reviewing complaints."]}];
+      var activeIdx = 0;
+      var cardEl = document.getElementById("fhmActiveCard");
+      var panelEl = document.getElementById("fhmYearPanel");
+      var headingEl = document.getElementById("fhmYearHeading");
+      var watermarkEl = document.getElementById("fhmYearWatermark");
+      var bulletsEl = document.getElementById("fhmBullets");
+      var tabsEl = document.getElementById("fhmStackTabs");
+      if (!cardEl || !tabsEl) return;
+
+      function renderTabs() {
+        tabsEl.innerHTML = "";
+        var others = [];
+        for (var i = 0; i < milestones.length; i++) {
+          if (i !== activeIdx) others.push({ idx: i, data: milestones[i] });
+        }
+        others.forEach(function (entry, pos) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fhm-stack-tab";
+          var pct = Math.max(76, 95 - pos * 2.5);
+          btn.style.width = pct + "%";
+          btn.setAttribute("aria-label", "View milestones for " + entry.data.year);
+
+          var left = document.createElement("div");
+          left.className = "fhm-stack-tab-left";
+          left.style.background = entry.data.color;
+          left.textContent = entry.data.year;
+
+          var right = document.createElement("div");
+          right.className = "fhm-stack-tab-right";
+          var preview = document.createElement("span");
+          preview.className = "fhm-stack-tab-preview";
+          preview.textContent = entry.data.items[0];
+          var arrow = document.createElement("span");
+          arrow.textContent = "View \u2192";
+          arrow.style.color = entry.data.color;
+          arrow.style.fontWeight = "600";
+          right.appendChild(preview);
+          right.appendChild(arrow);
+
+          btn.appendChild(left);
+          btn.appendChild(right);
+          btn.addEventListener("click", function () {
+            selectEra(entry.idx);
+          });
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function selectEra(nextIdx) {
+        if (nextIdx === activeIdx) return;
+        activeIdx = nextIdx;
+        var era = milestones[activeIdx];
+        cardEl.classList.add("is-switching");
+        setTimeout(function () {
+          panelEl.style.background = era.color;
+          headingEl.textContent = era.year;
+          headingEl.classList.toggle("is-range", era.year.length > 5);
+          watermarkEl.textContent = era.year.split(" ")[0];
+          bulletsEl.innerHTML = "";
+          era.items.forEach(function (text) {
+            var li = document.createElement("li");
+            var dot = document.createElement("span");
+            dot.className = "fhm-bullet-dot";
+            dot.style.background = era.color;
+            var span = document.createElement("span");
+            span.textContent = text;
+            li.appendChild(dot);
+            li.appendChild(span);
+            bulletsEl.appendChild(li);
+          });
+          renderTabs();
+          cardEl.classList.remove("is-switching");
+          cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 160);
+      }
+
+      renderTabs();
+    })();
+  </script>
+
   <section class="cta-callout-section">
     <div class="container cta-callout-container">
       <div class="cta-split-grid">

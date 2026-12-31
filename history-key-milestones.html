@@ -4744,7 +4744,7 @@ h3, h4, h5, h6,
     }
     .fhm-stack-card {
       position: sticky;
-      top: calc(124px + var(--i, 0) * 14px);
+      top: 132px;
       z-index: calc(1 + var(--i, 0));
       background: #ffffff;
       border: 1px solid #d9d9d9;
@@ -4754,8 +4754,14 @@ h3, h4, h5, h6,
       grid-template-columns: 0.85fr 1.15fr;
       min-height: 430px;
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.06);
-      will-change: transform;
+      transform-origin: top center;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      will-change: transform, opacity;
       backface-visibility: hidden;
+    }
+    .fhm-stack-card.is-hidden-behind {
+      opacity: 0;
+      pointer-events: none;
     }
     .fhm-year-panel {
       background: #04a585;
@@ -5692,6 +5698,38 @@ h3, h4, h5, h6,
         card.appendChild(right);
         container.appendChild(card);
       });
+
+      var cards = Array.prototype.slice.call(container.querySelectorAll(".fhm-stack-card"));
+      function updateStackWindow() {
+        var topIdx = 0;
+        for (var i = 0; i < cards.length; i++) {
+          var r = cards[i].getBoundingClientRect();
+          if (r.top <= 165) {
+            topIdx = i;
+          }
+        }
+        for (var j = 0; j < cards.length; j++) {
+          var card = cards[j];
+          var depth = topIdx - j;
+          if (depth > 3) {
+            card.classList.add("is-hidden-behind");
+            card.style.transform = "scale(0.88)";
+            card.style.top = "132px";
+          } else if (depth >= 0) {
+            card.classList.remove("is-hidden-behind");
+            var scale = 1 - depth * 0.025;
+            var offset = (3 - depth) * 12;
+            card.style.top = (120 + offset) + "px";
+            card.style.transform = "scale(" + scale + ")";
+          } else {
+            card.classList.remove("is-hidden-behind");
+            card.style.top = "156px";
+            card.style.transform = "scale(1)";
+          }
+        }
+      }
+      window.addEventListener("scroll", updateStackWindow, { passive: true });
+      updateStackWindow();
     })();
   </script>
 

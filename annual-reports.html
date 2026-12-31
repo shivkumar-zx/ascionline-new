@@ -5712,14 +5712,18 @@ h3, h4, h5, h6,
       font-size: 0.85rem;
       color: #000000;
     }
-    .far-row-title {
+    html body section#reportsArchive .far-row-title {
       font-family: 'Inter', var(--font-sans) !important;
-      font-size: 1.08rem !important;
+      font-size: clamp(1.25rem, 2vw, 24px) !important;
       font-weight: 600 !important;
       color: #111111 !important;
       line-height: 1.35 !important;
       letter-spacing: -0.01em !important;
       margin: 0 0 10px 0 !important;
+      transition: color 0.18s ease;
+    }
+    html body section#reportsArchive .far-row-card:hover .far-row-title {
+      color: #04a585 !important;
     }
     .far-row-cta {
       display: inline-flex;
@@ -6613,7 +6617,6 @@ h3, h4, h5, h6,
             <div class="far-row-info">
               <div class="far-row-meta">
                 <span class="far-year-pill">2025-2026</span>
-                <span class="far-milestone-pill">40th Milestone</span>
                 <span class="far-type-text">40th Annual Report 2025–2026</span>
               </div>
               <h2 class="far-row-title">40th Annual Report 2025–2026</h2>

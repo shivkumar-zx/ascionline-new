@@ -7570,29 +7570,31 @@ h3 .heading-num {
     /* 8-Card Grid (#f5f5f5) */
     .fa4-grid-band {
       background: #f5f5f5;
-      padding: 64px 0 72px;
+      padding: 52px 0 60px;
+      border-bottom: 1px solid #d9d9d9;
     }
     .fa4-cards-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 32px 26px;
+      gap: 24px 22px;
+      max-width: 1080px;
+      margin: 0 auto;
     }
     .fa4-card-link {
       display: flex;
       flex-direction: column;
       text-decoration: none;
       color: inherit;
-      group: true;
     }
     .fa4-card-thumb {
       width: 100%;
-      aspect-ratio: 366 / 350;
-      border-radius: 18px;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
       overflow: hidden;
       background: #e2e8f0;
-      border-top: 5px solid #04a585;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border-top: 4px solid #04a585;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .fa4-card-link:hover .fa4-card-thumb {
@@ -7613,7 +7615,7 @@ h3 .heading-num {
     }
     .fa4-card-title {
       font-family: var(--font-sans);
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 600;
       color: #000000;
       line-height: 1.3;
@@ -7698,12 +7700,88 @@ h3 .heading-num {
       transition: background 0.2s ease;
     }
     .fa4-btn-teal:hover { background: #038a6f; }
-    .fa4-career-card {
+    .fa4-career-slider-wrap {
+      position: relative;
+      padding-right: 36px;
+    }
+    .fa4-career-stack-bg-2,
+    .fa4-career-stack-bg-1 {
+      position: absolute;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #d9d9d9;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .fa4-career-stack-bg-2 {
+      top: 28px;
+      bottom: 28px;
+      left: 36px;
+      right: 0;
+      opacity: 0.5;
+      z-index: 1;
+    }
+    .fa4-career-stack-bg-1 {
+      top: 14px;
+      bottom: 14px;
+      left: 18px;
+      right: 18px;
+      opacity: 0.7;
+      z-index: 2;
+    }
+    .fa4-career-card {
+      position: relative;
+      z-index: 3;
+      background: #ffffff;
+      border: 1px solid #d9d9d9;
       border-radius: 20px;
       padding: 32px 34px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fa4-career-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .fa4-career-arrow {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .fa4-career-arrow.prev {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #111111;
+    }
+    .fa4-career-arrow.prev:hover {
+      border-color: #04a585;
+      color: #04a585;
+    }
+    .fa4-career-arrow.next {
+      background: #04a585;
+      border: 1px solid #04a585;
+      color: #ffffff;
+    }
+    .fa4-career-arrow.next:hover {
+      background: #038a6f;
+    }
+    .fa4-career-counter {
+      margin-left: 8px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #64748b;
     }
     .fa4-career-card-top {
       display: flex;
@@ -7904,38 +7982,113 @@ h3 .heading-num {
         <div>
           <h2 class="fa4-section-title">Careers at ASCI</h2>
           <p class="fa4-body-p">
-            Work at the intersection of law, technology, creative media, and consumer protection. Help us uphold truth, decency, and fairness in advertising for over 1.4 billion citizens across India.
+            Join our team of dedicated professionals committed to advancing self-regulation in Indian advertising. Discover opportunities to make an impact, grow your skills, and be part of a dynamic and inclusive work environment.
           </p>
           <a href="careers.html" class="fa4-btn-teal">
             <span>Explore More</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
-        <div class="fa4-career-card">
-          <div class="fa4-career-card-top">
-            <div class="fa4-career-icon-title">
-              <div class="fa4-career-badge">
-                <img src="assets/images/about/imgBook1.svg" alt="">
-              </div>
+        <div>
+          <div class="fa4-career-slider-wrap">
+            <div class="fa4-career-stack-bg-2" aria-hidden="true"></div>
+            <div class="fa4-career-stack-bg-1" aria-hidden="true"></div>
+            <div class="fa4-career-card" id="fa4CareerCard">
               <div>
-                <h3 style="font-family: var(--font-sans, 'Inter', sans-serif); font-size: 1.15rem; font-weight: 700; color: #111111; margin: 0 0 4px 0;">
-                  Legal &amp; Regulatory Review Specialist
-                </h3>
-                <div style="font-size: 0.85rem; font-weight: 600; color: #04a585;">Experience: 3–5 Years</div>
-                <div style="font-size: 0.82rem; color: #64748b;">Full-Time | Mumbai / Hybrid</div>
+                <div class="fa4-career-card-top">
+                  <div class="fa4-career-icon-title">
+                    <div class="fa4-career-badge">
+                      <img src="assets/images/about/imgBook1.svg" alt="">
+                    </div>
+                    <div>
+                      <h3 id="fa4CareerTitle" style="font-family: var(--font-sans, 'Inter', sans-serif); font-size: 1.15rem; font-weight: 700; color: #111111; margin: 0 0 4px 0;">
+                        Legal &amp; Regulatory Review Specialist
+                      </h3>
+                      <div id="fa4CareerExp" style="font-size: 0.85rem; font-weight: 600; color: #04a585;">Experience: 3–6 Years</div>
+                      <div id="fa4CareerLoc" style="font-size: 0.82rem; color: #64748b;">Full-Time | Mumbai / Hybrid</div>
+                    </div>
+                  </div>
+                  <a href="careers.html" class="fa4-apply-pill">Apply now &rarr;</a>
+                </div>
+                <div style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 6px;">Role Overview</div>
+                <p id="fa4CareerBio" style="font-size: 0.9rem; line-height: 1.6; color: #334155; margin: 0 0 14px 0;">
+                  Examine consumer grievances and advertiser responses against the ASCI Code, Consumer Protection Act 2019, and relevant sectoral statutes. Prepare objective case dossiers for Consumer Complaints Council (CCC) weekly adjudication hearings.
+                </p>
               </div>
+              <a href="careers.html" style="font-size: 0.88rem; font-weight: 600; color: #04a585; text-decoration: none;">Details &rarr;</a>
             </div>
-            <a href="careers.html" class="fa4-apply-pill">Apply now &rarr;</a>
           </div>
-          <div style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 6px;">Role Overview</div>
-          <p style="font-size: 0.9rem; line-height: 1.6; color: #334155; margin: 0 0 14px 0;">
-            Examine consumer grievances and advertiser responses against the ASCI Code, Consumer Protection Act, 2019, and relevant sectoral statutes. Prepare objective case dossiers for Consumer Complaints Council (CCC) weekly adjudication hearings.
-          </p>
-          <a href="careers.html" style="font-size: 0.88rem; font-weight: 600; color: #04a585; text-decoration: none;">Details &rarr;</a>
+          <div class="fa4-career-nav">
+            <button type="button" class="fa4-career-arrow prev" id="fa4CareerPrev" aria-label="Previous role">&larr;</button>
+            <button type="button" class="fa4-career-arrow next" id="fa4CareerNext" aria-label="Next role">&rarr;</button>
+            <span class="fa4-career-counter" id="fa4CareerCounter">1 / 6</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
+  <script>
+    (function () {
+      var roles = [
+        {
+          title: "Legal & Regulatory Review Specialist",
+          exp: "Experience: 3\u20136 Years",
+          loc: "Full-Time | Mumbai / Hybrid",
+          bio: "Examine consumer grievances and advertiser responses against the ASCI Code, Consumer Protection Act 2019, and relevant sectoral statutes. Prepare objective case dossiers for Consumer Complaints Council (CCC) weekly adjudication hearings."
+        },
+        {
+          title: "AI & Digital Monitoring Analyst",
+          exp: "Experience: 2\u20135 Years",
+          loc: "Full-Time | Remote / Hybrid",
+          bio: "Operate and refine ASCI's AI-assisted National Advertising Monitoring Service (NAMS). Scan over 3,000 digital platforms, creator channels, and app interfaces to flag undisclosed sponsored posts, dark patterns, and deceptive AI-generated claims."
+        },
+        {
+          title: "Consumer Grievance Redressal Coordinator",
+          exp: "Experience: 1\u20134 Years",
+          loc: "Full-Time | Mumbai",
+          bio: "Manage end-to-end complaint lifecycles lodged through the TARA WhatsApp and web portal. Coordinate communications between complainants, brand legal teams, and civil society CCC members to ensure 14-day resolution turnarounds."
+        },
+        {
+          title: "ASCI Academy Curriculum & Training Lead",
+          exp: "Experience: 4\u20138 Years",
+          loc: "Full-Time | Mumbai / Hybrid",
+          bio: "Lead the development of industry workshops and digital credentials on responsible advertising, greenwashing detection, influencer disclosure compliance, and ethical UX design for marketing agencies, universities, and creators."
+        },
+        {
+          title: "Public Policy & Government Affairs Manager",
+          exp: "Experience: 5\u20138 Years",
+          loc: "Full-Time | New Delhi / Hybrid",
+          bio: "Engage with government bodies, ministries, and industry stakeholders to shape advertising policies and regulations. Draft policy briefs and advocate for robust self-regulation frameworks."
+        },
+        {
+          title: "Digital Content & Social Media Executive",
+          exp: "Experience: 2\u20134 Years",
+          loc: "Full-Time | Mumbai",
+          bio: "Drive ASCI's online presence by creating engaging content on advertising guidelines, dark patterns, and responsible marketing. Manage social media channels and monitor online brand sentiment."
+        }
+      ];
+      var idx = 0;
+      var titleEl = document.getElementById("fa4CareerTitle");
+      var expEl = document.getElementById("fa4CareerExp");
+      var locEl = document.getElementById("fa4CareerLoc");
+      var bioEl = document.getElementById("fa4CareerBio");
+      var counterEl = document.getElementById("fa4CareerCounter");
+      var prevBtn = document.getElementById("fa4CareerPrev");
+      var nextBtn = document.getElementById("fa4CareerNext");
+      if (!titleEl || !prevBtn || !nextBtn) return;
+      function render(i) {
+        idx = (i + roles.length) % roles.length;
+        var r = roles[idx];
+        titleEl.textContent = r.title;
+        expEl.textContent = r.exp;
+        locEl.textContent = r.loc;
+        bioEl.textContent = r.bio;
+        if (counterEl) counterEl.textContent = (idx + 1) + " / " + roles.length;
+      }
+      prevBtn.addEventListener("click", function () { render(idx - 1); });
+      nextBtn.addEventListener("click", function () { render(idx + 1); });
+    })();
+  </script>
 
 <section class="cta-callout-section">
     <div class="container cta-callout-container">

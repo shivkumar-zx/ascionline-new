@@ -4830,6 +4830,7 @@ h3, h4, h5, h6,
       flex-direction: column;
       justify-content: center;
       background: #ffffff;
+      overflow: visible;
     }
     .fhm-bullets {
       list-style: none;
@@ -5723,13 +5724,20 @@ h3, h4, h5, h6,
           cards.forEach(function (c) { c.style.minHeight = ""; });
           return;
         }
-        cards[0].style.minHeight = "";
-        var firstH = cards[0].offsetHeight;
+        cards.forEach(function (c) { c.style.minHeight = "0px"; });
+        var maxH = 0;
         cards.forEach(function (c) {
-          c.style.minHeight = firstH + "px";
+          if (c.offsetHeight > maxH) maxH = c.offsetHeight;
+        });
+        cards.forEach(function (c) {
+          c.style.minHeight = maxH + "px";
         });
       }
       syncCardHeights();
+      window.addEventListener("load", syncCardHeights);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncCardHeights);
+      }
       window.addEventListener("resize", syncCardHeights);
       function updateStackWindow() {
         var topIdx = 0;

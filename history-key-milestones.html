@@ -4731,11 +4731,11 @@ h3, h4, h5, h6,
     }
     .fhm-scroll-runway {
       position: relative;
-      min-height: 3200px;
+      min-height: 2200px;
     }
     .fhm-sticky-stage {
       position: sticky;
-      top: 148px;
+      top: 126px;
     }
     .fhm-deck-wrap {
       max-width: 1180px;
@@ -4752,11 +4752,11 @@ h3, h4, h5, h6,
       overflow: hidden;
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      min-height: 540px;
+      min-height: 480px;
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
       position: relative;
       z-index: 10;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
       will-change: transform, opacity;
     }
     .fhm-active-card.slide-out-up {
@@ -5837,11 +5837,11 @@ h3, h4, h5, h6,
           requestAnimationFrame(function () {
             cardEl.classList.remove(enterClass);
           });
-        }, 170);
+        }, 90);
       }
 
       function getPinnedDistance() {
-        var stageH = stageEl ? stageEl.offsetHeight : 650;
+        var stageH = stageEl ? stageEl.offsetHeight : 620;
         return Math.max(1, runwayEl.offsetHeight - stageH);
       }
 
@@ -5849,10 +5849,10 @@ h3, h4, h5, h6,
         if (runwayEl && window.innerWidth > 900) {
           var rect = runwayEl.getBoundingClientRect();
           var runwayTop = window.scrollY + rect.top;
-          var usableTravel = getPinnedDistance() * 0.92;
+          var usableTravel = getPinnedDistance() * 0.82;
           var frac = targetIdx / Math.max(1, milestones.length - 1);
           window.scrollTo({
-            top: runwayTop - 148 + frac * usableTravel,
+            top: runwayTop - 126 + frac * usableTravel,
             behavior: "smooth"
           });
         } else {
@@ -5863,8 +5863,8 @@ h3, h4, h5, h6,
       function onScroll() {
         if (!runwayEl || window.innerWidth <= 900) return;
         var rect = runwayEl.getBoundingClientRect();
-        var usableTravel = getPinnedDistance() * 0.92;
-        var passed = 148 - rect.top;
+        var usableTravel = getPinnedDistance() * 0.82;
+        var passed = 126 - rect.top;
         var progress = Math.max(0, Math.min(1, passed / usableTravel));
         var targetIdx = Math.min(milestones.length - 1, Math.floor(progress * (milestones.length - 0.001)));
         if (targetIdx !== activeIdx) {

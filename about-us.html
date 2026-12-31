@@ -7703,6 +7703,7 @@ h3 .heading-num {
     .fa4-career-slider-wrap {
       position: relative;
       padding-right: 36px;
+      overflow: visible;
     }
     .fa4-career-stack-bg-2,
     .fa4-career-stack-bg-1 {
@@ -7711,6 +7712,13 @@ h3 .heading-num {
       border: 1px solid #d9d9d9;
       border-radius: 20px;
       pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .fa4-career-slider-wrap.is-sliding .fa4-career-stack-bg-1 {
+      transform: translateX(-8px) scale(0.99);
+    }
+    .fa4-career-slider-wrap.is-sliding .fa4-career-stack-bg-2 {
+      transform: translateX(-14px) scale(0.98);
     }
     .fa4-career-stack-bg-2 {
       top: 28px;
@@ -7740,6 +7748,26 @@ h3 .heading-num {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      will-change: transform, opacity;
+    }
+    .fa4-career-card.slide-out-left {
+      transform: translateX(-36px);
+      opacity: 0;
+    }
+    .fa4-career-card.slide-out-right {
+      transform: translateX(36px);
+      opacity: 0;
+    }
+    .fa4-career-card.slide-enter-right {
+      transform: translateX(36px);
+      opacity: 0;
+      transition: none;
+    }
+    .fa4-career-card.slide-enter-left {
+      transform: translateX(-36px);
+      opacity: 0;
+      transition: none;
     }
     .fa4-career-nav {
       display: flex;
@@ -8068,6 +8096,9 @@ h3 .heading-num {
         }
       ];
       var idx = 0;
+      var isAnimating = false;
+      var wrapEl = document.querySelector(".fa4-career-slider-wrap");
+      var cardEl = document.getElementById("fa4CareerCard");
       var titleEl = document.getElementById("fa4CareerTitle");
       var expEl = document.getElementById("fa4CareerExp");
       var locEl = document.getElementById("fa4CareerLoc");
@@ -8075,18 +8106,43 @@ h3 .heading-num {
       var counterEl = document.getElementById("fa4CareerCounter");
       var prevBtn = document.getElementById("fa4CareerPrev");
       var nextBtn = document.getElementById("fa4CareerNext");
-      if (!titleEl || !prevBtn || !nextBtn) return;
-      function render(i) {
-        idx = (i + roles.length) % roles.length;
-        var r = roles[idx];
+      if (!cardEl || !titleEl || !prevBtn || !nextBtn) return;
+
+      function applyRole(r) {
         titleEl.textContent = r.title;
         expEl.textContent = r.exp;
         locEl.textContent = r.loc;
         bioEl.textContent = r.bio;
         if (counterEl) counterEl.textContent = (idx + 1) + " / " + roles.length;
       }
-      prevBtn.addEventListener("click", function () { render(idx - 1); });
-      nextBtn.addEventListener("click", function () { render(idx + 1); });
+
+      function slideTo(nextIdx, dir) {
+        if (isAnimating) return;
+        isAnimating = true;
+        idx = (nextIdx + roles.length) % roles.length;
+        var outClass = dir > 0 ? "slide-out-left" : "slide-out-right";
+        var enterClass = dir > 0 ? "slide-enter-right" : "slide-enter-left";
+
+        if (wrapEl) wrapEl.classList.add("is-sliding");
+        cardEl.classList.add(outClass);
+
+        setTimeout(function () {
+          applyRole(roles[idx]);
+          cardEl.classList.remove(outClass);
+          cardEl.classList.add(enterClass);
+          void cardEl.offsetWidth;
+          requestAnimationFrame(function () {
+            cardEl.classList.remove(enterClass);
+            if (wrapEl) wrapEl.classList.remove("is-sliding");
+            setTimeout(function () {
+              isAnimating = false;
+            }, 280);
+          });
+        }, 210);
+      }
+
+      prevBtn.addEventListener("click", function () { slideTo(idx - 1, -1); });
+      nextBtn.addEventListener("click", function () { slideTo(idx + 1, 1); });
     })();
   </script>
 

@@ -5660,36 +5660,40 @@ h3, h4, h5, h6,
     .far-results-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
       align-items: stretch;
     }
     .far-row-card {
+      position: relative;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 18px;
-      padding: 20px 22px;
+      padding: 22px 24px;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: flex-start;
-      gap: 18px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      gap: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .far-row-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-      border-color: #cbd5e1;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(4, 165, 133, 0.10);
+      border-color: #a7f3d0;
     }
     .far-row-info {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .far-row-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .far-year-pill {
       font-family: 'Inter', var(--font-sans);
@@ -5710,8 +5714,14 @@ h3, h4, h5, h6,
     }
     .far-type-text {
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #000000;
+      opacity: 0.72;
+    }
+    .far-type-text::before {
+      content: "·";
+      margin-right: 8px;
+      opacity: 0.5;
     }
     html body section#reportsArchive .far-row-title {
       font-family: 'Inter', var(--font-sans) !important;
@@ -5720,34 +5730,43 @@ h3, h4, h5, h6,
       color: #111111 !important;
       line-height: 1.35 !important;
       letter-spacing: -0.01em !important;
-      margin: 0 0 10px 0 !important;
+      margin: 0 0 14px 0 !important;
       transition: color 0.18s ease;
     }
     html body section#reportsArchive .far-row-card:hover .far-row-title {
       color: #04a585 !important;
     }
     .far-row-cta {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
       font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.94rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: #04a585;
       text-decoration: none;
-      transition: gap 0.18s ease, color 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, gap 0.18s ease;
     }
+    .far-row-card:hover .far-row-cta,
     .far-row-cta:hover {
-      color: #037a62;
-      gap: 11px;
+      background: #04a585;
+      border-color: #04a585;
+      color: #ffffff;
+      gap: 10px;
     }
 
     /* PDF Document Cover Thumbnail */
     .far-pdf-thumb {
-      width: 98px;
-      height: 132px;
+      position: relative;
+      width: 102px;
+      height: 138px;
       border-radius: 10px;
-      border: 1px solid #d9d9d9;
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
       overflow: hidden;
       display: flex;
@@ -5755,8 +5774,23 @@ h3, h4, h5, h6,
       justify-content: center;
       flex-shrink: 0;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .far-pdf-thumb::after {
+      content: "PDF";
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      font-family: 'Inter', var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: rgba(17, 17, 17, 0.78);
+      padding: 2px 6px;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
     }
     .far-pdf-thumb img {
       width: 100%;
@@ -5764,10 +5798,14 @@ h3, h4, h5, h6,
       object-fit: cover;
       object-position: top center;
       display: block;
+      transition: transform 0.25s ease;
     }
     .far-row-card:hover .far-pdf-thumb {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.13);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+    .far-row-card:hover .far-pdf-thumb img {
+      transform: scale(1.04);
     }
     .far-pdf-thumb-head {
       display: flex;

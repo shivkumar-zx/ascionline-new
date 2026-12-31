@@ -26,47 +26,8 @@
   font-style: normal;
   font-display: swap;
 }
-
-
-    /* Begum Local Webfont */
-    @font-face {
-      font-family: 'Begum';
-      src: url('assets/fonts/begum/BegumSans-Light.otf') format('opentype');
-      font-weight: 300;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Begum';
-      src: url('assets/fonts/begum/BegumSans-Regular.otf') format('opentype');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Begum';
-      src: url('assets/fonts/begum/BegumSans-Medium.otf') format('opentype');
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Begum';
-      src: url('assets/fonts/begum/BegumSans-Semibold.otf') format('opentype');
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Begum';
-      src: url('assets/fonts/begum/BegumSans-Bold.otf') format('opentype');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root {
-  --font-serif: 'Begum', 'InterDigits', 'Harriet Display', 'Canela', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'InterDigits', 'Begum', 'Harriet Display', 'Canela', 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', Roboto, 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --color-bg: #FFFFFF;
@@ -3319,7 +3280,7 @@ button {
   }
 
   .coe-card-name {
-    font-size: 1.05rem !important;
+    font-size: 1rem !important;
   }
 
   .coe-card-desc {
@@ -4616,8 +4577,8 @@ h3, h4, h5, h6,
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: 'Inter', var(--font-sans);
-      font-size: 1.125rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
       color: #111111;
       margin-bottom: 18px;
     }
@@ -4625,7 +4586,7 @@ h3, h4, h5, h6,
     .fw-breadcrumb a:hover { color: #04a585; }
     .fw-hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.75rem, 4.5vw, 4.5rem);
+      font-size: clamp(2rem, 3.75vw, 3rem);
       font-weight: 400;
       color: #111111;
       line-height: 1.22;
@@ -4634,7 +4595,7 @@ h3, h4, h5, h6,
     }
     .fw-hero-desc {
       font-family: 'Inter', var(--font-sans);
-      font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+      font-size: 1.1rem;
       line-height: 1.5;
       color: #444444;
       max-width: 1047px;
@@ -4668,15 +4629,15 @@ h3, h4, h5, h6,
     }
     .fw-section-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.25rem, 3.75vw, 3.75rem);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
       font-weight: 500;
       color: #111111;
       line-height: 1.2;
       margin: 0 0 20px 0;
     }
     .fw-body-text {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 1.125rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
       line-height: 1.45;
       color: #111111;
       margin: 0 0 16px 0;
@@ -4748,7 +4709,7 @@ h3, h4, h5, h6,
     }
     .fw-cover-card h3 {
       font-family: 'Inter', var(--font-sans) !important;
-      font-size: 1.45rem !important;
+      font-size: 1.25rem !important;
       font-weight: 600 !important;
       color: #ffffff !important;
       line-height: 1.25 !important;
@@ -4760,7 +4721,7 @@ h3, h4, h5, h6,
     }
     .fw-cover-card p {
       font-family: 'Inter', var(--font-sans) !important;
-      font-size: 1.05rem !important;
+      font-size: 1rem !important;
       line-height: 1.48 !important;
       color: rgba(255, 255, 255, 0.96) !important;
       margin: 0;
@@ -4789,7 +4750,7 @@ h3, h4, h5, h6,
     }
     .fw-nc-num {
       font-family: 'Inter', var(--font-sans);
-      font-size: clamp(2rem, 3vw, 3.125rem);
+      font-size: 2rem;
       font-weight: 400;
       color: #ed2f45;
       line-height: 1;
@@ -4797,8 +4758,8 @@ h3, h4, h5, h6,
       min-width: 56px;
     }
     .fw-nc-text {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 1.125rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
       line-height: 1.45;
       color: #111111;
       margin: 0;
@@ -4810,7 +4771,7 @@ h3, h4, h5, h6,
       border-radius: 12px;
       padding: 18px 24px;
       text-align: center;
-      font-size: 1.125rem;
+      font-size: 1rem;
       color: #111111;
     }
 
@@ -4861,7 +4822,7 @@ h3, h4, h5, h6,
     }
     .fw-proactive-card h3 {
       font-family: 'Inter', var(--font-sans);
-      font-size: 1.5625rem;
+      font-size: 1.25rem;
       font-weight: 600;
       color: #111111;
       margin: 0 0 12px 0;
@@ -4914,15 +4875,15 @@ h3, h4, h5, h6,
     }
     .fw-bento-card h3 {
       font-family: 'Inter', var(--font-sans);
-      font-size: 1.5625rem;
+      font-size: 1.25rem;
       font-weight: 600;
       color: #ffffff;
       line-height: 1.25;
       margin: 0 0 14px 0;
     }
     .fw-bento-card p {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 1.125rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
       line-height: 1.45;
       color: rgba(255, 255, 255, 0.96);
       margin: 0;
@@ -4960,7 +4921,7 @@ h3, h4, h5, h6,
     }
     .fw-impact-card h2 {
       font-family: var(--font-serif);
-      font-size: clamp(2.25rem, 3.75vw, 3.75rem);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
       font-weight: 500;
       color: #ffffff;
       margin: 0 0 20px 0;
@@ -4968,8 +4929,8 @@ h3, h4, h5, h6,
     }
     html body #our-impact .fw-impact-card p,
     html body #our-impact .fw-impact-card h2 + p {
-      font-family: 'Inter', var(--font-sans) !important;
-      font-size: 1.125rem !important;
+      font-family: var(--font-sans) !important;
+      font-size: 1rem !important;
       line-height: 1.45 !important;
       color: rgba(255, 255, 255, 0.96) !important;
       margin: 0 0 16px 0;

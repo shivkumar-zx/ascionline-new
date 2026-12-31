@@ -4764,7 +4764,7 @@ h3, h4, h5, h6,
       overflow: hidden;
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      height: 540px;
+      min-height: 580px;
       box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.06);
       transform-origin: top center;
       transition: transform 0.25s ease, opacity 0.25s ease;
@@ -5716,6 +5716,20 @@ h3, h4, h5, h6,
       });
 
       var cards = Array.prototype.slice.call(container.querySelectorAll(".fhm-stack-card"));
+      function syncCardHeights() {
+        if (!cards.length) return;
+        if (window.innerWidth <= 900) {
+          cards.forEach(function (c) { c.style.minHeight = ""; });
+          return;
+        }
+        cards[0].style.minHeight = "";
+        var firstH = cards[0].offsetHeight;
+        cards.forEach(function (c) {
+          c.style.minHeight = firstH + "px";
+        });
+      }
+      syncCardHeights();
+      window.addEventListener("resize", syncCardHeights);
       function updateStackWindow() {
         var topIdx = 0;
         for (var i = 0; i < cards.length; i++) {

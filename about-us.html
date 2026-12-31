@@ -7634,6 +7634,18 @@ h3 .heading-num {
       gap: 56px;
       align-items: start;
     }
+    .fa4-editorial-row.fa4-editorial-row-stretch {
+      align-items: stretch;
+    }
+    .fa4-editorial-photo-stretch {
+      height: 100%;
+    }
+    @media (max-width: 1024px) {
+      .fa4-editorial-photo-stretch {
+        height: auto;
+        aspect-ratio: 730 / 590;
+      }
+    }
     .fa4-editorial-row + .fa4-editorial-row {
       margin-top: 68px;
     }
@@ -7909,7 +7921,7 @@ h3 .heading-num {
       </div>
 
       <!-- Row 2: Our Purpose -->
-      <div class="fa4-editorial-row">
+      <div class="fa4-editorial-row fa4-editorial-row-stretch">
         <div>
           <h2 class="fa4-section-title">Our Purpose</h2>
           <p class="fa4-body-p">
@@ -7932,7 +7944,7 @@ h3 .heading-num {
             Our Advertising Advice service helps advertisers spot and address possible problems while an ad is being developed, before it is even produced and published.
           </p>
         </div>
-        <div class="fa4-editorial-photo" style="aspect-ratio: 730 / 590;">
+        <div class="fa4-editorial-photo fa4-editorial-photo-stretch">
           <img src="assets/images/about/imgDepictionHumanBrainIntellectAsLightbulbCopy2.png" alt="Our Purpose" loading="lazy">
         </div>
       </div>

@@ -4723,74 +4723,53 @@ h3, h4, h5, h6,
       margin: 0 !important;
     }
 
-    /* Milestone Deck (#f5f5f5) */
+    /* Milestone Sticky Stack Cards (#f5f5f5) - native CSS sticky stacking */
     html, body { overflow-x: clip !important; }
     .fhm-deck-band {
       background: #f5f5f5;
-      padding: 64px 0 80px;
+      padding: 64px 0 96px;
+      overflow: visible;
     }
-    .fhm-scroll-runway {
-      position: relative;
-      min-height: 2200px;
+    .fhm-deck-band .container {
+      overflow: visible;
     }
-    .fhm-sticky-stage {
-      position: sticky;
-      top: 126px;
-    }
-    .fhm-deck-wrap {
+    .fhm-stack-cards {
       max-width: 1180px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: relative;
+      overflow: visible;
     }
-    @media (max-width: 900px) {
-      .fhm-scroll-runway { min-height: auto; }
-      .fhm-sticky-stage { position: static; }
-    }
-    .fhm-active-card {
+    .fhm-stack-card {
+      position: sticky;
+      top: calc(124px + var(--i, 0) * 14px);
+      z-index: calc(1 + var(--i, 0));
       background: #ffffff;
       border: 1px solid #d9d9d9;
       border-radius: 20px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      min-height: 480px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
-      position: relative;
-      z-index: 10;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
-      will-change: transform, opacity;
-    }
-    .fhm-active-card.slide-out-up {
-      opacity: 0;
-      transform: translateY(-28px);
-    }
-    .fhm-active-card.slide-out-down {
-      opacity: 0;
-      transform: translateY(28px);
-    }
-    .fhm-active-card.slide-enter-down {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: none;
-    }
-    .fhm-active-card.slide-enter-up {
-      opacity: 0;
-      transform: translateY(-28px);
-      transition: none;
+      min-height: 430px;
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.06);
+      will-change: transform;
+      backface-visibility: hidden;
     }
     .fhm-year-panel {
       background: #04a585;
       color: #ffffff;
-      padding: 52px 44px;
+      padding: 46px 42px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       position: relative;
       overflow: hidden;
-      transition: background-color 0.28s ease;
     }
     .fhm-year-heading {
       font-family: 'Inter', var(--font-sans) !important;
-      font-size: clamp(3rem, 5.5vw, 5.2rem) !important;
+      font-size: clamp(2.8rem, 5vw, 4.8rem) !important;
       font-weight: 700 !important;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
@@ -4801,10 +4780,10 @@ h3, h4, h5, h6,
       z-index: 2;
     }
     .fhm-year-heading.is-range {
-      font-size: clamp(2.1rem, 3.8vw, 3.4rem) !important;
+      font-size: clamp(2rem, 3.6vw, 3.2rem) !important;
     }
     .fhm-year-logo {
-      width: 185px;
+      width: 175px;
       height: auto;
       display: block;
       position: relative;
@@ -4813,9 +4792,9 @@ h3, h4, h5, h6,
     .fhm-year-watermark {
       position: absolute;
       left: 22px;
-      bottom: -36px;
+      bottom: -32px;
       font-family: 'Inter', var(--font-sans);
-      font-size: clamp(6.5rem, 11vw, 11rem);
+      font-size: clamp(6rem, 10vw, 10rem);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       line-height: 1;
@@ -4827,7 +4806,7 @@ h3, h4, h5, h6,
       z-index: 1;
     }
     .fhm-list-panel {
-      padding: 44px 48px;
+      padding: 38px 44px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -4839,7 +4818,7 @@ h3, h4, h5, h6,
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
     .fhm-bullets li {
       display: flex;
@@ -4847,7 +4826,7 @@ h3, h4, h5, h6,
       gap: 14px;
       font-family: var(--font-sans);
       font-size: 1rem;
-      line-height: 1.6;
+      line-height: 1.55;
       color: #4b5563;
     }
     .fhm-bullet-dot {
@@ -4857,73 +4836,16 @@ h3, h4, h5, h6,
       background: #04a585;
       margin-top: 8px;
       flex-shrink: 0;
-      transition: background-color 0.28s ease;
-    }
-
-    /* Stacked Peeking Year Tabs */
-    .fhm-stack-tabs {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-    .fhm-stack-tab {
-      width: 100%;
-      border: 1px solid #d9d9d9;
-      border-top: 0;
-      border-radius: 0 0 20px 20px;
-      background: #ffffff;
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      overflow: hidden;
-      cursor: pointer;
-      padding: 0;
-      text-align: left;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-    }
-    .fhm-stack-tab:hover {
-      transform: translateY(2px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-    }
-    .fhm-stack-tab-left {
-      padding: 14px 36px;
-      color: #ffffff;
-      font-family: 'Inter', var(--font-sans);
-      font-size: 1.55rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.2;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .fhm-stack-tab-right {
-      padding: 14px 36px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      font-family: var(--font-sans);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #64748b;
     }
 
     @media (max-width: 900px) {
-      .fhm-active-card {
+      .fhm-stack-card {
         grid-template-columns: 1fr;
         min-height: auto;
+        top: calc(96px + var(--i, 0) * 10px);
       }
-      .fhm-year-panel { padding: 36px 28px; }
-      .fhm-list-panel { padding: 28px 24px; }
-      .fhm-stack-tab {
-        grid-template-columns: 1fr;
-        width: 100% !important;
-      }
-      .fhm-stack-tab-right { display: none; }
-      .fhm-stack-tab-left { padding: 14px 24px; font-size: 1.35rem; }
+      .fhm-year-panel { padding: 32px 26px; }
+      .fhm-list-panel { padding: 26px 22px; }
     }
     .fhm-deck-nav {
       display: flex;
@@ -5708,183 +5630,68 @@ h3, h4, h5, h6,
     </div>
   </section>
 
-  <!-- Milestone Stacked Card Deck -->
+  <!-- Milestone Sticky Stacking Cards -->
   <section class="fhm-deck-band">
     <div class="container">
-      <div class="fhm-scroll-runway" id="fhmScrollRunway">
-        <div class="fhm-sticky-stage">
-          <div class="fhm-deck-wrap">
-        <div class="fhm-active-card" id="fhmActiveCard">
-          <div class="fhm-year-panel" id="fhmYearPanel" style="background: #04a585;">
-            <h2 class="fhm-year-heading" id="fhmYearHeading">2026</h2>
-            <img class="fhm-year-logo" src="assets/images/milestones/asci-logo-white.png" alt="ASCI">
-            <div class="fhm-year-watermark" id="fhmYearWatermark" aria-hidden="true">2026</div>
-          </div>
-          <div class="fhm-list-panel">
-            <ul class="fhm-bullets" id="fhmBullets">
-            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI Academy launched an online course on ethical website and app design, to help teams recognise and avoid dark patterns.</span></li>
-            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>We launched our first influencer-led consumer awareness campaign, on greenwashing and dark patterns.</span></li>
-            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>At the first ASCI AdTrust Summit, we released What the Sigma?, our Gen Alpha study, and launched The AdLaw Compendium.</span></li>
-            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI released its Annual Complaints Report 2025–26, highlighting offshore betting and real estate as the sectors with the most advertising violations, and the continued dominance of digital media in cases reviewed.</span></li>
-            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI hosted four AdTrust CMO Roundtables across Mumbai, Bengaluru and Delhi, bringing senior marketing leaders together to discuss brand reputation, responsible AI adoption and consumer trust.</span></li>
-            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI released focused reports examining advertising claims in seasonal products and nutraceuticals, highlighting gaps in claim substantiation and the need for evidence-backed advertising.</span></li>
-            <li><span class="fhm-bullet-dot" style="background: #04a585;"></span><span>ASCI introduced guidelines for the responsible labelling of AI-generated and synthetically generated content in advertising, helping consumers distinguish between real and artificially created representations.</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="fhm-stack-tabs" id="fhmStackTabs"></div>
-        <div class="fhm-deck-nav">
-          <button type="button" class="fhm-deck-btn" id="fhmPrevBtn" aria-label="Previous milestone era">&larr;</button>
-          <span class="fhm-deck-counter" id="fhmCounter">1 / 9</span>
-          <button type="button" class="fhm-deck-btn" id="fhmNextBtn" aria-label="Next milestone era">&rarr;</button>
-        </div>
-          </div>
-        </div>
-      </div>
+      <div class="fhm-stack-cards" id="fhmStackCards"></div>
     </div>
   </section>
 
   <script>
     (function () {
       var milestones = [{"year": "2026", "color": "#04a585", "items": ["ASCI Academy launched an online course on ethical website and app design, to help teams recognise and avoid dark patterns.", "We launched our first influencer-led consumer awareness campaign, on greenwashing and dark patterns.", "At the first ASCI AdTrust Summit, we released What the Sigma?, our Gen Alpha study, and launched The AdLaw Compendium.", "ASCI released its Annual Complaints Report 2025–26, highlighting offshore betting and real estate as the sectors with the most advertising violations, and the continued dominance of digital media in cases reviewed.", "ASCI hosted four AdTrust CMO Roundtables across Mumbai, Bengaluru and Delhi, bringing senior marketing leaders together to discuss brand reputation, responsible AI adoption and consumer trust.", "ASCI released focused reports examining advertising claims in seasonal products and nutraceuticals, highlighting gaps in claim substantiation and the need for evidence-backed advertising.", "ASCI introduced guidelines for the responsible labelling of AI-generated and synthetically generated content in advertising, helping consumers distinguish between real and artificially created representations."]}, {"year": "2025", "color": "#0088cb", "items": ["We advised LinkedIn influencers to disclose paid or material connections, and published Navigating Cookies.", "We hosted the ICAS Global Summit in Mumbai; ASCI Academy received two ICAS Global Awards.", "Our Annual Complaints Report found the most violations in offshore betting and real estate.", "Sudhanshu Vats was appointed Chairman as we marked 40 years of ASCI.", "We launched the ASCI Commitment Seal and announced AdWise, a school programme aiming to reach one million students."]}, {"year": "2024", "color": "#f89e1b", "items": ["With the Department of Consumer Affairs, we held industry discussions on surrogate advertising.", "We signed an agreement with MahaRERA to identify misleading property ads.", "ASCI Academy published Conscious Patterns on misleading design in popular Indian apps, with NASSCOM.", "We joined the ICAS Global Think Tank and published guidelines for honest environmental claims."]}, {"year": "2023", "color": "#ed2f45", "items": ["We launched ASCI Academy, published EdNext and the Influencer Trust Report, and issued guidelines for charitable-cause ads.", "With Khaitan & Co, we published a paper on generative AI in content creation."]}, {"year": "2022", "color": "#04a585", "items": ["We introduced guidelines for cryptocurrencies and virtual digital assets, and updated the ASCI Code for more inclusive advertising.", "Guidelines on harmful gender stereotypes in advertising were released by the Union Minister for Women and Child Development."]}, {"year": "2021", "color": "#0088cb", "items": ["We published guidelines for influencer advertising and launched ASCI.Social.", "We received two ICAS awards and introduced a new brand identity."]}, {"year": "2015 to 2020", "color": "#f89e1b", "items": ["We expanded online checks to 3,000 digital platforms and published real-money gaming guidelines.", "We signed agreements with FSSAI (2015) and the Ministry of AYUSH (2016) on misleading ads.", "A Delhi court and IRDAI recognised ASCI's role in reviewing ads."]}, {"year": "2005 to 2014", "color": "#ed2f45", "items": ["The Government of India formally recognised ASCI as an advertising self-regulatory organisation.", "We launched NAMS to check ads without waiting for complaints, and began online learning for professionals."]}, {"year": "1985 to 2004", "color": "#04a585", "items": ["21 October 1985: ASCI was founded by 43 members from the advertising and media industry.", "The ASCI Code became part of the codes of Doordarshan and All India Radio.", "1 December 2000: we adopted the Consumer Complaints Council (CCC) process for reviewing complaints."]}];
-      var activeIdx = 0;
-      var runwayEl = document.getElementById("fhmScrollRunway");
-      var stageEl = runwayEl ? runwayEl.querySelector(".fhm-sticky-stage") : null;
-      var cardEl = document.getElementById("fhmActiveCard");
-      var panelEl = document.getElementById("fhmYearPanel");
-      var headingEl = document.getElementById("fhmYearHeading");
-      var watermarkEl = document.getElementById("fhmYearWatermark");
-      var bulletsEl = document.getElementById("fhmBullets");
-      var tabsEl = document.getElementById("fhmStackTabs");
-      var prevBtn = document.getElementById("fhmPrevBtn");
-      var nextBtn = document.getElementById("fhmNextBtn");
-      var counterEl = document.getElementById("fhmCounter");
-      if (!cardEl || !tabsEl) return;
+      var container = document.getElementById("fhmStackCards");
+      if (!container) return;
 
-      var switchTimer = null;
+      milestones.forEach(function (era, idx) {
+        var card = document.createElement("article");
+        card.className = "fhm-stack-card";
+        card.style.setProperty("--i", idx);
 
-      function renderTabs() {
-        tabsEl.innerHTML = "";
-        var widths = [94, 88, 82];
-        for (var offset = 1; offset <= 3; offset++) {
-          (function (step) {
-            var targetIdx = (activeIdx + step) % milestones.length;
-            var data = milestones[targetIdx];
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "fhm-stack-tab";
-            btn.style.width = widths[step - 1] + "%";
-            btn.setAttribute("aria-label", "View milestones for " + data.year);
+        var left = document.createElement("div");
+        left.className = "fhm-year-panel";
+        left.style.background = era.color;
 
-            var left = document.createElement("div");
-            left.className = "fhm-stack-tab-left";
-            left.style.background = data.color;
-            left.textContent = data.year;
+        var h2 = document.createElement("h2");
+        h2.className = "fhm-year-heading" + (era.year.length > 5 ? " is-range" : "");
+        h2.textContent = era.year;
 
-            var right = document.createElement("div");
-            right.className = "fhm-stack-tab-right";
-            var arrow = document.createElement("span");
-            arrow.textContent = "\u2192";
-            arrow.style.color = data.color;
-            arrow.style.fontWeight = "600";
-            right.appendChild(arrow);
+        var logo = document.createElement("img");
+        logo.className = "fhm-year-logo";
+        logo.src = "assets/images/milestones/asci-logo-white.png";
+        logo.alt = "ASCI";
 
-            btn.appendChild(left);
-            btn.appendChild(right);
-            btn.addEventListener("click", function () {
-              goToEra(targetIdx);
-            });
-            tabsEl.appendChild(btn);
-          })(offset);
-        }
-        if (counterEl) {
-          counterEl.textContent = (activeIdx + 1) + " / " + milestones.length;
-        }
-      }
+        var wm = document.createElement("div");
+        wm.className = "fhm-year-watermark";
+        wm.setAttribute("aria-hidden", "true");
+        wm.textContent = era.year.split(" ")[0];
 
-      function applyEra(nextIdx) {
-        if (nextIdx === activeIdx) return;
-        var dir = nextIdx > activeIdx ? 1 : -1;
-        activeIdx = nextIdx;
-        var era = milestones[activeIdx];
-        var outClass = dir > 0 ? "slide-out-up" : "slide-out-down";
-        var enterClass = dir > 0 ? "slide-enter-down" : "slide-enter-up";
+        left.appendChild(h2);
+        left.appendChild(logo);
+        left.appendChild(wm);
 
-        cardEl.classList.remove("slide-out-up", "slide-out-down", "slide-enter-down", "slide-enter-up");
-        cardEl.classList.add(outClass);
-        if (switchTimer) clearTimeout(switchTimer);
-        switchTimer = setTimeout(function () {
-          panelEl.style.background = era.color;
-          headingEl.textContent = era.year;
-          headingEl.classList.toggle("is-range", era.year.length > 5);
-          watermarkEl.textContent = era.year.split(" ")[0];
-          bulletsEl.innerHTML = "";
-          era.items.forEach(function (text) {
-            var li = document.createElement("li");
-            var dot = document.createElement("span");
-            dot.className = "fhm-bullet-dot";
-            dot.style.background = era.color;
-            var span = document.createElement("span");
-            span.textContent = text;
-            li.appendChild(dot);
-            li.appendChild(span);
-            bulletsEl.appendChild(li);
-          });
-          renderTabs();
-          cardEl.classList.remove(outClass);
-          cardEl.classList.add(enterClass);
-          void cardEl.offsetWidth;
-          requestAnimationFrame(function () {
-            cardEl.classList.remove(enterClass);
-          });
-        }, 90);
-      }
+        var right = document.createElement("div");
+        right.className = "fhm-list-panel";
 
-      function getPinnedDistance() {
-        var stageH = stageEl ? stageEl.offsetHeight : 620;
-        return Math.max(1, runwayEl.offsetHeight - stageH);
-      }
-
-      function goToEra(targetIdx) {
-        if (runwayEl && window.innerWidth > 900) {
-          var rect = runwayEl.getBoundingClientRect();
-          var runwayTop = window.scrollY + rect.top;
-          var usableTravel = getPinnedDistance() * 0.82;
-          var frac = targetIdx / Math.max(1, milestones.length - 1);
-          window.scrollTo({
-            top: runwayTop - 126 + frac * usableTravel,
-            behavior: "smooth"
-          });
-        } else {
-          applyEra(targetIdx);
-        }
-      }
-
-      function onScroll() {
-        if (!runwayEl || window.innerWidth <= 900) return;
-        var rect = runwayEl.getBoundingClientRect();
-        var usableTravel = getPinnedDistance() * 0.82;
-        var passed = 126 - rect.top;
-        var progress = Math.max(0, Math.min(1, passed / usableTravel));
-        var targetIdx = Math.min(milestones.length - 1, Math.floor(progress * (milestones.length - 0.001)));
-        if (targetIdx !== activeIdx) {
-          applyEra(targetIdx);
-        }
-      }
-
-      if (prevBtn) {
-        prevBtn.addEventListener("click", function () {
-          goToEra((activeIdx - 1 + milestones.length) % milestones.length);
+        var ul = document.createElement("ul");
+        ul.className = "fhm-bullets";
+        era.items.forEach(function (text) {
+          var li = document.createElement("li");
+          var dot = document.createElement("span");
+          dot.className = "fhm-bullet-dot";
+          dot.style.background = era.color;
+          var span = document.createElement("span");
+          span.textContent = text;
+          li.appendChild(dot);
+          li.appendChild(span);
+          ul.appendChild(li);
         });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-          goToEra((activeIdx + 1) % milestones.length);
-        });
-      }
 
-      window.addEventListener("scroll", onScroll, { passive: true });
-      renderTabs();
+        right.appendChild(ul);
+        card.appendChild(left);
+        card.appendChild(right);
+        container.appendChild(card);
+      });
     })();
   </script>
 

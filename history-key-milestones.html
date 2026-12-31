@@ -4724,13 +4724,26 @@ h3, h4, h5, h6,
     }
 
     /* Milestone Deck (#f5f5f5) */
+    html, body { overflow-x: clip !important; }
     .fhm-deck-band {
       background: #f5f5f5;
       padding: 64px 0 80px;
     }
+    .fhm-scroll-runway {
+      position: relative;
+      min-height: 3200px;
+    }
+    .fhm-sticky-stage {
+      position: sticky;
+      top: 148px;
+    }
     .fhm-deck-wrap {
       max-width: 1180px;
       margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .fhm-scroll-runway { min-height: auto; }
+      .fhm-sticky-stage { position: static; }
     }
     .fhm-active-card {
       background: #ffffff;
@@ -5679,7 +5692,9 @@ h3, h4, h5, h6,
   <!-- Milestone Stacked Card Deck -->
   <section class="fhm-deck-band">
     <div class="container">
-      <div class="fhm-deck-wrap">
+      <div class="fhm-scroll-runway" id="fhmScrollRunway">
+        <div class="fhm-sticky-stage">
+          <div class="fhm-deck-wrap">
         <div class="fhm-active-card" id="fhmActiveCard">
           <div class="fhm-year-panel" id="fhmYearPanel" style="background: #04a585;">
             <h2 class="fhm-year-heading" id="fhmYearHeading">2026</h2>
@@ -5704,6 +5719,8 @@ h3, h4, h5, h6,
           <span class="fhm-deck-counter" id="fhmCounter">1 / 9</span>
           <button type="button" class="fhm-deck-btn" id="fhmNextBtn" aria-label="Next milestone era">&rarr;</button>
         </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -5712,6 +5729,7 @@ h3, h4, h5, h6,
     (function () {
       var milestones = [{"year": "2026", "color": "#04a585", "items": ["ASCI Academy launched an online course on ethical website and app design, to help teams recognise and avoid dark patterns.", "We launched our first influencer-led consumer awareness campaign, on greenwashing and dark patterns.", "At the first ASCI AdTrust Summit, we released What the Sigma?, our Gen Alpha study, and launched The AdLaw Compendium.", "ASCI released its Annual Complaints Report 2025–26, highlighting offshore betting and real estate as the sectors with the most advertising violations, and the continued dominance of digital media in cases reviewed.", "ASCI hosted four AdTrust CMO Roundtables across Mumbai, Bengaluru and Delhi, bringing senior marketing leaders together to discuss brand reputation, responsible AI adoption and consumer trust.", "ASCI released focused reports examining advertising claims in seasonal products and nutraceuticals, highlighting gaps in claim substantiation and the need for evidence-backed advertising.", "ASCI introduced guidelines for the responsible labelling of AI-generated and synthetically generated content in advertising, helping consumers distinguish between real and artificially created representations."]}, {"year": "2025", "color": "#0088cb", "items": ["We advised LinkedIn influencers to disclose paid or material connections, and published Navigating Cookies.", "We hosted the ICAS Global Summit in Mumbai; ASCI Academy received two ICAS Global Awards.", "Our Annual Complaints Report found the most violations in offshore betting and real estate.", "Sudhanshu Vats was appointed Chairman as we marked 40 years of ASCI.", "We launched the ASCI Commitment Seal and announced AdWise, a school programme aiming to reach one million students."]}, {"year": "2024", "color": "#f89e1b", "items": ["With the Department of Consumer Affairs, we held industry discussions on surrogate advertising.", "We signed an agreement with MahaRERA to identify misleading property ads.", "ASCI Academy published Conscious Patterns on misleading design in popular Indian apps, with NASSCOM.", "We joined the ICAS Global Think Tank and published guidelines for honest environmental claims."]}, {"year": "2023", "color": "#ed2f45", "items": ["We launched ASCI Academy, published EdNext and the Influencer Trust Report, and issued guidelines for charitable-cause ads.", "With Khaitan & Co, we published a paper on generative AI in content creation."]}, {"year": "2022", "color": "#04a585", "items": ["We introduced guidelines for cryptocurrencies and virtual digital assets, and updated the ASCI Code for more inclusive advertising.", "Guidelines on harmful gender stereotypes in advertising were released by the Union Minister for Women and Child Development."]}, {"year": "2021", "color": "#0088cb", "items": ["We published guidelines for influencer advertising and launched ASCI.Social.", "We received two ICAS awards and introduced a new brand identity."]}, {"year": "2015 to 2020", "color": "#f89e1b", "items": ["We expanded online checks to 3,000 digital platforms and published real-money gaming guidelines.", "We signed agreements with FSSAI (2015) and the Ministry of AYUSH (2016) on misleading ads.", "A Delhi court and IRDAI recognised ASCI's role in reviewing ads."]}, {"year": "2005 to 2014", "color": "#ed2f45", "items": ["The Government of India formally recognised ASCI as an advertising self-regulatory organisation.", "We launched NAMS to check ads without waiting for complaints, and began online learning for professionals."]}, {"year": "1985 to 2004", "color": "#04a585", "items": ["21 October 1985: ASCI was founded by 43 members from the advertising and media industry.", "The ASCI Code became part of the codes of Doordarshan and All India Radio.", "1 December 2000: we adopted the Consumer Complaints Council (CCC) process for reviewing complaints."]}];
       var activeIdx = 0;
+      var runwayEl = document.getElementById("fhmScrollRunway");
       var cardEl = document.getElementById("fhmActiveCard");
       var panelEl = document.getElementById("fhmYearPanel");
       var headingEl = document.getElementById("fhmYearHeading");
@@ -5722,6 +5740,8 @@ h3, h4, h5, h6,
       var nextBtn = document.getElementById("fhmNextBtn");
       var counterEl = document.getElementById("fhmCounter");
       if (!cardEl || !tabsEl) return;
+
+      var switchTimer = null;
 
       function renderTabs() {
         tabsEl.innerHTML = "";
@@ -5752,7 +5772,7 @@ h3, h4, h5, h6,
             btn.appendChild(left);
             btn.appendChild(right);
             btn.addEventListener("click", function () {
-              selectEra(targetIdx);
+              goToEra(targetIdx);
             });
             tabsEl.appendChild(btn);
           })(offset);
@@ -5762,23 +5782,13 @@ h3, h4, h5, h6,
         }
       }
 
-      if (prevBtn) {
-        prevBtn.addEventListener("click", function () {
-          selectEra((activeIdx - 1 + milestones.length) % milestones.length);
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-          selectEra((activeIdx + 1) % milestones.length);
-        });
-      }
-
-      function selectEra(nextIdx) {
+      function applyEra(nextIdx) {
         if (nextIdx === activeIdx) return;
         activeIdx = nextIdx;
         var era = milestones[activeIdx];
         cardEl.classList.add("is-switching");
-        setTimeout(function () {
+        if (switchTimer) clearTimeout(switchTimer);
+        switchTimer = setTimeout(function () {
           panelEl.style.background = era.color;
           headingEl.textContent = era.year;
           headingEl.classList.toggle("is-range", era.year.length > 5);
@@ -5797,10 +5807,49 @@ h3, h4, h5, h6,
           });
           renderTabs();
           cardEl.classList.remove("is-switching");
-          cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 160);
+        }, 120);
       }
 
+      function goToEra(targetIdx) {
+        if (runwayEl && window.innerWidth > 900) {
+          var rect = runwayEl.getBoundingClientRect();
+          var runwayTop = window.scrollY + rect.top;
+          var scrollable = Math.max(1, runwayEl.offsetHeight - window.innerHeight + 180);
+          var frac = targetIdx / Math.max(1, milestones.length - 1);
+          window.scrollTo({
+            top: runwayTop - 130 + frac * scrollable,
+            behavior: "smooth"
+          });
+        } else {
+          applyEra(targetIdx);
+        }
+      }
+
+      function onScroll() {
+        if (!runwayEl || window.innerWidth <= 900) return;
+        var rect = runwayEl.getBoundingClientRect();
+        var startY = 160;
+        var totalTravel = Math.max(1, runwayEl.offsetHeight - window.innerHeight + 180);
+        var passed = startY - rect.top;
+        var progress = Math.max(0, Math.min(1, passed / totalTravel));
+        var targetIdx = Math.min(milestones.length - 1, Math.floor(progress * milestones.length));
+        if (targetIdx !== activeIdx) {
+          applyEra(targetIdx);
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          goToEra((activeIdx - 1 + milestones.length) % milestones.length);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          goToEra((activeIdx + 1) % milestones.length);
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
       renderTabs();
     })();
   </script>

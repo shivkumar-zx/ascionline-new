@@ -4862,6 +4862,7 @@ h3, h4, h5, h6,
       font-size: 1.65rem;
       font-weight: 500;
       line-height: 1.2;
+      white-space: nowrap;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -4871,17 +4872,11 @@ h3, h4, h5, h6,
       background: #ffffff;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-size: 1.15rem;
+      font-weight: 600;
       color: #64748b;
-    }
-    .fhm-stack-tab-preview {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 90%;
     }
 
     @media (max-width: 900px) {
@@ -5707,14 +5702,10 @@ h3, h4, h5, h6,
 
           var right = document.createElement("div");
           right.className = "fhm-stack-tab-right";
-          var preview = document.createElement("span");
-          preview.className = "fhm-stack-tab-preview";
-          preview.textContent = entry.data.items[0];
           var arrow = document.createElement("span");
-          arrow.textContent = "View \u2192";
+          arrow.textContent = "\u2192";
           arrow.style.color = entry.data.color;
           arrow.style.fontWeight = "600";
-          right.appendChild(preview);
           right.appendChild(arrow);
 
           btn.appendChild(left);

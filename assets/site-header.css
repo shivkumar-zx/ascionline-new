@@ -1487,3 +1487,163 @@ button {
   color: #002d62 !important;
   font-weight: 600 !important;
 }
+
+/* ================= UNIFIED HOMEPAGE YELLOW CTA SECTION (ALL PAGES) ================= */
+.cta-callout-section {
+  background: #f7a719 !important;
+  background-image: none !important;
+  color: #10161b !important;
+  padding: 70px 0 58px !important;
+  text-align: left !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.cta-ripple-canvas,
+.cta-accent-circle::after {
+  display: none !important;
+}
+
+.cta-callout-container {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.cta-accent-circle {
+  position: absolute !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.cta-circle-bottom-right {
+  width: 360px !important;
+  height: 360px !important;
+  right: -90px !important;
+  bottom: -90px !important;
+  border: 1.5px solid rgba(0, 0, 0, 0.14) !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.cta-split-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 72px !important;
+  align-items: stretch !important;
+}
+
+.cta-col {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.cta-col-left {
+  padding-right: 52px !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.14) !important;
+}
+
+.cta-col-right {
+  padding-left: 0 !important;
+}
+
+.cta-col-copy {
+  margin-bottom: 30px !important;
+}
+
+.cta-callout-title {
+  font-family: var(--font-serif) !important;
+  font-size: 2.1rem !important;
+  line-height: 1.2 !important;
+  font-weight: 500 !important;
+  color: #000000 !important;
+  letter-spacing: -0.015em !important;
+  margin-bottom: 16px !important;
+  text-align: left !important;
+}
+
+.cta-callout-section p,
+.cta-callout-section .cta-callout-desc,
+.cta-callout-desc,
+.cta-split-grid p,
+.cta-col p,
+.cta-col-left p,
+.cta-col-right p,
+.cta-col-copy p {
+  color: #111827 !important;
+  font-size: 1rem !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  max-width: 520px !important;
+  text-align: left !important;
+  align-self: flex-start !important;
+}
+
+.cta-col-action {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.cta-callout-section .btn-cta-membership {
+  min-width: 0 !important;
+  width: fit-content !important;
+  justify-content: center !important;
+  background: #30363b !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  padding: 15px 32px !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: background 0.22s ease, transform 0.22s ease !important;
+}
+
+.cta-callout-section .btn-cta-membership::before {
+  display: none !important;
+}
+
+.cta-callout-section .btn-cta-membership:hover {
+  background: #20262b !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: none !important;
+}
+
+@media screen and (max-width: 767px) {
+  .cta-callout-section {
+    padding: 46px 0 40px !important;
+  }
+
+  .cta-split-grid {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+  }
+
+  .cta-col-left {
+    padding-right: 0 !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14) !important;
+    padding-bottom: 36px !important;
+  }
+
+  .cta-callout-title {
+    font-size: 1.85rem !important;
+  }
+
+  .cta-callout-title br {
+    display: none !important;
+  }
+
+  .cta-callout-section .btn-cta-membership {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}

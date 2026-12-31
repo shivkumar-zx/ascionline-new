@@ -5637,13 +5637,14 @@ h3, h4, h5, h6,
       transition: all 0.15s ease;
     }
     .far-filter-btn:hover {
-      background: #f1f5f9;
-      color: #111111;
-    }
-    .far-filter-btn.active {
       background: #e6f4f2;
       border-color: #99f6e4;
       color: #04a585;
+    }
+    .far-filter-btn.active {
+      background: #04a585;
+      border-color: #04a585;
+      color: #ffffff;
       font-weight: 600;
     }
     .far-count-note {
@@ -6597,7 +6598,7 @@ h3, h4, h5, h6,
           </div>
           <div class="far-filter-label">Filter by Period</div>
           <div class="far-filter-list" id="farFilterList">
-            <button type="button" class="far-filter-btn" data-range="2020-2030"><span>2020 &ndash; Current</span></button>
+            <button type="button" class="far-filter-btn active" data-range="2020-2030"><span>2020 &ndash; Current</span></button>
             <button type="button" class="far-filter-btn" data-range="2010-2020"><span>2010 &ndash; 2020</span></button>
             <button type="button" class="far-filter-btn" data-range="2000-2010"><span>2000 &ndash; 2010</span></button>
             <button type="button" class="far-filter-btn" data-range="1990-2000"><span>1990 &ndash; 2000</span></button>
@@ -7222,7 +7223,7 @@ h3, h4, h5, h6,
       var cards = Array.prototype.slice.call(document.querySelectorAll(".far-row-card"));
       var countEl = document.getElementById("farVisibleCount");
       var emptyEl = document.getElementById("farEmptyState");
-      var activeRange = "all";
+      var activeRange = "2020-2030";
 
       function applyFilters() {
         var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
@@ -7231,7 +7232,7 @@ h3, h4, h5, h6,
           var range = card.getAttribute("data-range") || "";
           var year = (card.getAttribute("data-year") || "").toLowerCase();
           var title = (card.getAttribute("data-title") || "").toLowerCase();
-          var matchRange = activeRange === "all" || range === activeRange;
+          var matchRange = q ? true : (activeRange === "all" || range === activeRange);
           var matchQuery = !q || year.indexOf(q) !== -1 || title.indexOf(q) !== -1;
           var visible = matchRange && matchQuery;
           card.style.display = visible ? "flex" : "none";
@@ -7247,15 +7248,9 @@ h3, h4, h5, h6,
       var archiveEl = document.getElementById("reportsArchive");
       filterBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var clicked = btn.getAttribute("data-range") || "all";
-          if (activeRange === clicked) {
-            activeRange = "all";
-            btn.classList.remove("active");
-          } else {
-            activeRange = clicked;
-            filterBtns.forEach(function (b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-          }
+          activeRange = btn.getAttribute("data-range") || "2020-2030";
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
           applyFilters();
           if (archiveEl) {
             var topY = archiveEl.getBoundingClientRect().top + window.scrollY - 120;
@@ -7263,6 +7258,7 @@ h3, h4, h5, h6,
           }
         });
       });
+      applyFilters();
     })();
   </script>
 

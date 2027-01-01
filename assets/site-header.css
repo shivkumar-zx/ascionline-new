@@ -237,7 +237,12 @@ button {
 .btn-explore-data,
 .btn-explore-events,
 .btn-cta-membership,
-.action-tag-link {
+.action-tag-link,
+.fcar-details-btn,
+.fcar-apply-btn,
+.fnl-submit-btn,
+.btn-apply-modal,
+.btn-submit-app {
   position: relative !important;
   overflow: hidden !important;
   z-index: 1 !important;
@@ -254,7 +259,12 @@ button {
 .btn-explore-data::before,
 .btn-explore-events::before,
 .btn-cta-membership::before,
-.action-tag-link::before {
+.action-tag-link::before,
+.fcar-details-btn::before,
+.fcar-apply-btn::before,
+.fnl-submit-btn::before,
+.btn-apply-modal::before,
+.btn-submit-app::before {
   content: '' !important;
   position: absolute !important;
   top: 0 !important;
@@ -276,7 +286,12 @@ button {
 .btn-explore-data:hover::before,
 .btn-explore-events:hover::before,
 .btn-cta-membership:hover::before,
-.action-tag-link:hover::before {
+.action-tag-link:hover::before,
+.fcar-details-btn:hover::before,
+.fcar-apply-btn:hover::before,
+.fnl-submit-btn:hover::before,
+.btn-apply-modal:hover::before,
+.btn-submit-app:hover::before {
   transform: scaleX(1) !important;
 }
 
@@ -287,7 +302,12 @@ button {
 .btn-explore-data:hover,
 .btn-explore-events:hover,
 .btn-cta-membership:hover,
-.action-tag-link:hover {
+.action-tag-link:hover,
+.fcar-details-btn:hover,
+.fcar-apply-btn:hover,
+.fnl-submit-btn:hover,
+.btn-apply-modal:hover,
+.btn-submit-app:hover {
   color: #ffffff !important;
   border-color: #008779 !important;
   box-shadow: 0 6px 20px rgba(0, 135, 121, 0.3) !important;
@@ -300,10 +320,22 @@ button {
 .btn-explore-data>*,
 .btn-explore-events>*,
 .btn-cta-membership>*,
-.action-tag-link>* {
+.action-tag-link>*,
+.fcar-details-btn>*,
+.fcar-apply-btn>*,
+.fnl-submit-btn>*,
+.btn-apply-modal>*,
+.btn-submit-app>* {
   position: relative !important;
   z-index: 2 !important;
   transition: color 0.22s ease, stroke 0.22s ease !important;
+}
+
+.fcar-apply-btn::before,
+.fnl-submit-btn::before,
+.btn-apply-modal::before,
+.btn-submit-app::before {
+  background: #006d62 !important;
 }
 
 .btn-raise-complaint-top:hover svg,

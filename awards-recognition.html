@@ -4470,6 +4470,25 @@ h3, h4, h5, h6,
       position: relative;
       z-index: 1;
     }
+    .faw-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 36px;
+      align-items: center;
+    }
+    .faw-hero-media {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      aspect-ratio: 16 / 10;
+      background: #f8fafc;
+    }
+    .faw-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .faw-breadcrumb {
       display: flex;
       align-items: center;
@@ -4512,6 +4531,9 @@ h3, h4, h5, h6,
       flex-wrap: wrap;
     }
     .faw-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--font-sans, 'Inter', sans-serif);
       font-size: 0.78rem;
       font-weight: 700;
@@ -4592,10 +4614,11 @@ h3, h4, h5, h6,
       border: 1px solid #fecdd3;
     }
     .faw-award-year {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      font-weight: 500;
+      font-family: 'Inter', var(--font-sans, sans-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
       color: #0f172a;
       line-height: 1;
     }
@@ -4637,13 +4660,22 @@ h3, h4, h5, h6,
       justify-content: space-between;
       gap: 12px;
     }
+    .faw-intl-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .faw-intl-org {
       display: inline-flex;
       align-items: center;
       padding: 4px 11px;
       border-radius: 999px;
-      font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.78rem;
+      font-family: 'Inter', var(--font-sans, sans-serif);
+      font-size: 0.8rem;
       font-weight: 700;
       background: #f1f5f9;
       color: #0f172a;
@@ -4697,10 +4729,14 @@ h3, h4, h5, h6,
       }
     }
     @media (max-width: 768px) {
+      .faw-hero-grid,
       .faw-easa-grid,
       .faw-intl-grid,
       .faw-icas-subgrid {
         grid-template-columns: 1fr;
+      }
+      .faw-hero-media {
+        max-width: 320px;
       }
     }
   </style>
@@ -5440,12 +5476,19 @@ h3, h4, h5, h6,
       <circle cx="520" cy="180" r="380" stroke="rgba(0, 136, 203, 0.25)" stroke-width="1.5" fill="none"></circle>
     </svg>
     <div class="container">
-      <div class="faw-breadcrumb">
-        <a href="index.html">Home</a>
-        <span>/</span>
-        <a href="about-us.html">About Us</a>
+      <div class="faw-hero-grid">
+        <div>
+          <div class="faw-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="about-us.html">About Us</a>
+          </div>
+          <h1 class="faw-hero-title">Awards &amp; Recognition</h1>
+        </div>
+        <div class="faw-hero-media">
+          <img src="assets/images/about/imgCloseUpGoldTrophyAward3DRenderingCopy1.png" alt="Awards &amp; Recognition">
+        </div>
       </div>
-      <h1 class="faw-hero-title">Awards &amp; Recognition</h1>
     </div>
   </section>
 
@@ -5454,7 +5497,7 @@ h3, h4, h5, h6,
     <div class="container">
       <div class="faw-section-head">
         <div>
-          <p class="faw-eyebrow">AWARDS</p>
+          <p class="faw-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg><span>AWARDS</span></p>
           <h2 class="faw-section-title">European Advertising Standards Alliance - Global Best Practice Awards</h2>
         </div>
       </div>
@@ -5462,7 +5505,7 @@ h3, h4, h5, h6,
       <div class="faw-easa-grid">
         <article class="faw-award-card is-gold">
           <div class="faw-award-top">
-            <span class="faw-laurel-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.8 7.5 21l4.5-2.2L16.5 21 15 13.8"></path></svg><span>Gold</span></span>
+            <span class="faw-laurel-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-2.5-2.2-4-5.5-4-9 0-3.5 1.5-6.8 4-9"></path><path d="M17 21c2.5-2.2 4-5.5 4-9 0-3.5-1.5-6.8-4-9"></path><circle cx="12" cy="11" r="4"></circle><path d="M10.5 14.5 9.5 20l2.5-1.3L14.5 20l-1-5.5"></path></svg><span>Gold</span></span>
             <span class="faw-award-year">2016</span>
           </div>
           <p class="faw-award-desc">ASCI Mobile App &ldquo;ASCIOnline&rdquo; for prompt and efficient complaint handling at no cost to the consumer.</p>
@@ -5470,7 +5513,7 @@ h3, h4, h5, h6,
 
         <article class="faw-award-card is-gold">
           <div class="faw-award-top">
-            <span class="faw-laurel-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.8 7.5 21l4.5-2.2L16.5 21 15 13.8"></path></svg><span>Gold</span></span>
+            <span class="faw-laurel-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-2.5-2.2-4-5.5-4-9 0-3.5 1.5-6.8 4-9"></path><path d="M17 21c2.5-2.2 4-5.5 4-9 0-3.5-1.5-6.8-4-9"></path><circle cx="12" cy="11" r="4"></circle><path d="M10.5 14.5 9.5 20l2.5-1.3L14.5 20l-1-5.5"></path></svg><span>Gold</span></span>
             <span class="faw-award-year">2013</span>
           </div>
           <p class="faw-award-desc">Reduced the time taken to process complaints</p>
@@ -5478,7 +5521,7 @@ h3, h4, h5, h6,
 
         <article class="faw-award-card is-silver">
           <div class="faw-award-top">
-            <span class="faw-laurel-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.8 7.5 21l4.5-2.2L16.5 21 15 13.8"></path></svg><span>Silver</span></span>
+            <span class="faw-laurel-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-2.5-2.2-4-5.5-4-9 0-3.5 1.5-6.8 4-9"></path><path d="M17 21c2.5-2.2 4-5.5 4-9 0-3.5-1.5-6.8-4-9"></path><circle cx="12" cy="11" r="4"></circle><path d="M10.5 14.5 9.5 20l2.5-1.3L14.5 20l-1-5.5"></path></svg><span>Silver</span></span>
             <span class="faw-award-year">2012</span>
           </div>
           <p class="faw-award-desc">National Advertising Monitoring Service (NAMS)</p>
@@ -5486,7 +5529,7 @@ h3, h4, h5, h6,
 
         <article class="faw-award-card is-bronze">
           <div class="faw-award-top">
-            <span class="faw-laurel-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.8 7.5 21l4.5-2.2L16.5 21 15 13.8"></path></svg><span>Bronze</span></span>
+            <span class="faw-laurel-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-2.5-2.2-4-5.5-4-9 0-3.5 1.5-6.8 4-9"></path><path d="M17 21c2.5-2.2 4-5.5 4-9 0-3.5-1.5-6.8-4-9"></path><circle cx="12" cy="11" r="4"></circle><path d="M10.5 14.5 9.5 20l2.5-1.3L14.5 20l-1-5.5"></path></svg><span>Bronze</span></span>
             <span class="faw-award-year">2011</span>
           </div>
           <p class="faw-award-desc">Three Pronged Awareness Campaign (Regulators, Ad Agencies, Consumers)</p>
@@ -5494,7 +5537,7 @@ h3, h4, h5, h6,
 
         <article class="faw-award-card is-bronze">
           <div class="faw-award-top">
-            <span class="faw-laurel-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.8 7.5 21l4.5-2.2L16.5 21 15 13.8"></path></svg><span>Bronze</span></span>
+            <span class="faw-laurel-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-2.5-2.2-4-5.5-4-9 0-3.5 1.5-6.8 4-9"></path><path d="M17 21c2.5-2.2 4-5.5 4-9 0-3.5-1.5-6.8-4-9"></path><circle cx="12" cy="11" r="4"></circle><path d="M10.5 14.5 9.5 20l2.5-1.3L14.5 20l-1-5.5"></path></svg><span>Bronze</span></span>
             <span class="faw-award-year">2010</span>
           </div>
           <p class="faw-award-desc">Guidelines for Advertising of Educational Institutions</p>
@@ -5502,7 +5545,7 @@ h3, h4, h5, h6,
 
         <article class="faw-award-card is-silver">
           <div class="faw-award-top">
-            <span class="faw-laurel-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.8 7.5 21l4.5-2.2L16.5 21 15 13.8"></path></svg><span>Silver</span></span>
+            <span class="faw-laurel-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-2.5-2.2-4-5.5-4-9 0-3.5 1.5-6.8 4-9"></path><path d="M17 21c2.5-2.2 4-5.5 4-9 0-3.5-1.5-6.8-4-9"></path><circle cx="12" cy="11" r="4"></circle><path d="M10.5 14.5 9.5 20l2.5-1.3L14.5 20l-1-5.5"></path></svg><span>Silver</span></span>
             <span class="faw-award-year">2008</span>
           </div>
           <p class="faw-award-desc">Collaboration with the Indian Government to spread Self-Regulation</p>
@@ -5523,6 +5566,7 @@ h3, h4, h5, h6,
       <div class="faw-intl-grid">
         <article class="faw-intl-card" style="border-top-color: #04a585;">
           <div class="faw-intl-meta">
+            <span class="faw-intl-icon" style="background: #f0fdfa; color: #04a585;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></span>
             <span class="faw-intl-org">2015</span>
           </div>
           <h3 class="faw-intl-title">Maddies Mobile Awards 2015</h3>
@@ -5531,6 +5575,7 @@ h3, h4, h5, h6,
 
         <article class="faw-intl-card" style="border-top-color: #0088cb;">
           <div class="faw-intl-meta">
+            <span class="faw-intl-icon" style="background: #f0f9ff; color: #0088cb;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
             <span class="faw-intl-org">2019</span>
           </div>
           <h3 class="faw-intl-title">Special Recognition awarded by ICAS in 2019</h3>
@@ -5539,6 +5584,7 @@ h3, h4, h5, h6,
 
         <article class="faw-intl-card is-wide" style="border-top-color: #ed2f45;">
           <div class="faw-intl-meta">
+            <span class="faw-intl-icon" style="background: #fff1f2; color: #ed2f45;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg></span>
             <span class="faw-intl-org">2021</span>
           </div>
           <h3 class="faw-intl-title">Special Category awarded by ICAS in 2021</h3>
@@ -5547,6 +5593,7 @@ h3, h4, h5, h6,
 
         <article class="faw-intl-card is-wide" style="border-top-color: #f89e1b;">
           <div class="faw-intl-meta">
+            <span class="faw-intl-icon" style="background: #fffbeb; color: #d97706;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg></span>
             <span class="faw-intl-org">2025</span>
           </div>
           <h3 class="faw-intl-title">ICAS Global Awards 2025:</h3>

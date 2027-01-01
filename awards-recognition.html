@@ -4496,7 +4496,7 @@ h3, h4, h5, h6,
       margin: 0 !important;
     }
 
-    /* Section 1: EASA Global Best Practice Awards — Clean Editorial Ledger */
+    /* Section 1: EASA Global Best Practice Awards — Clean Editorial Ledger + Figma Laurel SVGs */
     .faw-easa-section {
       background: #f5f5f5;
       padding: 64px 0 72px;
@@ -4526,6 +4526,13 @@ h3, h4, h5, h6,
       letter-spacing: -0.015em !important;
       margin: 0 !important;
     }
+    .faw-easa-logo {
+      display: block;
+      width: 210px;
+      max-width: 100%;
+      height: auto;
+      margin-top: 22px;
+    }
     .faw-easa-list {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -4533,43 +4540,37 @@ h3, h4, h5, h6,
     }
     .faw-easa-row {
       display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
+      grid-template-columns: 82px minmax(0, 1fr);
       gap: 24px;
-      padding: 22px 28px;
+      padding: 20px 28px;
       border-bottom: 1px solid #e2e8f0;
-      align-items: baseline;
+      align-items: center;
     }
     .faw-easa-row:last-child {
       border-bottom: none;
     }
-    .faw-easa-meta {
+    .faw-easa-laurel {
+      width: 76px;
+      height: 76px;
       display: flex;
-      align-items: baseline;
-      gap: 10px;
-      font-family: 'Inter', var(--font-sans, sans-serif);
-      font-variant-numeric: tabular-nums;
+      align-items: center;
+      justify-content: center;
     }
-    .faw-award-year {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #111111;
+    .faw-easa-laurel img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
     }
-    .faw-medal-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .faw-medal-label.is-gold { color: #b45309; }
-    .faw-medal-label.is-silver { color: #475569; }
-    .faw-medal-label.is-bronze { color: #9a3412; }
     .faw-award-desc {
       font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       line-height: 1.6;
       color: #334155;
       margin: 0;
     }
 
-    /* Section 2: International Recognitions — Clean Editorial List */
+    /* Section 2: International Recognitions — Clean Editorial List with Right-Side Logo/Image */
     .faw-intl-band {
       background: #ffffff;
       padding: 68px 0 80px;
@@ -4579,7 +4580,11 @@ h3, h4, h5, h6,
       flex-direction: column;
     }
     .faw-intl-item {
-      padding: 24px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: 28px;
+      align-items: center;
+      padding: 26px 0;
       border-top: 1px solid #e2e8f0;
     }
     .faw-intl-item:last-child {
@@ -4587,7 +4592,7 @@ h3, h4, h5, h6,
     }
     html body section .faw-intl-title {
       font-family: var(--font-sans, 'Inter', sans-serif) !important;
-      font-size: 1.1rem !important;
+      font-size: 1.12rem !important;
       font-weight: 700 !important;
       color: #111111 !important;
       line-height: 1.35 !important;
@@ -4607,6 +4612,26 @@ h3, h4, h5, h6,
       color: #111111;
       font-weight: 600;
     }
+    .faw-intl-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .faw-intl-logo-wrap img {
+      max-width: 136px;
+      max-height: 76px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .faw-intl-logo-wrap img.is-trophy-photo {
+      width: 120px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
 
     @media (max-width: 960px) {
       .faw-split {
@@ -4614,11 +4639,23 @@ h3, h4, h5, h6,
         gap: 28px;
       }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .faw-easa-row {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px 18px;
+      }
+      .faw-easa-laurel,
+      .faw-easa-laurel img {
+        width: 62px;
+        height: 62px;
+      }
+      .faw-intl-item {
         grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 18px 20px;
+        gap: 16px;
+      }
+      .faw-intl-logo-wrap {
+        justify-content: flex-start;
       }
     }
   </style>
@@ -5374,53 +5411,48 @@ h3, h4, h5, h6,
         <div>
           <p class="faw-eyebrow">AWARDS</p>
           <h2 class="faw-section-title">European Advertising Standards Alliance - Global Best Practice Awards</h2>
+          <img class="faw-easa-logo" src="assets/images/awards/easa-alliance-logo.png" alt="European Advertising Standards Alliance">
         </div>
 
         <div class="faw-easa-list">
           <div class="faw-easa-row">
-            <div class="faw-easa-meta">
-              <span class="faw-award-year">2016</span>
-              <span class="faw-medal-label is-gold">Gold</span>
+            <div class="faw-easa-laurel">
+              <img src="assets/images/awards/easa-2016.svg" alt="Gold 2016" width="76" height="76">
             </div>
             <p class="faw-award-desc">ASCI Mobile App &ldquo;ASCIOnline&rdquo; for prompt and efficient complaint handling at no cost to the consumer.</p>
           </div>
 
           <div class="faw-easa-row">
-            <div class="faw-easa-meta">
-              <span class="faw-award-year">2013</span>
-              <span class="faw-medal-label is-gold">Gold</span>
+            <div class="faw-easa-laurel">
+              <img src="assets/images/awards/easa-2013.svg" alt="Gold 2013" width="76" height="76">
             </div>
             <p class="faw-award-desc">Reduced the time taken to process complaints</p>
           </div>
 
           <div class="faw-easa-row">
-            <div class="faw-easa-meta">
-              <span class="faw-award-year">2012</span>
-              <span class="faw-medal-label is-silver">Silver</span>
+            <div class="faw-easa-laurel">
+              <img src="assets/images/awards/easa-2012.svg" alt="Silver 2012" width="76" height="76">
             </div>
             <p class="faw-award-desc">National Advertising Monitoring Service (NAMS)</p>
           </div>
 
           <div class="faw-easa-row">
-            <div class="faw-easa-meta">
-              <span class="faw-award-year">2011</span>
-              <span class="faw-medal-label is-bronze">Bronze</span>
+            <div class="faw-easa-laurel">
+              <img src="assets/images/awards/easa-2011.svg" alt="Bronze 2011" width="76" height="76">
             </div>
             <p class="faw-award-desc">Three Pronged Awareness Campaign (Regulators, Ad Agencies, Consumers)</p>
           </div>
 
           <div class="faw-easa-row">
-            <div class="faw-easa-meta">
-              <span class="faw-award-year">2010</span>
-              <span class="faw-medal-label is-bronze">Bronze</span>
+            <div class="faw-easa-laurel">
+              <img src="assets/images/awards/easa-2010.svg" alt="Gold 2010" width="76" height="76">
             </div>
             <p class="faw-award-desc">Guidelines for Advertising of Educational Institutions</p>
           </div>
 
           <div class="faw-easa-row">
-            <div class="faw-easa-meta">
-              <span class="faw-award-year">2008</span>
-              <span class="faw-medal-label is-silver">Silver</span>
+            <div class="faw-easa-laurel">
+              <img src="assets/images/awards/easa-2008.svg" alt="Silver 2008" width="76" height="76">
             </div>
             <p class="faw-award-desc">Collaboration with the Indian Government to spread Self-Regulation</p>
           </div>
@@ -5439,24 +5471,44 @@ h3, h4, h5, h6,
 
         <div class="faw-intl-list">
           <div class="faw-intl-item">
-            <h3 class="faw-intl-title">Maddies Mobile Awards 2015</h3>
-            <p class="faw-intl-desc">ASCIOnline Mobile App wins a bronze at E4M's. The Maddies Mobile Awards 2015 for the Social/ Not for Profit Campaign Category.</p>
+            <div>
+              <h3 class="faw-intl-title">Maddies Mobile Awards 2015</h3>
+              <p class="faw-intl-desc">ASCIOnline Mobile App wins a bronze at E4M's. The Maddies Mobile Awards 2015 for the Social/ Not for Profit Campaign Category.</p>
+            </div>
+            <div class="faw-intl-logo-wrap">
+              <img class="is-trophy-photo" src="assets/images/about/imgCloseUpGoldTrophyAward3DRenderingCopy1.png" alt="Maddies Mobile Awards 2015">
+            </div>
           </div>
 
           <div class="faw-intl-item">
-            <h3 class="faw-intl-title">Special Recognition awarded by ICAS in 2019</h3>
-            <p class="faw-intl-desc">For ASCI&rsquo;s &ldquo;Guidelines for Celebrities in Advertising&rdquo; at the first-ever &lsquo;Global Awards for Effective Advertising Self-Regulation&rsquo;</p>
+            <div>
+              <h3 class="faw-intl-title">Special Recognition awarded by ICAS in 2019</h3>
+              <p class="faw-intl-desc">For ASCI&rsquo;s &ldquo;Guidelines for Celebrities in Advertising&rdquo; at the first-ever &lsquo;Global Awards for Effective Advertising Self-Regulation&rsquo;</p>
+            </div>
+            <div class="faw-intl-logo-wrap">
+              <img src="assets/images/awards/icas-logo.png" alt="ICAS">
+            </div>
           </div>
 
           <div class="faw-intl-item">
-            <h3 class="faw-intl-title">Special Category awarded by ICAS in 2021</h3>
-            <p class="faw-intl-desc">In 2021, ASCI also won two ICAS awards, one for the ASCI scroll telecast across television in the &lsquo;Best Awareness Raising Initiative&rsquo; and for its extensive digital suo-motu monitoring through NAMS initiative, in the &lsquo;Special Category&rsquo;. It also got a special mention in the &lsquo;Best Sectoral Initiative&rsquo; category for its efforts and regulatory recognition of its Gaming Guidelines.</p>
+            <div>
+              <h3 class="faw-intl-title">Special Category awarded by ICAS in 2021</h3>
+              <p class="faw-intl-desc">In 2021, ASCI also won two ICAS awards, one for the ASCI scroll telecast across television in the &lsquo;Best Awareness Raising Initiative&rsquo; and for its extensive digital suo-motu monitoring through NAMS initiative, in the &lsquo;Special Category&rsquo;. It also got a special mention in the &lsquo;Best Sectoral Initiative&rsquo; category for its efforts and regulatory recognition of its Gaming Guidelines.</p>
+            </div>
+            <div class="faw-intl-logo-wrap">
+              <img src="assets/images/awards/icas-logo.png" alt="ICAS">
+            </div>
           </div>
 
           <div class="faw-intl-item">
-            <h3 class="faw-intl-title">ICAS Global Awards 2025:</h3>
-            <p class="faw-intl-desc"><strong>Excellence Award:</strong> For the pioneering &ldquo;Conscious Patterns Report,&rdquo; which exposed the prevalence of dark patterns across top Indian apps.</p>
-            <p class="faw-intl-desc"><strong>DEI Award:</strong> In collaboration with the Unstereotype Alliance and its thought leadership work in driving diversity and inclusion in advertising.</p>
+            <div>
+              <h3 class="faw-intl-title">ICAS Global Awards 2025:</h3>
+              <p class="faw-intl-desc"><strong>Excellence Award:</strong> For the pioneering &ldquo;Conscious Patterns Report,&rdquo; which exposed the prevalence of dark patterns across top Indian apps.</p>
+              <p class="faw-intl-desc"><strong>DEI Award:</strong> In collaboration with the Unstereotype Alliance and its thought leadership work in driving diversity and inclusion in advertising.</p>
+            </div>
+            <div class="faw-intl-logo-wrap">
+              <img src="assets/images/awards/icas-logo.png" alt="ICAS">
+            </div>
           </div>
         </div>
       </div>

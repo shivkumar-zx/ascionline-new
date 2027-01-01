@@ -4682,6 +4682,271 @@ h3, h4, h5, h6,
     max-width: 580px !important;
   }
 </style>
+<style id="fcar-styles">
+    html, body { overflow-x: clip !important; }
+    .fcar-hero {
+      position: relative;
+      background: #ffffff;
+      padding: 44px 0 42px;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .fcar-hero-arc {
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 560px;
+      height: 560px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fcar-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+    .fcar-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+    .fcar-breadcrumb a {
+      color: #64748b;
+      text-decoration: none;
+    }
+    .fcar-breadcrumb a:hover {
+      color: #04a585;
+    }
+    .fcar-hero-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(2rem, 3.75vw, 3rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.18 !important;
+      letter-spacing: -0.015em !important;
+      margin: 0 0 18px 0 !important;
+    }
+    .fcar-hero-desc {
+      font-family: var(--font-sans, 'Inter', sans-serif) !important;
+      font-size: 1.1rem !important;
+      line-height: 1.6 !important;
+      color: #4b5563 !important;
+      max-width: 780px;
+      margin: 0 !important;
+    }
+
+    /* 2-Column Careers Section */
+    .fcar-main-band {
+      background: #f5f5f5;
+      padding: 56px 0 80px;
+    }
+    .fcar-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .fcar-sidebar {
+      position: sticky;
+      top: 120px;
+    }
+    html body section.fcar-main-band .fcar-sidebar-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(1.65rem, 2.8vw, 24px) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.25 !important;
+      margin: 0 0 14px 0 !important;
+    }
+    .fcar-sidebar-desc {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #4b5563;
+      margin: 0 0 24px 0;
+    }
+    .fcar-contact-list {
+      border-top: 1px solid #d1d5db;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .fcar-contact-label {
+      display: block;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .fcar-contact-link {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .fcar-contact-link:hover {
+      color: #04a585;
+    }
+    .fcar-preview-box {
+      border-top: 1px solid #d1d5db;
+      padding-top: 18px;
+    }
+    .fcar-preview-toggle {
+      display: inline-flex;
+      background: #e5e7eb;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .fcar-preview-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .fcar-preview-btn.active {
+      background: #04a585;
+      color: #ffffff;
+    }
+
+    /* Right Job Cards */
+    .fcar-jobs-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .fcar-job-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .fcar-job-card:hover {
+      border-color: #04a585;
+      transform: translateY(-2px);
+    }
+    .fcar-job-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    html body section.fcar-main-band .fcar-job-title {
+      font-family: var(--font-sans, 'Inter', sans-serif) !important;
+      font-size: 1.08rem !important;
+      font-weight: 700 !important;
+      color: #111111 !important;
+      line-height: 1.35 !important;
+      margin: 0 0 6px 0 !important;
+    }
+    .fcar-job-exp {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #04a585;
+      margin-bottom: 2px;
+    }
+    .fcar-job-loc {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .fcar-apply-btn {
+      flex-shrink: 0;
+      background: #04a585;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .fcar-apply-btn:hover {
+      background: #03856b;
+    }
+    .fcar-job-bio {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #475569;
+      margin: 0 0 16px 0;
+      flex: 1;
+    }
+    .fcar-job-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #04a585;
+    }
+    .fcar-empty-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 56px 32px;
+      text-align: center;
+      display: none;
+    }
+    html body section.fcar-main-band .fcar-empty-title {
+      font-family: var(--font-serif) !important;
+      font-size: 1.5rem !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      margin: 0 0 10px 0 !important;
+    }
+    .fcar-empty-desc {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #4b5563;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1080px) {
+      .fcar-jobs-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 960px) {
+      .fcar-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .fcar-sidebar {
+        position: static;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -5295,166 +5560,73 @@ h3, h4, h5, h6,
         <div class="mobile-accordion-item">
           <button class="mobile-accordion-header"><span>About us</span><svg class="accordion-chevron"
               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg></button>
-          <div class="mobile-accordion-body">
-            <a href="about-us.html" style="font-weight: 700; color: #086b59;">Explore About Us &rarr;</a>
-            <a href="about-us.html#purpose">Purpose &amp; vision</a>
-            <a href="about-self-regulation.html">About self-regulation</a>
-            <a href="the-work-we-do.html">The work we do &amp; its impact</a>
-            <a href="history-key-milestones.html">History &amp; key milestones</a>
-            <a href="people.html">People &amp; Governance Directory</a>
-            <a href="awards-recognition.html">Awards &amp; recognition</a>
-            <a href="annual-reports.html">Annual reports</a>
-            <a href="campaigns.html">Our past campaigns</a>
-            <a href="careers.html">Explore careers with ASCI</a>
-          </div>
-        </div>
-
-        <!-- 2. Codes & cases -->
-        <div class="mobile-accordion-item">
-          <button class="mobile-accordion-header"><span>Codes &amp; cases</span><svg class="accordion-chevron"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg></button>
-          <div class="mobile-accordion-body">
-            <a href="https://www.ascionline.in/the-asci-code/">Read the ASCI Code</a>
-            <a href="https://www.ascionline.in/the-asci-code-guidelines/">Read the ASCI Guidelines</a>
-            <a href="https://www.ascionline.in/the-work-we-do/how-we-handle-complaints/">Complaints procedure</a>
-            <a href="https://www.ascionline.in/advisories/">Regulatory updates</a>
-            <a href="https://www.ascionline.in/complaint-outcomes/">Our latest cases</a>
-            <a href="https://www.ascionline.in/complaint-outcomes/">Case archives</a>
-            <a href="https://www.ascionline.in/reports/">Annual &amp; half-yearly complaints reports</a>
-            <a href="https://www.ascionline.in/reports/">Quarterly insight reports</a>
-            <a href="https://www.ascionline.in/the-work-we-do/how-we-handle-complaints/">Know what complaints we
-              handle</a>
-            <a href="https://www.ascionline.in/the-work-we-do/how-we-handle-complaints/">Before you register - what
-              information we ask for &amp; other FAQs</a>
-            <a href="https://tara.ascionline.in/auth/">Register a new complaint</a>
-            <a href="https://tara.ascionline.in/auth/">Track an existing complaint</a>
-          </div>
-        </div>
-
-        <!-- 3. ASCI academy -->
-        <div class="mobile-accordion-item">
-          <button class="mobile-accordion-header"><span>ASCI academy</span><svg class="accordion-chevron"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg></button>
-          <div class="mobile-accordion-body">
-            <a href="academy.html" style="font-weight: 700; color: #086b59;">Explore ASCI Academy Portal &rarr;</a>
-            <a href="academy-about.html">About ASCI Academy &amp; Vision</a>
-            <a href="academy-courses.html">Online Certification Courses</a>
-            <a href="academy-programs.html">Colleges, Universities &amp; Corporate Programs</a>
-            <a href="academy-reports.html">Research Reports &amp; White Papers</a>
-            <a href="academy-login.html" style="font-weight: 700; color: #e05829;">Learner Login &amp; LMS Portal</a>
-          </div>
-        </div>
-
-        <!-- 4. Topics & resources -->
-        <div class="mobile-accordion-item">
-          <button class="mobile-accordion-header"><span>Topics &amp; resources</span><svg class="accordion-chevron"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg></button>
-          <div class="mobile-accordion-body">
-            <a href="#topic-people">Trust in advertising</a>
-            <a href="#topic-people">Children &amp; young people</a>
-            <a href="#topic-people">Gender &amp; representation</a>
-            <a href="#topic-people">Health &amp; wellbeing</a>
-            <a href="#topic-people">Creators &amp; influencers</a>
-            <a href="#topic-tech">AI &amp; synthetic content</a>
-            <a href="#topic-tech">Data &amp; privacy</a>
-            <a href="#topic-tech">Dark patterns</a>
-            <a href="#topic-tech">Digital advertising</a>
-            <a href="#topic-complaints">Complaint outcomes</a>
-            <a href="#topic-complaints">Annual complaints reports</a>
-            <a href="#topic-complaints">Sector trends &amp; analysis</a>
-            <a href="#topic-complaints">Case histories</a>
-            <a href="#resource-library">Media articles &amp; industry stories</a>
-            <a href="#resource-library">Authored articles</a>
-            <a href="https://www.ascionline.in/media/">Press releases</a>
-            <a href="#resource-library">Online videos</a>
-            <a href="#resource-library">Webinars &amp; panel recordings</a>
-            <a href="#resource-library">Podcasts</a>
-            <a href="#resource-library">Guides, explainers &amp; toolkits</a>
-            <a href="#resource-library">Thought leadership reports &amp; white papers</a>
-            <a href="#">Annual reports</a>
-            <a href="#">Gallery</a>
-            <a href="#">Events calendar</a>
-          </div>
-        </div>
-
-        <!-- 5. Membership -->
-        <div class="mobile-accordion-item">
-          <button class="mobile-accordion-header"><span>Membership</span><svg class="accordion-chevron"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg></button>
-          <div class="mobile-accordion-body">
-            <a href="https://www.ascionline.in/membership/">Types of memberships</a>
-            <a href="https://www.ascionline.in/membership/">Who can become ASCI members</a>
-            <a href="https://www.ascionline.in/membership/">Our current members</a>
-            <a href="#">What leaders say</a>
-            <a href="https://www.ascionline.in/membership-page/why-become-an-asci-member/">Member benefits &amp;
-              value</a>
-            <a href="https://www.ascionline.in/membership-page/why-become-an-asci-member/">ASCI commitment seal</a>
-          </div>
-        </div>
-
-
-      </nav>
-    </div>
-  </div>
-
-  <!-- Directory Hero Section -->
-  <section class="directory-hero">
+        <!-- Hero -->
+  <section class="fcar-hero">
+    <svg class="fcar-hero-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="520" cy="180" r="380" stroke="rgba(0, 136, 203, 0.25)" stroke-width="1.5" fill="none"></circle>
+    </svg>
     <div class="container">
-      <div class="breadcrumb-nav">
+      <div class="fcar-breadcrumb">
         <a href="index.html">Home</a>
         <span>/</span>
         <a href="about-us.html">About Us</a>
-        <span>/</span>
-        <span>Careers</span>
       </div>
-
-      <h1 class="directory-page-title">Careers at ASCI</h1>
-      <p class="directory-page-desc">
-        Join our team of dedicated professionals committed to advancing self-regulation in Indian advertising. Discover
-        opportunities to make an impact, grow your skills, and be part of a dynamic and inclusive work environment.
+      <h1 class="fcar-hero-title">Careers at ASCI</h1>
+      <p class="fcar-hero-desc">
+        Join our team of dedicated professionals committed to advancing self-regulation in Indian advertising. Discover opportunities to make an impact, grow your skills, and be part of a dynamic and inclusive work environment.
       </p>
-
-
     </div>
   </section>
 
-  <!-- Interactive Directory Hub -->
-  <section class="directory-content-section" style="padding: 56px 0 80px;" id="directory">
+  <!-- 2-Column Careers Section -->
+  <section class="fcar-main-band" id="directory">
     <div class="container">
+      <div class="fcar-layout">
+        <!-- Left Sticky Info Column -->
+        <aside class="fcar-sidebar">
+          <h2 class="fcar-sidebar-title">Current vacancies</h2>
+          <p class="fcar-sidebar-desc">
+            We welcome passionate professionals who share our mission. Think you can add value to ASCI? Send us your resume!
+          </p>
 
-      <!-- FSSAI-Inspired Controls Card -->
-      <div class="directory-controls-card">
-        <div class="controls-top-row">
-          <!-- Live Instant Search -->
-          <div class="search-input-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="dirSearchInput"
-              placeholder="Search by role, location, qualification, or department..."
-              oninput="handleSearch(this.value)">
+          <div class="fcar-contact-list">
+            <div>
+              <span class="fcar-contact-label">Email your resume</span>
+              <a href="mailto:communication@ascionline.in" class="fcar-contact-link">communication@ascionline.in</a>
+            </div>
+            <div>
+              <span class="fcar-contact-label">Contact HR</span>
+              <a href="tel:+912224955070" class="fcar-contact-link">+91 22 2495 5070</a>
+            </div>
           </div>
 
-          <!-- Custom Panel Filter Dropdown -->
-          <div class="custom-dropdown" id="customPanelDropdown">
-            <div class="custom-dropdown-header" onclick="toggleCustomDropdown(event)">
+          <div class="fcar-preview-box">
+            <span class="fcar-contact-label" style="margin-bottom: 8px;">Vacancy View</span>
+            <div class="fcar-preview-toggle" role="group" aria-label="Vacancy display mode">
+              <button type="button" class="fcar-preview-btn active" id="btnShowJobs" onclick="setVacancyPreview(true)">Open Jobs</button>
+              <button type="button" class="fcar-preview-btn" id="btnNoJobs" onclick="setVacancyPreview(false)">No Jobs</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Vacancies Column -->
+        <div>
+          <div class="fcar-jobs-list" id="fcarJobsGrid">
+            <!-- Rendered by JavaScript -->
+          </div>
+
+          <div class="fcar-empty-card" id="fcarEmptyState">
+            <h3 class="fcar-empty-title">No vacancies available</h3>
+            <p class="fcar-empty-desc">
+              There are currently no open positions. Send your resume to <a href="mailto:communication@ascionline.in" style="color: #04a585; font-weight: 600; text-decoration: none;">communication@ascionline.in</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  ggleCustomDropdown(event)">
               <span id="customDropdownSelected">All Open Positions</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -6298,205 +6470,49 @@ h3, h4, h5, h6,
   let currentView = 'card';
   let currentFilteredMembers = [];
 
+  let showVacancies = true;
+
   function renderDirectory() {
-    const query = searchQuery.trim().toLowerCase();
+    currentFilteredMembers = showVacancies ? members.slice() : [];
+    const grid = document.getElementById('fcarJobsGrid');
+    const empty = document.getElementById('fcarEmptyState');
+    if (!grid || !empty) return;
 
-    const filtered = members.filter(m => {
-      const matchesPanel = (activePanel === 'all') || (m.panel === activePanel);
-      const matchesQuery = !query ||
-        m.name.toLowerCase().includes(query) ||
-        m.role.toLowerCase().includes(query) ||
-        m.org.toLowerCase().includes(query) ||
-        m.panelName.toLowerCase().includes(query) ||
-        m.sector.toLowerCase().includes(query);
-      return matchesPanel && matchesQuery;
-    });
-
-    currentFilteredMembers = filtered;
-
-    // Update Count
-    const countEl = document.getElementById('resultsCount');
-    const resetBtn = document.getElementById('btnResetFilter');
-    if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} open position${filtered.length === 1 ? '' : 's'} ${activePanel !== 'all' ? 'in selected category' : ''}`;
-    }
-    if (resetBtn) {
-      resetBtn.style.display = (activePanel !== 'all' || query !== '') ? 'inline-block' : 'none';
-    }
-
-    // Empty state handling
-    const emptyState = document.getElementById('dirEmptyState');
-    const tableWrap = document.getElementById('dirTableView');
-    const cardGrid = document.getElementById('dirCardView');
-
-    if (filtered.length === 0) {
-      if (emptyState) emptyState.style.display = 'block';
-      if (tableWrap) tableWrap.style.display = 'none';
-      if (cardGrid) cardGrid.style.display = 'none';
+    if (!showVacancies || members.length === 0) {
+      grid.style.display = 'none';
+      empty.style.display = 'block';
       return;
-    } else {
-      if (emptyState) emptyState.style.display = 'none';
-      if (currentView === 'table') {
-        if (tableWrap) tableWrap.style.display = 'block';
-        if (cardGrid) cardGrid.style.display = 'none';
-      } else {
-        if (tableWrap) tableWrap.style.display = 'none';
-        if (cardGrid) cardGrid.style.display = 'grid';
-      }
     }
 
-    // Render Table Rows
-    const tbody = document.getElementById('dirTableBody');
-    if (tbody) {
-      tbody.innerHTML = filtered.map((m, idx) => `
-      <tr onclick="openMemberModal('${m.id}')">
-        <td style="color:#94a3b8; font-weight:600;">${idx + 1}</td>
-        <td>
-          <div class="member-cell-flex">
-            <div class="table-avatar-icon">${m.icon}</div>
-            <div>
-              <span class="member-cell-name">${m.name}</span>
-              <span class="member-cell-sub">${m.sector}</span>
-            </div>
-          </div>
-        </td>
-        <td>
-          <span style="font-weight:600; color:#0f172a;">${m.role}</span>
-        </td>
-        <td>
-          <span style="color:#475569;">${m.org}</span>
-        </td>
-        <td>
-          <button style="padding: 6px 16px; font-size: 0.85rem; font-weight: 500; border-radius: 9999px; background-color: #008779; color: #ffffff; border: none; cursor: pointer; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#006d62'" onmouseout="this.style.backgroundColor='#008779'" onclick="event.stopPropagation(); openApplicationModal('${m.name}')">Apply</button>
-        </td>
-        <td style="text-align: right;">
-          <button class="btn-table-action" onclick="event.stopPropagation(); openMemberModal('${m.id}')">
-            <span>View</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-        </td>
-      </tr>
-    `).join('');
-    }
-
-    // Render Card Grid
-    if (cardGrid) {
-      cardGrid.innerHTML = filtered.map(m => `
-      <div class="member-card" onclick="openMemberModal('${m.id}')">
-        <div class="card-top-flex">
-          <div class="card-avatar-icon">${m.icon}</div>
+    empty.style.display = 'none';
+    grid.style.display = 'grid';
+    grid.innerHTML = members.map(m => `
+      <article class="fcar-job-card" onclick="openMemberModal('${m.id}')">
+        <div class="fcar-job-top">
           <div>
-            <h4 class="card-name">${m.name}</h4>
-            <div class="card-asci-role">${m.role}</div>
+            <h3 class="fcar-job-title">${m.name}</h3>
+            <div class="fcar-job-exp">${m.role}</div>
+            <div class="fcar-job-loc">${m.org}</div>
           </div>
+          <button type="button" class="fcar-apply-btn" onclick="event.stopPropagation(); openApplicationModal('${m.name.replace(/'/g, "\'")}')">Apply</button>
         </div>
-        <div class="card-org-text">
-          <strong>Type & Location:</strong> ${m.org}
+        <p class="fcar-job-bio">${m.bio}</p>
+        <div class="fcar-job-footer">
+          <span>${m.panelName}</span>
+          <span>Details &rarr;</span>
         </div>
-        <div class="card-footer-flex">
-          <button style="padding: 6px 16px; font-size: 0.9rem; font-weight: 500; border-radius: 9999px; background-color: #008779; color: #ffffff; border: none; cursor: pointer; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#006d62'" onmouseout="this.style.backgroundColor='#008779'" onclick="event.stopPropagation(); openApplicationModal('${m.name}')">Apply</button>
-          <span class="card-view-link">
-            Details &rarr;
-          </span>
-        </div>
-      </div>
+      </article>
     `).join('');
-    }
   }
 
-  function getBadgeClass(badge, panel) {
-    if (panel === 'board') return 'governor';
-    if (panel === 'ccc') return 'ccc';
-    const b = (badge || '').toLowerCase();
-    if (b.includes('chair')) return 'chairman';
-    if (b.includes('leadership')) return 'leadership';
-    if (b.includes('governor')) return 'governor';
-    if (b.includes('civil')) return 'civilsociety';
-    if (b.includes('judiciary')) return 'judiciary';
-    if (b.includes('technical')) return 'technical';
-    if (b.includes('advisory')) return 'advisory';
-    return '';
-  }
-
-  function handleSearch(val) {
-    searchQuery = val;
+  window.setVacancyPreview = function (hasJobs) {
+    showVacancies = !!hasJobs;
+    const btnOpen = document.getElementById('btnShowJobs');
+    const btnNone = document.getElementById('btnNoJobs');
+    if (btnOpen) btnOpen.classList.toggle('active', showVacancies);
+    if (btnNone) btnNone.classList.toggle('active', !showVacancies);
     renderDirectory();
-  }
-
-  function filterByPanel(panelKey) {
-    activePanel = panelKey;
-
-    const options = document.querySelectorAll('.custom-dropdown-option');
-    options.forEach(opt => opt.classList.remove('selected'));
-    const selectedOpt = Array.from(options).find(opt => opt.getAttribute('data-value') === panelKey);
-    if (selectedOpt) {
-      selectedOpt.classList.add('selected');
-      const selectedText = document.getElementById('customDropdownSelected');
-      if (selectedText) selectedText.textContent = selectedOpt.textContent;
-    }
-
-    renderDirectory();
-  }
-
-  function setViewMode(mode) {
-    currentView = mode;
-    document.getElementById('btnTableView').classList.toggle('active', mode === 'table');
-    document.getElementById('btnCardView').classList.toggle('active', mode === 'card');
-    renderDirectory();
-  }
-
-  function resetAllFilters() {
-    searchQuery = '';
-    const input = document.getElementById('dirSearchInput');
-    if (input) input.value = '';
-    filterByPanel('all');
-  }
-
-  // Custom Dropdown Handling
-  function toggleCustomDropdown(e) {
-    if (e) e.stopPropagation();
-    const dropdown = document.getElementById('customPanelDropdown');
-    if (dropdown) dropdown.classList.toggle('active');
-  }
-
-  function selectPanelOption(panelKey, panelLabel) {
-    const dropdown = document.getElementById('customPanelDropdown');
-    if (dropdown) dropdown.classList.remove('active');
-    filterByPanel(panelKey);
-  }
-
-  // Close dropdown when clicking outside
-  document.addEventListener('click', (e) => {
-    const dropdown = document.getElementById('customPanelDropdown');
-    if (dropdown && !dropdown.contains(e.target)) {
-      dropdown.classList.remove('active');
-    }
-  });
-
-  // Modal Handling
-  let currentModalMemberId = null;
-
-  function prevMember() {
-    if (currentFilteredMembers.length === 0) return;
-    const currentIndex = currentFilteredMembers.findIndex(m => m.id === currentModalMemberId);
-    if (currentIndex > 0) {
-      openMemberModal(currentFilteredMembers[currentIndex - 1].id);
-    } else {
-      openMemberModal(currentFilteredMembers[currentFilteredMembers.length - 1].id);
-    }
-  }
-
-  function nextMember() {
-    if (currentFilteredMembers.length === 0) return;
-    const currentIndex = currentFilteredMembers.findIndex(m => m.id === currentModalMemberId);
-    if (currentIndex < currentFilteredMembers.length - 1 && currentIndex !== -1) {
-      openMemberModal(currentFilteredMembers[currentIndex + 1].id);
-    } else {
-      openMemberModal(currentFilteredMembers[0].id);
-    }
-  }
+  };
 
   function openMemberModal(id) {
     currentModalMemberId = id;

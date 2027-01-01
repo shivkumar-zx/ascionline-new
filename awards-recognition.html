@@ -4496,17 +4496,18 @@ h3, h4, h5, h6,
       margin: 0 !important;
     }
 
-    /* Section 1: EASA Global Best Practice Awards — Clean Editorial Ledger + Figma Laurel SVGs */
+    /* Section 1: EASA Global Best Practice Awards — Figma 868:346 Pastel Cards */
     .faw-easa-section {
-      background: #f5f5f5;
+      background: #ffffff;
       padding: 64px 0 72px;
       border-bottom: 1px solid #e2e8f0;
     }
-    .faw-split {
-      display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
-      gap: 56px;
-      align-items: start;
+    .faw-easa-header {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
     }
     .faw-eyebrow {
       font-family: var(--font-sans, 'Inter', sans-serif);
@@ -4515,7 +4516,7 @@ h3, h4, h5, h6,
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #04a585;
-      margin: 0 0 10px 0;
+      margin: 0 0 8px 0;
     }
     html body section .faw-section-title {
       font-family: var(--font-serif) !important;
@@ -4528,54 +4529,61 @@ h3, h4, h5, h6,
     }
     .faw-easa-logo {
       display: block;
-      width: 210px;
+      width: 240px;
       max-width: 100%;
       height: auto;
-      margin-top: 22px;
     }
-    .faw-easa-list {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-    }
-    .faw-easa-row {
+    .faw-easa-grid {
       display: grid;
-      grid-template-columns: 82px minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
-      padding: 20px 28px;
-      border-bottom: 1px solid #e2e8f0;
+    }
+    .faw-easa-card {
+      border-radius: 16px;
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 26px;
       align-items: center;
     }
-    .faw-easa-row:last-child {
-      border-bottom: none;
-    }
     .faw-easa-laurel {
-      width: 76px;
-      height: 76px;
+      width: 84px;
+      height: 84px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .faw-easa-laurel img {
-      width: 76px;
-      height: 76px;
+      width: 84px;
+      height: 84px;
       object-fit: contain;
       display: block;
     }
     .faw-award-desc {
       font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: #334155;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #111111;
       margin: 0;
     }
 
     /* Section 2: International Recognitions — Clean Editorial List with Right-Side Logo/Image */
     .faw-intl-band {
-      background: #ffffff;
+      background: #f5f5f5;
       padding: 68px 0 80px;
     }
+    .faw-split {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
     .faw-intl-list {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0 32px;
       display: flex;
       flex-direction: column;
     }
@@ -4585,10 +4593,10 @@ h3, h4, h5, h6,
       gap: 28px;
       align-items: center;
       padding: 26px 0;
-      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
     }
     .faw-intl-item:last-child {
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: none;
     }
     html body section .faw-intl-title {
       font-family: var(--font-sans, 'Inter', sans-serif) !important;
@@ -4634,21 +4642,25 @@ h3, h4, h5, h6,
     }
 
     @media (max-width: 960px) {
+      .faw-easa-grid,
       .faw-split {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 24px;
       }
     }
     @media (max-width: 640px) {
-      .faw-easa-row {
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 16px;
-        padding: 16px 18px;
+      .faw-easa-card {
+        grid-template-columns: 68px minmax(0, 1fr);
+        gap: 18px;
+        padding: 20px;
       }
       .faw-easa-laurel,
       .faw-easa-laurel img {
-        width: 62px;
-        height: 62px;
+        width: 66px;
+        height: 66px;
+      }
+      .faw-intl-list {
+        padding: 0 20px;
       }
       .faw-intl-item {
         grid-template-columns: 1fr;
@@ -5407,55 +5419,55 @@ h3, h4, h5, h6,
   <!-- EASA Global Best Practice Awards -->
   <section class="faw-easa-section">
     <div class="container">
-      <div class="faw-split">
+      <div class="faw-easa-header">
         <div>
           <p class="faw-eyebrow">AWARDS</p>
           <h2 class="faw-section-title">European Advertising Standards Alliance - Global Best Practice Awards</h2>
-          <img class="faw-easa-logo" src="assets/images/awards/easa-alliance-logo.png" alt="European Advertising Standards Alliance">
+        </div>
+        <img class="faw-easa-logo" src="assets/images/awards/easa-alliance-logo.png" alt="European Advertising Standards Alliance">
+      </div>
+
+      <div class="faw-easa-grid">
+        <div class="faw-easa-card" style="background: #fcf9ee;">
+          <div class="faw-easa-laurel">
+            <img src="assets/images/awards/easa-2016.svg" alt="Gold 2016" width="84" height="84">
+          </div>
+          <p class="faw-award-desc">ASCI Mobile App &ldquo;ASCIOnline&rdquo; for prompt and efficient complaint handling at no cost to the consumer.</p>
         </div>
 
-        <div class="faw-easa-list">
-          <div class="faw-easa-row">
-            <div class="faw-easa-laurel">
-              <img src="assets/images/awards/easa-2016.svg" alt="Gold 2016" width="76" height="76">
-            </div>
-            <p class="faw-award-desc">ASCI Mobile App &ldquo;ASCIOnline&rdquo; for prompt and efficient complaint handling at no cost to the consumer.</p>
+        <div class="faw-easa-card" style="background: #e6f4f2;">
+          <div class="faw-easa-laurel">
+            <img src="assets/images/awards/easa-2013.svg" alt="Gold 2013" width="84" height="84">
           </div>
+          <p class="faw-award-desc">Reduced the time taken to process complaints</p>
+        </div>
 
-          <div class="faw-easa-row">
-            <div class="faw-easa-laurel">
-              <img src="assets/images/awards/easa-2013.svg" alt="Gold 2013" width="76" height="76">
-            </div>
-            <p class="faw-award-desc">Reduced the time taken to process complaints</p>
+        <div class="faw-easa-card" style="background: #ffe8ea;">
+          <div class="faw-easa-laurel">
+            <img src="assets/images/awards/easa-2012.svg" alt="Silver 2012" width="84" height="84">
           </div>
+          <p class="faw-award-desc">National Advertising Monitoring Service (NAMS)</p>
+        </div>
 
-          <div class="faw-easa-row">
-            <div class="faw-easa-laurel">
-              <img src="assets/images/awards/easa-2012.svg" alt="Silver 2012" width="76" height="76">
-            </div>
-            <p class="faw-award-desc">National Advertising Monitoring Service (NAMS)</p>
+        <div class="faw-easa-card" style="background: #eff6ff;">
+          <div class="faw-easa-laurel">
+            <img src="assets/images/awards/easa-2011.svg" alt="Bronze 2011" width="84" height="84">
           </div>
+          <p class="faw-award-desc">Three Pronged Awareness Campaign (Regulators, Ad Agencies, Consumers)</p>
+        </div>
 
-          <div class="faw-easa-row">
-            <div class="faw-easa-laurel">
-              <img src="assets/images/awards/easa-2011.svg" alt="Bronze 2011" width="76" height="76">
-            </div>
-            <p class="faw-award-desc">Three Pronged Awareness Campaign (Regulators, Ad Agencies, Consumers)</p>
+        <div class="faw-easa-card" style="background: #fff0e6;">
+          <div class="faw-easa-laurel">
+            <img src="assets/images/awards/easa-2010.svg" alt="Gold 2010" width="84" height="84">
           </div>
+          <p class="faw-award-desc">Guidelines for Advertising of Educational Institutions</p>
+        </div>
 
-          <div class="faw-easa-row">
-            <div class="faw-easa-laurel">
-              <img src="assets/images/awards/easa-2010.svg" alt="Gold 2010" width="76" height="76">
-            </div>
-            <p class="faw-award-desc">Guidelines for Advertising of Educational Institutions</p>
+        <div class="faw-easa-card" style="background: #ffeef4;">
+          <div class="faw-easa-laurel">
+            <img src="assets/images/awards/easa-2008.svg" alt="Silver 2008" width="84" height="84">
           </div>
-
-          <div class="faw-easa-row">
-            <div class="faw-easa-laurel">
-              <img src="assets/images/awards/easa-2008.svg" alt="Silver 2008" width="76" height="76">
-            </div>
-            <p class="faw-award-desc">Collaboration with the Indian Government to spread Self-Regulation</p>
-          </div>
+          <p class="faw-award-desc">Collaboration with the Indian Government to spread Self-Regulation</p>
         </div>
       </div>
     </div>

@@ -242,7 +242,8 @@ button {
 .fcar-apply-btn,
 .fnl-submit-btn,
 .btn-apply-modal,
-.btn-submit-app {
+.btn-submit-app,
+.fw-academy-btn {
   position: relative !important;
   overflow: hidden !important;
   z-index: 1 !important;
@@ -264,7 +265,8 @@ button {
 .fcar-apply-btn::before,
 .fnl-submit-btn::before,
 .btn-apply-modal::before,
-.btn-submit-app::before {
+.btn-submit-app::before,
+.fw-academy-btn::before {
   content: '' !important;
   position: absolute !important;
   top: 0 !important;
@@ -291,7 +293,8 @@ button {
 .fcar-apply-btn:hover::before,
 .fnl-submit-btn:hover::before,
 .btn-apply-modal:hover::before,
-.btn-submit-app:hover::before {
+.btn-submit-app:hover::before,
+.fw-academy-btn:hover::before {
   transform: scaleX(1) !important;
 }
 
@@ -307,7 +310,8 @@ button {
 .fcar-apply-btn:hover,
 .fnl-submit-btn:hover,
 .btn-apply-modal:hover,
-.btn-submit-app:hover {
+.btn-submit-app:hover,
+.fw-academy-btn:hover {
   color: #ffffff !important;
   border-color: #008779 !important;
   box-shadow: 0 6px 20px rgba(0, 135, 121, 0.3) !important;
@@ -325,28 +329,33 @@ button {
 .fcar-apply-btn>*,
 .fnl-submit-btn>*,
 .btn-apply-modal>*,
-.btn-submit-app>* {
+.btn-submit-app>*,
+.fw-academy-btn>* {
   position: relative !important;
   z-index: 2 !important;
   transition: color 0.22s ease, stroke 0.22s ease !important;
 }
 
 .btn-apply-modal::before,
-.btn-submit-app::before {
+.btn-submit-app::before,
+.fw-academy-btn::before {
   background: #006d62 !important;
 }
 .fcar-apply-btn::before,
-.fnl-submit-btn::before {
+.fnl-submit-btn::before,
+.fw-academy-btn::before {
   background: #ffffff !important;
 }
 .fcar-apply-btn:hover,
-.fnl-submit-btn:hover {
+.fnl-submit-btn:hover,
+.fw-academy-btn:hover {
   color: #04a585 !important;
   border-color: #04a585 !important;
   box-shadow: none !important;
 }
 .fcar-apply-btn:hover svg,
-.fnl-submit-btn:hover svg {
+.fnl-submit-btn:hover svg,
+.fw-academy-btn:hover svg {
   stroke: #04a585 !important;
 }
 

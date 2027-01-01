@@ -4772,12 +4772,34 @@ h3, h4, h5, h6,
       color: #111111;
     }
 
-    /* Section 3: ASCI Academy Editorial Band */
+    /* Section 3: ASCI Academy Charcoal Band (matching homepage protect-prevent-section-charcol) */
     .fw-academy-band {
-      background: #eef6fb;
-      padding: 72px 0;
-      border-top: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
+      position: relative;
+      background: #1d2721;
+      padding: 76px 0;
+      overflow: clip;
+    }
+    .fw-academy-band .container {
+      position: relative;
+      z-index: 1;
+    }
+    .fw-academy-arc-tl {
+      position: absolute;
+      bottom: -200px;
+      left: -200px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fw-academy-arc-tr {
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
     }
     .fw-academy-grid {
       display: grid;
@@ -4791,11 +4813,33 @@ h3, h4, h5, h6,
       flex-direction: column;
       justify-content: flex-start;
     }
+    .fw-academy-band .fw-section-title {
+      color: #ffffff !important;
+    }
+    .fw-academy-band .fw-body-text {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+    .fw-academy-btn {
+      align-self: flex-start;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #04a585;
+      border: 1.5px solid #04a585;
+      color: #ffffff;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
     .fw-coe-heading {
       font-family: var(--font-serif) !important;
       font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
       font-weight: 500 !important;
-      color: #111111 !important;
+      color: #ffffff !important;
       line-height: 1.2 !important;
       margin: 0 0 20px 0 !important;
     }
@@ -5181,6 +5225,8 @@ h3, h4, h5, h6,
 
   <!-- Section 3: ASCI Academy -->
   <section class="fw-academy-band" id="asci-academy">
+    <svg class="fw-academy-arc-tl" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="240" cy="460" r="360" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5" fill="none"></circle></svg>
+    <svg class="fw-academy-arc-tr" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="460" cy="240" r="360" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5" fill="none"></circle></svg>
     <div class="container">
       <div class="fw-academy-grid">
         <div class="fw-academy-copy">
@@ -5194,6 +5240,10 @@ h3, h4, h5, h6,
           <p class="fw-body-text">
             The aim is to help people make responsible advertising decisions from the start, rather than only addressing concerns after an advertisement has been published.
           </p>
+          <a href="academy.html" class="fw-academy-btn">
+            <span>Explore ASCI Academy</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
         </div>
 
         <div>

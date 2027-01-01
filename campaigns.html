@@ -4897,9 +4897,17 @@ h3, h4, h5, h6,
       border-color: #04a585;
       background: #ffffff;
     }
-    .fcamp-filter-select {
+    .fcamp-dropdown {
+      position: relative;
       width: 100%;
-      padding: 11px 38px 11px 14px;
+      margin-bottom: 22px;
+    }
+    .fcamp-dropdown-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-family: var(--font-sans, 'Inter', sans-serif);
@@ -4907,22 +4915,65 @@ h3, h4, h5, h6,
       font-weight: 500;
       color: #111111;
       background-color: #f8fafc;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      appearance: none;
-      -webkit-appearance: none;
       cursor: pointer;
       outline: none;
-      margin-bottom: 22px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
-    .fcamp-filter-select:hover {
-      border-color: #04a585;
-    }
-    .fcamp-filter-select:focus {
+    .fcamp-dropdown-trigger:hover,
+    .fcamp-dropdown.open .fcamp-dropdown-trigger {
       border-color: #04a585;
       background-color: #ffffff;
+    }
+    .fcamp-dropdown-trigger svg {
+      color: #64748b;
+      transition: transform 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+    .fcamp-dropdown.open .fcamp-dropdown-trigger svg {
+      transform: rotate(180deg);
+      color: #04a585;
+    }
+    .fcamp-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 40;
+    }
+    .fcamp-dropdown.open .fcamp-dropdown-menu {
+      display: flex;
+    }
+    .fcamp-dropdown-option {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .fcamp-dropdown-option:hover {
+      background: transparent;
+      color: #04a585;
+    }
+    .fcamp-dropdown-option.active {
+      background: #04a585;
+      border-color: #04a585;
+      color: #ffffff;
+      font-weight: 600;
     }
     .fcamp-filter-label {
       font-family: var(--font-sans, 'Inter', sans-serif);
@@ -5869,7 +5920,7 @@ h3, h4, h5, h6,
       <div class="fcamp-layout">
         <!-- Left Sticky Filter Sidebar -->
         <aside class="fcamp-sidebar">
-          <h2 class="fcamp-sidebar-title">Our Past Campaigns</h2>
+          <h2 class="fcamp-sidebar-title">Campaigns</h2>
           <div class="fcamp-search-wrap">
             <svg class="fcamp-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
@@ -5879,11 +5930,19 @@ h3, h4, h5, h6,
           </div>
 
           <div class="fcamp-filter-label">Filter by Media</div>
-          <select id="mediaTypeSelect" class="fcamp-filter-select" aria-label="Filter by Media">
-            <option value="all" selected>All Media</option>
-            <option value="video">Video Films</option>
-            <option value="image">Print</option>
-          </select>
+          <div class="fcamp-dropdown" id="mediaDropdown">
+            <button type="button" class="fcamp-dropdown-trigger" id="mediaDropdownTrigger" aria-haspopup="listbox" aria-expanded="false">
+              <span id="mediaDropdownLabel">All Media</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="fcamp-dropdown-menu" id="mediaDropdownMenu" role="listbox">
+              <button type="button" class="fcamp-dropdown-option active" data-type="all" role="option" aria-selected="true">All Media</button>
+              <button type="button" class="fcamp-dropdown-option" data-type="video" role="option" aria-selected="false">Video Films</button>
+              <button type="button" class="fcamp-dropdown-option" data-type="image" role="option" aria-selected="false">Print</button>
+            </div>
+          </div>
 
           <div class="fcamp-filter-label">Filter by Year</div>
           <div class="fcamp-filter-list" id="yearPillGroup">
@@ -6090,12 +6149,42 @@ h3, h4, h5, h6,
       });
     }
 
-    var mediaSelect = document.getElementById('mediaTypeSelect');
-    if (mediaSelect) {
-      mediaSelect.addEventListener('change', function () {
-        activeType = mediaSelect.value || 'all';
-        renderGroupedCampaigns();
-        scrollArchiveTop();
+    var mediaDropdown = document.getElementById('mediaDropdown');
+    var mediaTrigger = document.getElementById('mediaDropdownTrigger');
+    var mediaLabel = document.getElementById('mediaDropdownLabel');
+    if (mediaDropdown && mediaTrigger) {
+      mediaTrigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = mediaDropdown.classList.toggle('open');
+        mediaTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.querySelectorAll('#mediaDropdownMenu .fcamp-dropdown-option').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          activeType = opt.getAttribute('data-type') || 'all';
+          if (mediaLabel) mediaLabel.textContent = opt.textContent;
+          document.querySelectorAll('#mediaDropdownMenu .fcamp-dropdown-option').forEach(function (o) {
+            o.classList.remove('active');
+            o.setAttribute('aria-selected', 'false');
+          });
+          opt.classList.add('active');
+          opt.setAttribute('aria-selected', 'true');
+          mediaDropdown.classList.remove('open');
+          mediaTrigger.setAttribute('aria-expanded', 'false');
+          renderGroupedCampaigns();
+          scrollArchiveTop();
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!mediaDropdown.contains(e.target)) {
+          mediaDropdown.classList.remove('open');
+          mediaTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          mediaDropdown.classList.remove('open');
+          mediaTrigger.setAttribute('aria-expanded', 'false');
+        }
       });
     }
 

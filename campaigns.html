@@ -4943,7 +4943,7 @@ h3, h4, h5, h6,
     .fcamp-results-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 24px;
       align-items: stretch;
     }
     .fcamp-row-card {
@@ -5054,10 +5054,13 @@ h3, h4, h5, h6,
       display: none;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 768px) {
       .fcamp-results-grid {
         grid-template-columns: 1fr;
       }
+    }
+    .fcamp-results-grid .camp-group-card {
+      height: 100%;
     }
     @media (max-width: 960px) {
       .fcamp-layout {
@@ -5910,6 +5913,7 @@ h3, h4, h5, h6,
     var currentCamp = null;
     var currentIdx = 0;
     var filteredList = [];
+    var cardSlideState = {};
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -5948,27 +5952,45 @@ h3, h4, h5, h6,
         if (c.videoCount > 0) parts.push(c.videoCount + (c.videoCount === 1 ? ' Video' : ' Videos'));
         if (c.imageCount > 0) parts.push(c.imageCount + (c.imageCount === 1 ? ' Creative' : ' Creatives'));
         var breakdown = parts.join(' · ');
-        var previewImg = (c.items && c.items[0] && c.items[0].image) || c.cover;
+        var sIdx = cardSlideState[c.id] || 0;
+        var previewImg = (c.items[sIdx] && c.items[sIdx].image) || c.cover;
+        var badgeText = c.totalAssets > 1 ? ((sIdx + 1) + ' / ' + c.totalAssets) : '1 Item';
+        var cardArrows = c.totalAssets > 1
+          ? '<button type="button" class="camp-card-arrow camp-card-prev" onclick="event.stopPropagation(); stepCardPreview(this, -1)" aria-label="Previous preview">&#8249;</button>' +
+            '<button type="button" class="camp-card-arrow camp-card-next" onclick="event.stopPropagation(); stepCardPreview(this, 1)" aria-label="Next preview">&#8250;</button>'
+          : '';
         return (
-          '<article class="fcamp-row-card" role="button" tabindex="0" data-camp-id="' + esc(c.id) + '" onclick="openCampaignGallery(this.dataset.campId)">' +
-            '<div class="fcamp-thumb">' +
+          '<div class="camp-group-card" role="button" tabindex="0" data-camp-id="' + esc(c.id) + '" onclick="openCampaignGallery(this.dataset.campId)">' +
+            '<div class="camp-group-thumb">' +
+              '<div class="camp-group-badges">' +
+                '<span class="camp-year-badge">' + esc(c.year) + '</span>' +
+                '<span class="camp-count-badge">' + badgeText + '</span>' +
+              '</div>' +
+              cardArrows +
               '<img src="' + esc(previewImg) + '" alt="' + esc(c.title) + '" loading="lazy">' +
             '</div>' +
-            '<div class="fcamp-row-info">' +
-              '<div class="fcamp-row-meta">' +
-                '<span class="fcamp-year-text">' + esc(c.year) + '</span>' +
-                '<span class="fcamp-breakdown-text">' + esc(breakdown) + '</span>' +
-              '</div>' +
-              '<h2 class="fcamp-row-title">' + esc(c.title) + '</h2>' +
-              '<span class="fcamp-row-cta">' +
-                '<span>View Campaign</span>' +
-                '<span aria-hidden="true">&rarr;</span>' +
-              '</span>' +
+            '<div class="camp-group-body">' +
+              '<h3 class="camp-group-title">' + esc(c.title) + '</h3>' +
+              '<p class="camp-group-meta">' + esc(breakdown) + '</p>' +
             '</div>' +
-          '</article>'
+          '</div>'
         );
       }).join('');
     }
+
+    window.stepCardPreview = function (btn, delta) {
+      var card = btn.closest('.camp-group-card');
+      if (!card) return;
+      var id = card.dataset.campId;
+      var camp = (window.ASCI_CAMPAIGNS || []).find(function (c) { return c.id === id; });
+      if (!camp || camp.items.length < 2) return;
+      var next = ((cardSlideState[id] || 0) + delta + camp.items.length) % camp.items.length;
+      cardSlideState[id] = next;
+      var img = card.querySelector('.camp-group-thumb img');
+      var badge = card.querySelector('.camp-count-badge');
+      if (img && camp.items[next].image) img.src = camp.items[next].image;
+      if (badge) badge.textContent = (next + 1) + ' / ' + camp.items.length;
+    };
 
     function renderLightboxSlide() {
       if (!currentCamp || !currentCamp.items.length) return;

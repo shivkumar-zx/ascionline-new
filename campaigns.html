@@ -4912,6 +4912,7 @@ h3, h4, h5, h6,
       -webkit-appearance: none;
       cursor: pointer;
       outline: none;
+      margin-bottom: 22px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .fcamp-filter-select:hover {
@@ -5881,6 +5882,17 @@ h3, h4, h5, h6,
             <option value="video">Video Films</option>
             <option value="image">Print</option>
           </select>
+
+          <div class="fcamp-filter-label">Filter by Year</div>
+          <div class="fcamp-filter-list" id="yearPillGroup">
+            <button type="button" class="fcamp-filter-btn" data-year="2026"><span>2026</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2025"><span>2025</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2022"><span>2022</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2021"><span>2021</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2020"><span>2020</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2019"><span>2019</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2016"><span>2016</span></button>
+          </div>
         </aside>
 
         <!-- Right 2-Column Campaigns Grid -->
@@ -6084,6 +6096,22 @@ h3, h4, h5, h6,
         scrollArchiveTop();
       });
     }
+
+    document.querySelectorAll('#yearPillGroup .fcamp-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var yr = btn.getAttribute('data-year') || 'all';
+        if (activeYear === yr) {
+          activeYear = 'all';
+          btn.classList.remove('active');
+        } else {
+          activeYear = yr;
+          document.querySelectorAll('#yearPillGroup .fcamp-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        }
+        renderGroupedCampaigns();
+        scrollArchiveTop();
+      });
+    });
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', renderGroupedCampaigns);

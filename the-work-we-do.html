@@ -4780,23 +4780,110 @@ h3, h4, h5, h6,
     .fw-academy-card {
       background: #ffffff;
       border-radius: 20px;
-      overflow: hidden;
+      padding: 44px 44px;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 44px;
+      align-items: start;
       box-shadow: 0 20px 44px rgba(2, 32, 54, 0.25);
     }
-    .fw-academy-photo img {
-      width: 100%;
-      height: 100%;
-      min-height: 360px;
-      object-fit: cover;
-      display: block;
-    }
     .fw-academy-copy {
-      padding: 44px 48px;
+      padding: 0;
       display: flex;
       flex-direction: column;
+      justify-content: flex-start;
+    }
+    .fw-coe-heading {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.2 !important;
+      margin: 0 0 20px 0 !important;
+    }
+    .fw-coe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .fw-coe-card {
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 1px solid #0088cb;
+      border-top: 5px solid #0088cb;
+      background: #f3faff;
+    }
+    .fw-coe-card.is-rose {
+      border-color: #ed2f45;
+      border-top-color: #ed2f45;
+      background: #fff4f5;
+    }
+    .fw-coe-card.is-amber {
+      border-color: #f89e1b;
+      border-top-color: #f89e1b;
+      background: #fff9ef;
+    }
+    .fw-coe-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .fw-coe-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #0088cb;
+      color: #0088cb;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+    .is-rose .fw-coe-icon {
+      border-color: #ed2f45;
+      color: #ed2f45;
+    }
+    .is-amber .fw-coe-icon {
+      border-color: #f89e1b;
+      color: #d97706;
+    }
+    .fw-coe-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #0088cb;
+      background: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .fw-coe-title {
+      font-family: var(--font-sans, 'Inter', sans-serif) !important;
+      font-size: 1.08rem !important;
+      font-weight: 700 !important;
+      color: #111111 !important;
+      line-height: 1.35 !important;
+      margin: 0 0 6px 0 !important;
+    }
+    .fw-coe-desc {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #475569;
+      margin: 0;
+    }
+    @media (max-width: 960px) {
+      .fw-academy-card {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 32px 24px;
+      }
     }
 
     /* Section 4: Proactive Monitoring */
@@ -5097,9 +5184,6 @@ h3, h4, h5, h6,
   <section class="fw-academy-band" id="asci-academy">
     <div class="container">
       <div class="fw-academy-card">
-        <div class="fw-academy-photo">
-          <img src="assets/images/work/imgRectangle123.png" alt="ASCI Academy" loading="lazy">
-        </div>
         <div class="fw-academy-copy">
           <h2 class="fw-section-title">ASCI Academy</h2>
           <p class="fw-body-text">
@@ -5111,6 +5195,44 @@ h3, h4, h5, h6,
           <p class="fw-body-text">
             The aim is to help people make responsible advertising decisions from the start, rather than only addressing concerns after an advertisement has been published.
           </p>
+        </div>
+
+        <div>
+          <div class="fw-coe-heading">Centers of Excellence.</div>
+          <div class="fw-coe-list">
+            <div class="fw-coe-card">
+              <div class="fw-coe-top">
+                <span class="fw-coe-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="14" y2="13"></line><line x1="8" y1="17" x2="12" y2="17"></line></svg>
+                </span>
+                <span class="fw-coe-pill">Launching soon</span>
+              </div>
+              <div class="fw-coe-title">Legal &amp; Policy Forum</div>
+              <p class="fw-coe-desc">A dedicated forum for legal, regulatory and policy dialogue around advertising and consumer protection.</p>
+            </div>
+
+            <div class="fw-coe-card is-rose">
+              <div class="fw-coe-top">
+                <span class="fw-coe-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                </span>
+                <span class="fw-coe-pill">Launching soon</span>
+              </div>
+              <div class="fw-coe-title">Creator Excellence &amp; Trust</div>
+              <p class="fw-coe-desc">A specialist platform to strengthen responsible practice, capability and trust across the creator ecosystem.</p>
+            </div>
+
+            <div class="fw-coe-card is-amber">
+              <div class="fw-coe-top">
+                <span class="fw-coe-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"></path></svg>
+                </span>
+                <span class="fw-coe-pill">Launching soon</span>
+              </div>
+              <div class="fw-coe-title">Responsible AI in Advertising</div>
+              <p class="fw-coe-desc">A centre focused on advancing responsible, trustworthy and practical uses of AI across advertising.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

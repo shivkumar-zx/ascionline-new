@@ -5666,6 +5666,9 @@ h3, h4, h5, h6,
       color: #ffffff;
       font-weight: 600;
     }
+    .far-filter-btn:has(+ .far-filter-btn.active) {
+      border-bottom-color: transparent;
+    }
     .far-count-note {
       padding-top: 14px;
       border-top: 1px solid #e2e8f0;
@@ -5748,6 +5751,13 @@ h3, h4, h5, h6,
       line-height: 1.35 !important;
       letter-spacing: -0.01em !important;
       margin: 0 0 10px 0 !important;
+      transition: none !important;
+    }
+    html body section#reportsArchive .far-row-card:hover .far-row-title,
+    html body section#reportsArchive .far-row-title:hover {
+      color: #111111 !important;
+      transform: none !important;
+      text-decoration: none !important;
     }
     .far-row-cta {
       margin-top: auto;

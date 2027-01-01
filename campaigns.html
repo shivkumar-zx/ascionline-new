@@ -4995,6 +4995,9 @@ h3, h4, h5, h6,
       color: #ffffff;
       font-weight: 600;
     }
+    .fcamp-dropdown-option:has(+ .fcamp-dropdown-option.active) {
+      border-bottom-color: transparent;
+    }
     .fcamp-filter-label {
       font-family: var(--font-sans, 'Inter', sans-serif);
       font-size: 0.78rem;
@@ -5041,6 +5044,9 @@ h3, h4, h5, h6,
       border-radius: 10px;
       color: #ffffff;
       font-weight: 600;
+    }
+    .fcamp-filter-btn:has(+ .fcamp-filter-btn.active) {
+      border-bottom-color: transparent;
     }
 
     /* Right 2-Column Grid */

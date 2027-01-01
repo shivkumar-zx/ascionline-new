@@ -331,11 +331,20 @@ button {
   transition: color 0.22s ease, stroke 0.22s ease !important;
 }
 
-.fcar-apply-btn::before,
 .fnl-submit-btn::before,
 .btn-apply-modal::before,
 .btn-submit-app::before {
   background: #006d62 !important;
+}
+.fcar-apply-btn::before {
+  background: #ffffff !important;
+}
+.fcar-apply-btn:hover {
+  color: #04a585 !important;
+  border-color: #04a585 !important;
+}
+.fcar-apply-btn:hover svg {
+  stroke: #04a585 !important;
 }
 
 .btn-raise-complaint-top:hover svg,

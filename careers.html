@@ -4535,13 +4535,16 @@ h3, h4, h5, h6,
     }
     .fcar-layout {
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
-      gap: 48px;
+      grid-template-columns: 400px minmax(0, 1fr);
+      gap: 60px;
       align-items: start;
     }
     .fcar-sidebar {
       position: sticky;
       top: 168px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
     }
     html body section.fcar-main-band .fcar-sidebar-title {
       font-family: var(--font-serif) !important;
@@ -4553,8 +4556,8 @@ h3, h4, h5, h6,
     }
     .fcar-sidebar-desc {
       font-family: var(--font-sans, 'Inter', sans-serif);
-      font-size: 1rem;
-      line-height: 1.65;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
       color: #4b5563;
       margin: 0 0 24px 0;
     }
@@ -4619,33 +4622,34 @@ h3, h4, h5, h6,
     .fcar-jobs-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 30px;
       align-items: stretch;
+      margin-top: 10px;
     }
     .fcar-job-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 24px 24px 22px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #ccc;
+      border-radius: 0;
+      padding: 0 0 30px 0;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      transition: border-color 0.18s ease;
     }
     .fcar-job-card:hover {
-      border-color: #04a585;
-      transform: translateY(-2px);
+      border-bottom-color: #04a585;
     }
     .fcar-job-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 14px;
     }
-    html body section.fcar-main-band .fcar-job-title {
+    .fcar-job-heading {
       font-family: var(--font-sans, 'Inter', sans-serif) !important;
-      font-size: 1.08rem !important;
+      font-size: 18px !important;
       font-weight: 700 !important;
       color: #111111 !important;
       line-height: 1.35 !important;
@@ -4665,6 +4669,9 @@ h3, h4, h5, h6,
     }
     .fcar-apply-btn {
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: #04a585;
       color: #ffffff;
       border: none;
@@ -6902,13 +6909,16 @@ h3, h4, h5, h6,
       <article class="fcar-job-card" onclick="openMemberModal('${m.id}')">
         <div class="fcar-job-top" style="margin-bottom: 0;">
           <div>
-            <h3 class="fcar-job-title">${m.name}</h3>
+            <div class="fcar-job-heading">${m.name}</div>
             <div class="fcar-job-exp">${m.role}</div>
             <div class="fcar-job-loc">${m.org}</div>
           </div>
           <div class="fcar-card-actions">
             <button type="button" class="fcar-details-btn" onclick="event.stopPropagation(); openMemberModal('${m.id}')">Details &rarr;</button>
-            <button type="button" class="fcar-apply-btn" onclick="event.stopPropagation(); openApplicationModal('${m.name.replace(/'/g, "\\'")}')">Apply</button>
+            <button type="button" class="fcar-apply-btn" onclick="event.stopPropagation(); openApplicationModal('${m.name.replace(/'/g, "\\'")}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <span>Apply</span>
+            </button>
           </div>
         </div>
       </article>

@@ -4506,9 +4506,33 @@ h3, h4, h5, h6,
 
     /* Section 1: EASA Global Best Practice Awards — Figma 868:346 Pastel Cards */
     .faw-easa-section {
+      position: relative;
       background: #ffffff;
       padding: 64px 0 72px;
       border-bottom: 1px solid #e2e8f0;
+      overflow: clip;
+    }
+    .faw-easa-section .container {
+      position: relative;
+      z-index: 1;
+    }
+    .faw-easa-arc-tl {
+      position: absolute;
+      top: -180px;
+      left: -180px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .faw-easa-arc-br {
+      position: absolute;
+      bottom: -180px;
+      right: -180px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
     }
     .faw-easa-header {
       display: flex;
@@ -4607,7 +4631,7 @@ h3, h4, h5, h6,
     }
     .faw-band-arc {
       position: absolute;
-      bottom: -180px;
+      top: -180px;
       left: -180px;
       width: 620px;
       height: 620px;
@@ -5465,6 +5489,8 @@ h3, h4, h5, h6,
 
   <!-- EASA Global Best Practice Awards -->
   <section class="faw-easa-section">
+    <svg class="faw-easa-arc-tl" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="240" cy="240" r="360" stroke="rgba(4, 165, 133, 0.18)" stroke-width="1.5" fill="none"></circle></svg>
+    <svg class="faw-easa-arc-br" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="460" cy="460" r="360" stroke="rgba(248, 158, 27, 0.22)" stroke-width="1.5" fill="none"></circle></svg>
     <div class="container">
       <div class="faw-easa-header">
         <div>
@@ -5528,10 +5554,11 @@ h3, h4, h5, h6,
 
   <!-- International Recognitions & ICAS -->
   <section class="faw-intl-band">
-    <svg class="faw-band-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="240" cy="460" r="360" stroke="rgba(4, 165, 133, 0.2)" stroke-width="1.5" fill="none"></circle></svg>
+    <svg class="faw-band-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="240" cy="240" r="360" stroke="rgba(4, 165, 133, 0.2)" stroke-width="1.5" fill="none"></circle></svg>
     <div class="container">
       <div class="faw-split">
         <div>
+          <p class="faw-eyebrow">Recognitions</p>
           <h2 class="faw-section-title">International Recognitions</h2>
         </div>
 

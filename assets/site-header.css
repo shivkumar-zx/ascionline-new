@@ -342,7 +342,8 @@ button {
 .fcar-apply-btn:hover,
 .fnl-submit-btn:hover {
   color: #04a585 !important;
-  border-color: #ffffff !important;
+  border-color: #04a585 !important;
+  box-shadow: none !important;
 }
 .fcar-apply-btn:hover svg,
 .fnl-submit-btn:hover svg {

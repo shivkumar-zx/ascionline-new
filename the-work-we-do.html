@@ -4774,17 +4774,16 @@ h3, h4, h5, h6,
 
     /* Section 3: ASCI Academy Editorial Band */
     .fw-academy-band {
-      background: #ffffff;
+      background: #eef6fb;
       padding: 72px 0;
       border-top: 1px solid #e2e8f0;
       border-bottom: 1px solid #e2e8f0;
     }
-    .fw-academy-intro {
+    .fw-academy-grid {
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
-      gap: 56px;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 48px;
       align-items: start;
-      margin-bottom: 48px;
     }
     .fw-academy-copy {
       padding: 0;
@@ -4798,31 +4797,31 @@ h3, h4, h5, h6,
       font-weight: 500 !important;
       color: #111111 !important;
       line-height: 1.2 !important;
-      margin: 0 0 22px 0 !important;
+      margin: 0 0 20px 0 !important;
     }
     .fw-coe-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
     .fw-coe-card {
       border-radius: 14px;
-      padding: 24px 24px 26px;
+      padding: 20px 22px;
       border: 1px solid #0088cb;
       border-top: 5px solid #0088cb;
-      background: #f3faff;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
     }
     .fw-coe-card.is-rose {
       border-color: #ed2f45;
       border-top-color: #ed2f45;
-      background: #fff4f5;
+      background: #ffffff;
     }
     .fw-coe-card.is-amber {
       border-color: #f89e1b;
       border-top-color: #f89e1b;
-      background: #fff9ef;
+      background: #ffffff;
     }
     .fw-coe-top {
       display: flex;
@@ -4880,10 +4879,9 @@ h3, h4, h5, h6,
       margin: 0;
     }
     @media (max-width: 960px) {
-      .fw-academy-intro,
-      .fw-coe-list {
+      .fw-academy-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 28px;
       }
     }
 
@@ -5184,11 +5182,9 @@ h3, h4, h5, h6,
   <!-- Section 3: ASCI Academy -->
   <section class="fw-academy-band" id="asci-academy">
     <div class="container">
-      <div class="fw-academy-intro">
-        <div>
-          <h2 class="fw-section-title">ASCI Academy</h2>
-        </div>
+      <div class="fw-academy-grid">
         <div class="fw-academy-copy">
+          <h2 class="fw-section-title">ASCI Academy</h2>
           <p class="fw-body-text">
             ASCI Academy is ASCI's education, training and research initiative, focused on helping people understand and practise responsible advertising.
           </p>
@@ -5199,11 +5195,10 @@ h3, h4, h5, h6,
             The aim is to help people make responsible advertising decisions from the start, rather than only addressing concerns after an advertisement has been published.
           </p>
         </div>
-      </div>
 
-      <div>
-        <div class="fw-coe-heading">Centers of Excellence.</div>
-        <div class="fw-coe-list">
+        <div>
+          <div class="fw-coe-heading">Centers of Excellence.</div>
+          <div class="fw-coe-list">
           <div class="fw-coe-card">
             <div class="fw-coe-top">
               <span class="fw-coe-icon">
@@ -5235,6 +5230,7 @@ h3, h4, h5, h6,
             </div>
             <div class="fw-coe-title">Responsible AI in Advertising</div>
             <p class="fw-coe-desc">A centre focused on advancing responsible, trustworthy and practical uses of AI across advertising.</p>
+          </div>
           </div>
         </div>
       </div>

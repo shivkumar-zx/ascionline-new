@@ -5812,7 +5812,6 @@ h3, h4, h5, h6,
 
           <div class="fexp-filter-label">Filter by Topic</div>
           <div class="fexp-filter-list" id="topicFilterList">
-            <button type="button" class="fexp-filter-btn active" data-cat="all" onclick="setTopicCategory('all')"><span>All Topics</span></button>
             <button type="button" class="fexp-filter-btn" data-cat="code" onclick="setTopicCategory('code')"><span>The ASCI Code</span></button>
             <button type="button" class="fexp-filter-btn" data-cat="complaints" onclick="setTopicCategory('complaints')"><span>Complaints &amp; Appeals</span></button>
             <button type="button" class="fexp-filter-btn" data-cat="governance" onclick="setTopicCategory('governance')"><span>Governance &amp; Enforcement</span></button>
@@ -5950,9 +5949,9 @@ h3, h4, h5, h6,
   }
 
   function setTopicCategory(cat) {
-    currentCategory = cat;
+    currentCategory = (currentCategory === cat) ? 'all' : cat;
     document.querySelectorAll('#topicFilterList .fexp-filter-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-cat') === cat);
+      b.classList.toggle('active', b.getAttribute('data-cat') === currentCategory);
     });
     renderGallery();
     scrollExplainedTop();

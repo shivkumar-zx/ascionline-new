@@ -331,19 +331,21 @@ button {
   transition: color 0.22s ease, stroke 0.22s ease !important;
 }
 
-.fnl-submit-btn::before,
 .btn-apply-modal::before,
 .btn-submit-app::before {
   background: #006d62 !important;
 }
-.fcar-apply-btn::before {
+.fcar-apply-btn::before,
+.fnl-submit-btn::before {
   background: #ffffff !important;
 }
-.fcar-apply-btn:hover {
+.fcar-apply-btn:hover,
+.fnl-submit-btn:hover {
   color: #04a585 !important;
-  border-color: #04a585 !important;
+  border-color: #ffffff !important;
 }
-.fcar-apply-btn:hover svg {
+.fcar-apply-btn:hover svg,
+.fnl-submit-btn:hover svg {
   stroke: #04a585 !important;
 }
 

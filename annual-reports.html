@@ -5543,15 +5543,30 @@ h3, h4, h5, h6,
       font-size: 1rem !important;
       line-height: 1.6 !important;
       color: #4b5563 !important;
-      max-width: 780px;
+      max-width: 1080px;
       margin: 0 !important;
     }
 
     /* 2-Column Ford-Foundation-Style Archive Band (#f5f5f5) */
     .far-archive-band {
+      position: relative;
       background: #f5f5f5;
       padding: 64px 0 88px;
       border-top: 1px solid #e5e7eb;
+      overflow: hidden;
+    }
+    .far-archive-band .container {
+      position: relative;
+      z-index: 1;
+    }
+    .far-band-arc {
+      position: absolute;
+      bottom: -180px;
+      left: -180px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
     }
     .far-layout {
       display: grid;
@@ -6601,6 +6616,7 @@ h3, h4, h5, h6,
 
   <!-- Ford-Foundation-Style 2-Column Archive -->
   <section class="far-archive-band" id="reportsArchive">
+    <svg class="far-band-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="240" cy="460" r="360" stroke="rgba(4, 165, 133, 0.2)" stroke-width="1.5" fill="none"></circle></svg>
     <div class="container">
       <div class="far-layout">
         <!-- Left Sticky Search & Filter Sidebar -->

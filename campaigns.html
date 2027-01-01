@@ -4842,9 +4842,24 @@ h3, h4, h5, h6,
 
     /* 2-Column Archive Band (#f5f5f5) matching Annual Reports */
     .fcamp-archive-band {
+      position: relative;
       background: #f5f5f5;
       padding: 64px 0 88px;
       border-top: 1px solid #e5e7eb;
+      overflow: hidden;
+    }
+    .fcamp-archive-band .container {
+      position: relative;
+      z-index: 1;
+    }
+    .fcamp-band-arc {
+      position: absolute;
+      bottom: -180px;
+      left: -180px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
     }
     .fcamp-layout {
       display: grid;
@@ -5916,6 +5931,7 @@ h3, h4, h5, h6,
 
   <!-- 2-Column Campaigns Archive -->
   <section class="fcamp-archive-band" id="campaigns">
+    <svg class="fcamp-band-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="240" cy="460" r="360" stroke="rgba(4, 165, 133, 0.2)" stroke-width="1.5" fill="none"></circle></svg>
     <div class="container">
       <div class="fcamp-layout">
         <!-- Left Sticky Filter Sidebar -->

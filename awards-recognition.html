@@ -4588,13 +4588,28 @@ h3, h4, h5, h6,
 
     /* Section 2: International Recognitions — Clean Editorial List with Right-Side Logo/Image */
     .faw-intl-band {
+      position: relative;
       background: #f5f5f5;
       padding: 68px 0 80px;
+      overflow: hidden;
+    }
+    .faw-intl-band .container {
+      position: relative;
+      z-index: 1;
+    }
+    .faw-band-arc {
+      position: absolute;
+      bottom: -180px;
+      left: -180px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
     }
     .faw-split {
       display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 56px;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 32px;
       align-items: start;
     }
     .faw-intl-list {
@@ -4607,7 +4622,7 @@ h3, h4, h5, h6,
     }
     .faw-intl-item {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 150px;
+      grid-template-columns: minmax(0, 1fr) 185px;
       gap: 28px;
       align-items: center;
       padding: 26px 0;
@@ -4644,18 +4659,18 @@ h3, h4, h5, h6,
       justify-content: flex-end;
     }
     .faw-intl-logo-wrap img {
-      max-width: 136px;
-      max-height: 76px;
+      max-width: 170px;
+      max-height: 98px;
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
     }
     .faw-intl-logo-wrap img.is-trophy-photo {
-      width: 120px;
-      height: 76px;
+      width: 164px;
+      height: 104px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid #e2e8f0;
     }
 
@@ -5502,6 +5517,7 @@ h3, h4, h5, h6,
 
   <!-- International Recognitions & ICAS -->
   <section class="faw-intl-band">
+    <svg class="faw-band-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="240" cy="460" r="360" stroke="rgba(4, 165, 133, 0.2)" stroke-width="1.5" fill="none"></circle></svg>
     <div class="container">
       <div class="faw-split">
         <div>

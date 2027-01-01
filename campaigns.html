@@ -4895,6 +4895,32 @@ h3, h4, h5, h6,
       border-color: #04a585;
       background: #ffffff;
     }
+    .fcamp-filter-select {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #111111;
+      background-color: #f8fafc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .fcamp-filter-select:hover {
+      border-color: #04a585;
+    }
+    .fcamp-filter-select:focus {
+      border-color: #04a585;
+      background-color: #ffffff;
+    }
     .fcamp-filter-label {
       font-family: var(--font-sans, 'Inter', sans-serif);
       font-size: 0.78rem;
@@ -5850,23 +5876,11 @@ h3, h4, h5, h6,
           </div>
 
           <div class="fcamp-filter-label">Filter by Media</div>
-          <div class="fcamp-filter-list" id="mediaTypeTabs">
-            <button type="button" class="fcamp-filter-btn active" data-type="all"><span>All Media</span></button>
-            <button type="button" class="fcamp-filter-btn" data-type="video"><span>Video Films</span></button>
-            <button type="button" class="fcamp-filter-btn" data-type="image"><span>Print</span></button>
-          </div>
-
-          <div class="fcamp-filter-label">Filter by Year</div>
-          <div class="fcamp-filter-list" id="yearPillGroup">
-            <button type="button" class="fcamp-filter-btn active" data-year="all"><span>All Years</span></button>
-            <button type="button" class="fcamp-filter-btn" data-year="2026"><span>2026</span></button>
-            <button type="button" class="fcamp-filter-btn" data-year="2025"><span>2025</span></button>
-            <button type="button" class="fcamp-filter-btn" data-year="2022"><span>2022</span></button>
-            <button type="button" class="fcamp-filter-btn" data-year="2021"><span>2021</span></button>
-            <button type="button" class="fcamp-filter-btn" data-year="2020"><span>2020</span></button>
-            <button type="button" class="fcamp-filter-btn" data-year="2019"><span>2019</span></button>
-            <button type="button" class="fcamp-filter-btn" data-year="2016"><span>2016</span></button>
-          </div>
+          <select id="mediaTypeSelect" class="fcamp-filter-select" aria-label="Filter by Media">
+            <option value="all" selected>All Media</option>
+            <option value="video">Video Films</option>
+            <option value="image">Print</option>
+          </select>
         </aside>
 
         <!-- Right 2-Column Campaigns Grid -->
@@ -6062,25 +6076,14 @@ h3, h4, h5, h6,
       });
     }
 
-    document.querySelectorAll('#mediaTypeTabs .fcamp-filter-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeType = btn.getAttribute('data-type') || 'all';
-        document.querySelectorAll('#mediaTypeTabs .fcamp-filter-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
+    var mediaSelect = document.getElementById('mediaTypeSelect');
+    if (mediaSelect) {
+      mediaSelect.addEventListener('change', function () {
+        activeType = mediaSelect.value || 'all';
         renderGroupedCampaigns();
         scrollArchiveTop();
       });
-    });
-
-    document.querySelectorAll('#yearPillGroup .fcamp-filter-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeYear = btn.getAttribute('data-year') || 'all';
-        document.querySelectorAll('#yearPillGroup .fcamp-filter-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        renderGroupedCampaigns();
-        scrollArchiveTop();
-      });
-    });
+    }
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', renderGroupedCampaigns);

@@ -4803,45 +4803,55 @@ h3, h4, h5, h6,
     }
     .fw-academy-grid {
       display: grid;
-      grid-template-columns: 0.92fr 1.28fr;
-      gap: 48px;
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+      align-items: stretch;
     }
     .fw-academy-copy {
-      padding: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      background: linear-gradient(145deg, #005e4d 0%, #008779 100%) !important;
+      border-radius: 20px;
+      padding: 42px 38px;
     }
     .fw-academy-band .fw-section-title {
       color: #ffffff !important;
     }
     .fw-academy-band .fw-body-text {
-      color: rgba(255, 255, 255, 0.85) !important;
+      color: rgba(255, 255, 255, 0.88) !important;
     }
     .fw-academy-btn {
       align-self: flex-start;
-      margin-top: 12px;
+      margin-top: auto;
+      padding-top: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 12px 24px;
       border-radius: 999px;
       background: #04a585;
-      border: 1.5px solid #04a585;
+      border: 1.5px solid #ffffff;
       color: #ffffff;
       font-family: var(--font-sans, 'Inter', sans-serif);
       font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
     }
+    .fw-coe-panel {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 42px 38px;
+      display: flex;
+      flex-direction: column;
+    }
     .fw-coe-heading {
       font-family: var(--font-serif) !important;
       font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
       font-weight: 500 !important;
-      color: #ffffff !important;
+      color: #111111 !important;
       line-height: 1.2 !important;
-      margin: 0 0 20px 0 !important;
+      margin: 0 0 22px 0 !important;
     }
     .fw-coe-list {
       display: flex;
@@ -5246,7 +5256,7 @@ h3, h4, h5, h6,
           </a>
         </div>
 
-        <div>
+        <div class="fw-coe-panel">
           <div class="fw-coe-heading">Centers of Excellence.</div>
           <div class="fw-coe-list">
           <div class="fw-coe-card">

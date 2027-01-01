@@ -4786,6 +4786,304 @@ h3, h4, h5, h6,
     }
   }
 </style>
+
+  <style>
+    html, body { overflow-x: clip !important; }
+    .fcamp-hero {
+      position: relative;
+      background: #ffffff;
+      padding: 46px 0 64px;
+      overflow: hidden;
+    }
+    .fcamp-hero-arc {
+      position: absolute;
+      top: -120px;
+      right: -140px;
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fcamp-hero .container { position: relative; z-index: 2; }
+    .fcamp-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.95rem;
+      color: #444444;
+      margin-bottom: 18px;
+    }
+    .fcamp-breadcrumb a {
+      color: #444444;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .fcamp-breadcrumb a:hover { color: #04a585; }
+    .fcamp-hero-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(2rem, 3.75vw, 3rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      line-height: 1.2 !important;
+      letter-spacing: -0.015em !important;
+      margin: 0 0 18px 0 !important;
+    }
+    .fcamp-hero-desc {
+      font-family: var(--font-sans) !important;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+      color: #4b5563 !important;
+      max-width: 780px;
+      margin: 0 !important;
+    }
+
+    /* 2-Column Archive Band (#f5f5f5) matching Annual Reports */
+    .fcamp-archive-band {
+      background: #f5f5f5;
+      padding: 64px 0 88px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .fcamp-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+    .fcamp-sidebar {
+      position: sticky;
+      top: 132px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .fcamp-sidebar-title {
+      font-family: var(--font-serif) !important;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem) !important;
+      font-weight: 500 !important;
+      color: #111111 !important;
+      margin: 0 0 20px 0 !important;
+      line-height: 1.2 !important;
+    }
+    .fcamp-search-wrap {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .fcamp-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      pointer-events: none;
+    }
+    .fcamp-search-input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.94rem;
+      color: #111111;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .fcamp-search-input:focus {
+      border-color: #04a585;
+      background: #ffffff;
+    }
+    .fcamp-filter-label {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin: 0 0 10px 0;
+    }
+    .fcamp-filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 22px;
+    }
+    .fcamp-filter-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .fcamp-filter-btn:hover {
+      background: transparent;
+      border-color: transparent;
+      color: #04a585;
+    }
+    .fcamp-filter-btn.active {
+      background: #04a585;
+      border-color: #04a585;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Right 2-Column Grid */
+    .fcamp-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .fcamp-row-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .fcamp-row-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+    .fcamp-thumb {
+      position: relative;
+      width: 112px;
+      height: 132px;
+      border-radius: 10px;
+      border: 1px solid #d9d9d9;
+      background: #f8fafc;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .fcamp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .fcamp-row-card:hover .fcamp-thumb img {
+      transform: scale(1.03);
+    }
+    .fcamp-row-info {
+      flex: 1;
+      min-width: 0;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+    }
+    .fcamp-row-meta {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .fcamp-year-text {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #000000;
+    }
+    .fcamp-breakdown-text {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      color: #000000;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    html body section#campaigns .fcamp-row-title {
+      font-family: 'Inter', var(--font-sans) !important;
+      font-size: clamp(1rem, 1.3vw, 18px) !important;
+      font-weight: 600 !important;
+      color: #111111 !important;
+      line-height: 1.35 !important;
+      letter-spacing: -0.01em !important;
+      margin: 0 0 10px 0 !important;
+    }
+    .fcamp-row-cta {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #04a585;
+      text-decoration: none;
+      transition: gap 0.18s ease, color 0.18s ease;
+    }
+    .fcamp-row-card:hover .fcamp-row-cta {
+      color: #037a62;
+      gap: 10px;
+    }
+    .fcamp-empty {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+      color: #64748b;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      display: none;
+    }
+
+    @media (max-width: 1120px) {
+      .fcamp-results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 960px) {
+      .fcamp-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .fcamp-sidebar {
+        position: static;
+      }
+    }
+    @media (max-width: 600px) {
+      .fcamp-row-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .fcamp-thumb {
+        width: 100%;
+        height: 180px;
+      }
+      .fcamp-row-info {
+        min-height: auto;
+        width: 100%;
+      }
+    }
+  </style>
+
 </head>
 
 <!-- Header -->
@@ -5515,156 +5813,66 @@ h3, h4, h5, h6,
   </div>
 
   <!-- Main Section with Floating Controls Card (Matching people.html) -->
-  <!-- Directory Hero Section -->
-  <section class="directory-hero">
+  <!-- Hero -->
+  <section class="fcamp-hero">
+    <svg class="fcamp-hero-arc" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="520" cy="180" r="380" stroke="rgba(0, 136, 203, 0.25)" stroke-width="1.5" fill="none"></circle>
+    </svg>
     <div class="container">
-      <div class="directory-hero-content-wrapper">
-        <div class="directory-hero-left">
-          <h1 class="directory-page-title">Our Past Campaigns</h1>
-          <p class="directory-page-desc">
-            Find out more about the ads that ASCI has made in the past to encourage consumers to be more vigilant. Explore official video films, PSAs, and print campaigns from 2016 to 2026.
-          </p>
-        </div>
+      <div class="fcamp-breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="about-us.html">About Us</a>
+      </div>
+      <h1 class="fcamp-hero-title">Our Past Campaigns</h1>
+      <p class="fcamp-hero-desc">
+        Find out more about the ads that ASCI has made in the past to encourage consumers to be more vigilant. Explore official video films, PSAs, and print campaigns from 2016 to 2026.
+      </p>
+    </div>
+  </section>
 
-        <div class="directory-hero-right">
-          <div class="directory-stats-grid">
-            <div class="stat-cell">
-              <div class="stat-number">125</div>
-              <div class="stat-label">Total Campaign Assets</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-number">26</div>
-              <div class="stat-label">Video Films &amp; PSAs</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-number">99</div>
-              <div class="stat-label">Print &amp; Digital Artboards</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-number">7</div>
-              <div class="stat-label">Major Campaign Years (2016 – 2026)</div>
-            </div>
+  <!-- 2-Column Campaigns Archive -->
+  <section class="fcamp-archive-band" id="campaigns">
+    <div class="container">
+      <div class="fcamp-layout">
+        <!-- Left Sticky Filter Sidebar -->
+        <aside class="fcamp-sidebar">
+          <h2 class="fcamp-sidebar-title">Our Past Campaigns</h2>
+          <div class="fcamp-search-wrap">
+            <svg class="fcamp-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="campaignSearch" class="fcamp-search-input" placeholder="Search campaigns...">
           </div>
+
+          <div class="fcamp-filter-label">Filter by Media</div>
+          <div class="fcamp-filter-list" id="mediaTypeTabs">
+            <button type="button" class="fcamp-filter-btn active" data-type="all"><span>All Media</span></button>
+            <button type="button" class="fcamp-filter-btn" data-type="video"><span>Video Films</span></button>
+            <button type="button" class="fcamp-filter-btn" data-type="image"><span>Print</span></button>
+          </div>
+
+          <div class="fcamp-filter-label">Filter by Year</div>
+          <div class="fcamp-filter-list" id="yearPillGroup">
+            <button type="button" class="fcamp-filter-btn active" data-year="all"><span>All Years</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2026"><span>2026</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2025"><span>2025</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2022"><span>2022</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2021"><span>2021</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2020"><span>2020</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2019"><span>2019</span></button>
+            <button type="button" class="fcamp-filter-btn" data-year="2016"><span>2016</span></button>
+          </div>
+        </aside>
+
+        <!-- Right 2-Column Campaigns Grid -->
+        <div class="fcamp-results-grid" id="campaignsGrid">
+          <!-- Rendered via JavaScript -->
         </div>
       </div>
     </div>
   </section>
-
-  <section class="campaigns-main-section" id="campaigns">
-  <div class="container">
-    <!-- Floating Sticky Controls Card (top: 155px matching people.html) -->
-    <div class="directory-controls-card">
-      <div class="controls-single-row">
-        <!-- Live Instant Search with Pill styling -->
-        <div class="search-input-box">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="campaignSearch" placeholder="Search campaigns..." oninput="handleSearch(this.value)" />
-        </div>
-
-        <!-- Media Type Selector -->
-        <div class="filter-type-group" id="mediaTypeTabs">
-          <button class="filter-type-btn active" data-type="all" onclick="setMediaType('all', this)">
-            <span>All Media</span>
-            <span class="filter-type-count">113</span>
-          </button>
-          <button class="filter-type-btn" data-type="video" onclick="setMediaType('video', this)">
-            <span>Video Films (26)</span>
-          </button>
-          <button class="filter-type-btn" data-type="image" onclick="setMediaType('image', this)">
-            <span>Print (87)</span>
-          </button>
-        </div>
-
-        <!-- Vertical Divider -->
-        <div class="controls-divider"></div>
-
-        <!-- Year Selector Row in Same Single Row -->
-        <div class="filter-year-group" id="yearPillGroup">
-          <span class="filter-year-label">Year:</span>
-          <button class="filter-year-btn active" data-year="all" onclick="setYear('all', this)">All</button>
-          <button class="filter-year-btn" data-year="2026" onclick="setYear('2026', this)">2026</button>
-          <button class="filter-year-btn" data-year="2025" onclick="setYear('2025', this)">2025</button>
-          <button class="filter-year-btn" data-year="2022" onclick="setYear('2022', this)">2022</button>
-          <button class="filter-year-btn" data-year="2021" onclick="setYear('2021', this)">2021</button>
-          <button class="filter-year-btn" data-year="2020" onclick="setYear('2020', this)">2020</button>
-          <button class="filter-year-btn" data-year="2019" onclick="setYear('2019', this)">2019</button>
-          <button class="filter-year-btn" data-year="2016" onclick="setYear('2016', this)">2016</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Gallery Meta -->
-    <div class="gallery-header-meta">
-      <div class="gallery-count-badge">
-        Showing <strong id="visibleCount">113</strong> campaigns
-      </div>
-    </div>
-
-    <!-- Campaigns Gallery Grid -->
-    <div class="gallery-grid" id="campaignsGrid">
-      <!-- Rendered via JavaScript -->
-    </div>
-
-    <div class="gallery-empty-state" id="galleryEmpty" style="display: none;">
-      <svg class="gallery-empty-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="8" y1="12" x2="16" y2="12"></line>
-      </svg>
-      <h3 class="gallery-empty-title">No campaigns found</h3>
-      <p class="gallery-empty-desc">Try selecting a different year or clear the search filters.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Media Player Lightbox Modal with Left & Right Navigation Arrows -->
-<div class="media-modal-backdrop" id="mediaModal" onclick="closeModalOnBackdrop(event)">
-  <div class="media-modal-container">
-    <div class="media-modal-header">
-      <div class="media-modal-header-left">
-        <div class="media-modal-title" id="modalTitle">Campaign Media</div>
-        <div class="media-modal-counter" id="modalCounter">1 of 113</div>
-      </div>
-      <button class="media-modal-close-btn" onclick="closeMediaModal()" aria-label="Close modal">✕</button>
-    </div>
-
-    <div class="media-modal-player-wrap" id="modalPlayerContent">
-      <!-- Injected dynamically -->
-    </div>
-
-    <!-- Previous & Next Navigation Arrows -->
-    <button class="modal-nav-btn modal-prev-btn" onclick="navigateModal(-1)" aria-label="Previous item">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-    <button class="modal-nav-btn modal-next-btn" onclick="navigateModal(1)" aria-label="Next item">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
-
-    <div class="media-modal-footer">
-      <span id="modalMetaYear">Year: 2025</span>
-      <div class="media-modal-footer-nav-hint">Tip: Use &larr; &rarr; arrow keys to browse</div>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-external-link" id="modalExternalLink">
-        <span>Open Full Quality Asset</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
-      </a>
-    </div>
-  </div>
-</div>
-
 
 <div id="campSeriesLightbox" class="camp-lb-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this) closeCampaignLightbox()">
   <div class="camp-lb-top">
@@ -5702,10 +5910,17 @@ h3, h4, h5, h6,
     var currentCamp = null;
     var currentIdx = 0;
     var filteredList = [];
-    var cardSlideState = {};
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function scrollArchiveTop() {
+      var el = document.getElementById('campaigns');
+      if (el) {
+        var topY = el.getBoundingClientRect().top + window.scrollY - 120;
+        window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
+      }
     }
 
     function renderGroupedCampaigns() {
@@ -5722,63 +5937,38 @@ h3, h4, h5, h6,
       filteredList = filtered;
 
       var grid = document.getElementById('campaignsGrid');
-      var empty = document.getElementById('galleryEmpty');
-      var countEl = document.getElementById('resultsCount');
-      if (countEl) {
-        countEl.textContent = 'Showing ' + filtered.length + (filtered.length === 1 ? ' campaign' : ' campaigns');
-      }
       if (!grid) return;
       if (filtered.length === 0) {
-        grid.innerHTML = '';
-        if (empty) empty.style.display = 'block';
+        grid.innerHTML = '<div class="fcamp-empty" style="display:block;">No campaigns found. Try selecting a different year or clearing your search.</div>';
         return;
       }
-      if (empty) empty.style.display = 'none';
 
       grid.innerHTML = filtered.map(function (c) {
         var parts = [];
         if (c.videoCount > 0) parts.push(c.videoCount + (c.videoCount === 1 ? ' Video' : ' Videos'));
         if (c.imageCount > 0) parts.push(c.imageCount + (c.imageCount === 1 ? ' Creative' : ' Creatives'));
         var breakdown = parts.join(' · ');
-        var sIdx = cardSlideState[c.id] || 0;
-        var previewImg = (c.items[sIdx] && c.items[sIdx].image) || c.cover;
-        var badgeText = c.totalAssets > 1 ? ((sIdx + 1) + ' / ' + c.totalAssets) : '1 Item';
-        var cardArrows = c.totalAssets > 1
-          ? '<button type="button" class="camp-card-arrow camp-card-prev" onclick="event.stopPropagation(); stepCardPreview(this, -1)" aria-label="Previous preview">&#8249;</button>' +
-            '<button type="button" class="camp-card-arrow camp-card-next" onclick="event.stopPropagation(); stepCardPreview(this, 1)" aria-label="Next preview">&#8250;</button>'
-          : '';
+        var previewImg = (c.items && c.items[0] && c.items[0].image) || c.cover;
         return (
-          '<div class="camp-group-card" role="button" tabindex="0" data-camp-id="' + esc(c.id) + '" onclick="openCampaignGallery(this.dataset.campId)">' +
-            '<div class="camp-group-thumb">' +
-              '<div class="camp-group-badges">' +
-                '<span class="camp-year-badge">' + esc(c.year) + '</span>' +
-                '<span class="camp-count-badge">' + badgeText + '</span>' +
-              '</div>' +
-              cardArrows +
+          '<article class="fcamp-row-card" role="button" tabindex="0" data-camp-id="' + esc(c.id) + '" onclick="openCampaignGallery(this.dataset.campId)">' +
+            '<div class="fcamp-thumb">' +
               '<img src="' + esc(previewImg) + '" alt="' + esc(c.title) + '" loading="lazy">' +
             '</div>' +
-            '<div class="camp-group-body">' +
-              '<h3 class="camp-group-title">' + esc(c.title) + '</h3>' +
-              '<p class="camp-group-meta">' + esc(breakdown) + '</p>' +
+            '<div class="fcamp-row-info">' +
+              '<div class="fcamp-row-meta">' +
+                '<span class="fcamp-year-text">' + esc(c.year) + '</span>' +
+                '<span class="fcamp-breakdown-text">' + esc(breakdown) + '</span>' +
+              '</div>' +
+              '<h2 class="fcamp-row-title">' + esc(c.title) + '</h2>' +
+              '<span class="fcamp-row-cta">' +
+                '<span>View Campaign</span>' +
+                '<span aria-hidden="true">&rarr;</span>' +
+              '</span>' +
             '</div>' +
-          '</div>'
+          '</article>'
         );
       }).join('');
     }
-
-    window.stepCardPreview = function (btn, delta) {
-      var card = btn.closest('.camp-group-card');
-      if (!card) return;
-      var id = card.dataset.campId;
-      var camp = (window.ASCI_CAMPAIGNS || []).find(function (c) { return c.id === id; });
-      if (!camp || camp.items.length < 2) return;
-      var next = ((cardSlideState[id] || 0) + delta + camp.items.length) % camp.items.length;
-      cardSlideState[id] = next;
-      var img = card.querySelector('.camp-group-thumb img');
-      var badge = card.querySelector('.camp-count-badge');
-      if (img && camp.items[next].image) img.src = camp.items[next].image;
-      if (badge) badge.textContent = (next + 1) + ' / ' + camp.items.length;
-    };
 
     function renderLightboxSlide() {
       if (!currentCamp || !currentCamp.items.length) return;
@@ -5803,7 +5993,7 @@ h3, h4, h5, h6,
       var list = window.ASCI_CAMPAIGNS || [];
       currentCamp = list.find(function (c) { return c.id === id; });
       if (!currentCamp) return;
-      currentIdx = cardSlideState[id] || 0;
+      currentIdx = 0;
       document.getElementById('campLbSeriesTitle').textContent = currentCamp.title + ' (' + currentCamp.year + ')';
       document.getElementById('campSeriesLightbox').classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -5834,11 +6024,6 @@ h3, h4, h5, h6,
       renderLightboxSlide();
     };
 
-    window.goCampaignSlide = function (idx) {
-      currentIdx = idx;
-      renderLightboxSlide();
-    };
-
     document.addEventListener('keydown', function (e) {
       var lb = document.getElementById('campSeriesLightbox');
       if (!lb || !lb.classList.contains('active')) return;
@@ -5847,38 +6032,33 @@ h3, h4, h5, h6,
       if (e.key === 'ArrowLeft') stepCampaignSlide(-1);
     });
 
-    window.setYear = function (yr, btn) {
-      activeYear = yr;
-      document.querySelectorAll('.filter-year-btn').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-year') === yr);
+    var searchEl = document.getElementById('campaignSearch');
+    if (searchEl) {
+      searchEl.addEventListener('input', function () {
+        searchQuery = searchEl.value || '';
+        renderGroupedCampaigns();
       });
-      renderGroupedCampaigns();
-    };
+    }
 
-    window.setMediaType = function (tp, btn) {
-      activeType = tp;
-      document.querySelectorAll('.filter-type-btn').forEach(function (b) {
-        b.classList.toggle('active', b === btn);
+    document.querySelectorAll('#mediaTypeTabs .fcamp-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeType = btn.getAttribute('data-type') || 'all';
+        document.querySelectorAll('#mediaTypeTabs .fcamp-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderGroupedCampaigns();
+        scrollArchiveTop();
       });
-      renderGroupedCampaigns();
-    };
+    });
 
-    window.handleSearch = function (val) {
-      searchQuery = val || '';
-      renderGroupedCampaigns();
-    };
-
-    window.resetFilters = function () {
-      activeYear = 'all';
-      activeType = 'all';
-      searchQuery = '';
-      var inp = document.getElementById('campaignSearch');
-      if (inp) inp.value = '';
-      document.querySelectorAll('.filter-year-btn').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-year') === 'all');
+    document.querySelectorAll('#yearPillGroup .fcamp-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeYear = btn.getAttribute('data-year') || 'all';
+        document.querySelectorAll('#yearPillGroup .fcamp-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderGroupedCampaigns();
+        scrollArchiveTop();
       });
-      renderGroupedCampaigns();
-    };
+    });
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', renderGroupedCampaigns);
@@ -5888,8 +6068,6 @@ h3, h4, h5, h6,
   })();
 </script>
 
-  <!-- Footer -->
-    <!-- CTA Callout Section: Responsible Advertising & Newsletter -->
   <section class="cta-callout-section">
     <div class="container cta-callout-container">
       <div class="cta-split-grid">

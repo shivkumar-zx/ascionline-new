@@ -6127,7 +6127,7 @@ h3, h4, h5, h6,
           </div>
 
           <div class="fcar-empty-card" id="fcarEmptyState">
-            <h3 class="fcar-empty-title">No vacancies available</h3>
+            <div class="fcar-empty-title">No vacancies available</div>
             <p class="fcar-empty-desc">
               There are currently no open positions. Send your resume to <a href="mailto:communication@ascionline.in" style="color: #04a585; font-weight: 600; text-decoration: none;">communication@ascionline.in</a>.
             </p>
@@ -6874,18 +6874,16 @@ h3, h4, h5, h6,
     grid.style.display = 'grid';
     grid.innerHTML = members.map(m => `
       <article class="fcar-job-card" onclick="openMemberModal('${m.id}')">
-        <div class="fcar-job-top">
+        <div class="fcar-job-top" style="margin-bottom: 0;">
           <div>
             <h3 class="fcar-job-title">${m.name}</h3>
             <div class="fcar-job-exp">${m.role}</div>
             <div class="fcar-job-loc">${m.org}</div>
           </div>
-          <button type="button" class="fcar-apply-btn" onclick="event.stopPropagation(); openApplicationModal('${m.name.replace(/'/g, "\'")}')">Apply</button>
-        </div>
-        <p class="fcar-job-bio">${m.bio}</p>
-        <div class="fcar-job-footer">
-          <span>${m.panelName}</span>
-          <span>Details &rarr;</span>
+          <div class="fcar-card-actions">
+            <button type="button" class="fcar-details-btn" onclick="event.stopPropagation(); openMemberModal('${m.id}')">Details &rarr;</button>
+            <button type="button" class="fcar-apply-btn" onclick="event.stopPropagation(); openApplicationModal('${m.name.replace(/'/g, "\\'")}')">Apply</button>
+          </div>
         </div>
       </article>
     `).join('');
